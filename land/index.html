@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شيفو لاند</title>
+<meta name="robots" content="noindex,noimageindex">
+<meta property="og:title" content="شيفو لاند">
+<meta property="og:description" content="الجمعة ١٨ ديسمبر ٢٠٢٦، الساعة ٧ مساءً. مستنيينكم">
+<meta property="og:image" content="https://ahmedmuhammedabdulmajed.github.io/shivo-birthday/card.jpg">
+<meta property="og:url" content="https://ahmedmuhammedabdulmajed.github.io/shivo-birthday/land/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one fixed 3D park; the page scroll is the ride. Text sits on park signboards pinned to the bottom. */
+:root{
+  --black:#17110f;
+  --red:#dc1c28;
+  --gold:#ffc525;
+  --paper:#fffaf0;
+  --sky:#6fd0ee;
+  --body:'Baloo Bhaijaan 2','Segoe UI',Tahoma,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0}
+html{background:linear-gradient(var(--sky),#fdf0c8) fixed}
+body{color:var(--black);font:500 18px/1.5 var(--body);overflow-x:clip}
+button,a{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:4px solid var(--red);outline-offset:3px}
+#world{position:fixed;inset:0;width:100%;height:100%}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+main{position:relative;z-index:1;pointer-events:none}
+section{position:relative}
+.pin{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 16px max(26px,4svh);text-align:center}
+#gate{height:210svh}#clock{height:230svh}#wheel{height:840svh}#sky{height:230svh}#night{height:260svh}
+.board{pointer-events:auto;width:min(100%,440px);background:var(--paper);border-radius:30px;padding:20px 22px 18px;box-shadow:0 8px 0 var(--black)}
+h1,h2{font-weight:800;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(31px,8.6vw,42px)}
+h2{font-size:clamp(27px,7.4vw,36px)}
+.hint{display:inline-block;margin-top:12px;background:var(--red);color:var(--paper);font-weight:800;padding:8px 24px;border-radius:99px;text-decoration:none;animation:nudge 1.6s ease-in-out infinite}
+.count{display:grid;grid-template-columns:repeat(4,1fr);margin-top:8px}
+.count b{display:block;font-size:clamp(40px,11.5vw,54px);line-height:1.15;font-weight:800;color:var(--red);font-variant-numeric:tabular-nums}
+.count span{font-size:15px;font-weight:700}
+.count.done{display:block;font-size:24px;font-weight:800}
+.photos{display:grid;justify-items:center;width:100%}
+.photos figure{grid-area:1/1;visibility:hidden}
+.photos figure.on{visibility:visible}
+.photos figcaption{background:var(--paper);border-radius:99px;padding:10px 30px;font-size:clamp(22px,6vw,28px);font-weight:800;line-height:1.3;box-shadow:0 6px 0 var(--black)}
+.photos .on figcaption{animation:pop .45s cubic-bezier(.3,1.7,.5,1)}
+.photos img{display:block;width:min(76vw,44svh);margin:0 auto 18px;border-radius:26px;border:12px solid var(--red)}
+.gl .photos img{display:none}
+.ticket{pointer-events:auto;width:min(100%,430px);filter:drop-shadow(0 9px 0 #7a2a10)}
+.ticket div{background:linear-gradient(120deg,#ffd95c,var(--gold) 40%,#fff0ab 50%,var(--gold) 60%,#f9b417);background-size:250% 100%;animation:shine 5s ease-in-out infinite}
+.ticket .a{padding:18px 20px 18px;border-radius:26px 26px 0 0;--y:100%}
+.ticket .b{padding:18px 20px 20px;border-radius:0 0 26px 26px;--y:0%;border-top:4px dashed #17110f77}
+.ticket .a,.ticket .b{
+  -webkit-mask:radial-gradient(circle 15px at 0 var(--y),#0000 97%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 15px at 100% var(--y),#0000 97%,#000) 100% 0/51% 100% no-repeat;
+  mask:radial-gradient(circle 15px at 0 var(--y),#0000 97%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 15px at 100% var(--y),#0000 97%,#000) 100% 0/51% 100% no-repeat}
+.ticket p{display:flex;align-items:center;justify-content:center;gap:16px;font-size:25px;font-weight:800;line-height:1.25;text-align:start}
+.ticket strong{font-size:112px;line-height:1;color:var(--red)}
+.pill{pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:6px 28px;border:0;border-radius:99px;font-weight:800;text-decoration:none;cursor:pointer;background:var(--black);color:var(--paper);transition:transform .15s}
+.pill:hover{transform:scale(1.04)}.pill:active{transform:scale(.96)}
+.pill.red{background:var(--red)}.pill.gold{background:var(--gold);color:var(--black)}
+.row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:14px}
+#link{font-size:15px;overflow-wrap:anywhere}
+#link:not(:empty){margin-top:8px}
+.music{position:fixed;z-index:4;left:14px;top:14px;width:52px;height:52px;border-radius:50%;border:0;background:var(--paper);box-shadow:0 4px 0 var(--black);display:grid;place-items:center;cursor:pointer}
+.music svg{width:25px}
+.music[aria-pressed=true]{background:var(--gold)}
+@keyframes nudge{50%{transform:translateY(6px)}}
+@keyframes pop{from{transform:scale(.7)}}
+@keyframes shine{0%,30%{background-position:100% 0}80%,100%{background-position:0 0}}
+@media (max-height:700px){.ticket strong{font-size:84px}.board{padding:14px 18px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="world" aria-hidden="true"></canvas>
+<main>
+  <section id="gate"><div class="pin"><div class="board">
+    <h1>أهلاً بيكم في شيفو لاند</h1>
+    <p>المدينة بتحتفل بعيد ميلاد أشرف أحمد محمد الأول</p>
+    <a class="hint" href="#clock">انزل وادخل من البوابة</a>
+  </div></div></section>
+
+  <section id="clock"><div class="pin"><div class="board">
+    <h2>الحفلة تبدأ بعد</h2>
+    <div class="count" id="count" role="timer">
+      <div><b id="d">٠</b><span>يوم</span></div><div><b id="h">٠</b><span>ساعة</span></div>
+      <div><b id="m">٠</b><span>دقيقة</span></div><div><b id="s">٠</b><span>ثانية</span></div>
+    </div>
+  </div></div></section>
+
+  <section id="wheel" aria-label="صور أول سنة"><div class="pin"><div class="photos" id="photos">
+    <figure class="on"><img src="p1.webp" alt="صورة سونار"><figcaption>أول صورة ليا، قبل ما أوصل</figcaption></figure>
+    <figure><img src="p2.webp" alt="شيفو مولود في سريره"><figcaption>أهلاً يا دنيا، أنا جيت</figcaption></figure>
+    <figure><img src="p3.webp" alt="شيفو نايم بجوانتي أصفر"><figcaption>جوانتي أصفر زي ميكي</figcaption></figure>
+    <figure><img src="p4.webp" alt="شيفو نايم بلبس عليه دباديب"><figcaption>النوم هوايتي المفضلة</figcaption></figure>
+    <figure><img src="p5.webp" alt="شيفو بيبتسم"><figcaption>الضحكة دي وراها مقلب</figcaption></figure>
+    <figure><img src="p6.webp" alt="شيفو بلبس رمضان"><figcaption>أول رمضان ليا</figcaption></figure>
+    <figure><img src="p7.webp" alt="شيفو أكبر شوية ونايم"><figcaption>وكبرت وبقيت قمر</figcaption></figure>
+  </div></div></section>
+
+  <section id="sky"><div class="pin"><div class="ticket">
+    <div class="a"><h2>تذكرة دخول شيفو لاند</h2><p><strong>١٨</strong><span>الجمعة<br>ديسمبر ٢٠٢٦<br>٧ مساءً</span></p></div>
+    <div class="b"><a class="pill" id="cal" target="_blank" rel="noopener" href="#">أضف الموعد للتقويم</a></div>
+  </div></div></section>
+
+  <section id="night"><div class="pin"><div class="board">
+    <h2 id="wish" aria-live="polite">اطفي الشمعة مع شيفو</h2>
+    <p id="say">اتمنى أمنية واضغط على الزر</p>
+    <div class="row"><button class="pill red" id="blow">اطفي الشمعة</button></div>
+    <div class="row">
+      <a class="pill" id="wa" target="_blank" rel="noopener" href="#">ابعتها واتساب</a>
+      <button class="pill gold" id="copy">انسخ الرابط</button>
+    </div>
+    <p id="link" aria-live="polite"></p>
+  </div></div></section>
+</main>
+<button class="music" id="music" aria-pressed="false" aria-label="تشغيل لحن عيد الميلاد">
+  <svg viewBox="0 0 24 24" fill="none" stroke="#17110f" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+</button>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const PAGE = 'https://ahmedmuhammedabdulmajed.github.io/shivo-birthday/land/';
+const START = Date.parse('2026-12-18T19:00:00+02:00');
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const smooth = v => { v = clamp(v); return v * v * (3 - 2 * v); };
+
+$('cal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' +
+  encodeURIComponent('عيد ميلاد شيفو الأول') + '&dates=20261218T190000/20261218T220000&ctz=Africa/Cairo';
+$('wa').href = 'https://wa.me/?text=' + encodeURIComponent(
+  'تذكرتك لشيفو لاند وصلت! عيد ميلاد شيفو الأول، الجمعة ١٨ ديسمبر الساعة ٧ مساءً\n' + PAGE);
+$('copy').onclick = async () => {
+  try { await navigator.clipboard.writeText(PAGE); $('link').textContent = 'تم نسخ الرابط'; }
+  catch { $('link').textContent = PAGE; }
+};
+document.querySelector('.hint').onclick = e => { e.preventDefault(); $('clock').scrollIntoView({behavior: calm ? 'auto' : 'smooth'}); };
+
+const ar = n => n.toLocaleString('ar-EG');
+function tick(){
+  const left = Math.floor((START - Date.now()) / 1000);
+  if (left <= 0) {
+    clearInterval(timer);
+    $('count').className = 'count done';
+    $('count').textContent = 'كل سنة وأنت طيب يا شيفو';
+    return;
+  }
+  $('d').textContent = ar(Math.floor(left / 86400));
+  $('h').textContent = ar(Math.floor(left / 3600) % 24);
+  $('m').textContent = ar(Math.floor(left / 60) % 60);
+  $('s').textContent = ar(left % 60);
+}
+const timer = setInterval(tick, 1000);
+tick();
+
+// ---- Sound: [MIDI note, beats, bass note] ----
+const TUNE = [[67,.75],[67,.25],[69,1,48],[67,1,55],[72,1,55],[71,2,43],[67,.75],[67,.25],[69,1,43],[67,1,50],[74,1,50],[72,2,48],
+  [67,.75],[67,.25],[79,1,48],[76,1,55],[72,1,55],[71,1,53],[69,1,57],[77,.75],[77,.25],[76,1,48],[72,1,55],[74,1,43],[72,3,48]];
+let ctx, master, loop;
+const audio = () => { ctx = ctx || new AudioContext(); ctx.resume(); return ctx; };
+function pluck(midi, at, len, vol, out){
+  [[1,vol],[3,vol*.22]].forEach(([mult, v]) => {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.frequency.value = 440 * 2 ** ((midi - 69) / 12) * mult;
+    g.gain.setValueAtTime(v, at);
+    g.gain.exponentialRampToValueAtTime(.0001, at + len);
+    o.connect(g).connect(out);
+    o.start(at); o.stop(at + len);
+  });
+}
+function playOnce(){
+  const from = ctx.currentTime + .08;
+  let at = from;
+  for (const [note, beats, bass] of TUNE) {
+    pluck(note + 12, at, beats * .5 + .7, .2, master);
+    if (bass) pluck(bass, at, .7, .16, master);
+    at += beats * .5;
+  }
+  loop = setTimeout(playOnce, (at - from + .5) * 1000);
+}
+function music(on){
+  if (on === !!loop) return;
+  if (on) { audio(); master = ctx.createGain(); master.connect(ctx.destination); playOnce(); }
+  else { clearTimeout(loop); loop = null; master.disconnect(); }
+  $('music').setAttribute('aria-pressed', on);
+  $('music').setAttribute('aria-label', on ? 'إيقاف اللحن' : 'تشغيل لحن عيد الميلاد');
+}
+$('music').onclick = () => music(!loop);
+
+// ---- 2D confetti for taps ----
+const cv = $('confetti'), c2 = cv.getContext('2d');
+let bits = [];
+const fit2 = () => { cv.width = innerWidth; cv.height = innerHeight; };
+addEventListener('resize', fit2); fit2();
+function burst(x, y, n, power){
+  if (calm) return;
+  const idle = !bits.length;
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * 6.283, p = power * (.3 + Math.random());
+    bits.push({x, y, vx: Math.cos(a) * p, vy: Math.sin(a) * p - power * .5, r: 4 + Math.random() * 5, a, spin: Math.random() * .2 - .1,
+      color: ['#dc1c28','#17110f','#ffc525','#fffaf0','#ff6b4a'][i % 5]});
+  }
+  if (idle) requestAnimationFrame(drawBits);
+}
+function drawBits(){
+  c2.clearRect(0, 0, cv.width, cv.height);
+  bits = bits.filter(b => b.y < cv.height + 30);
+  for (const b of bits) {
+    b.vy += .24; b.vx *= .975; b.x += b.vx; b.y += b.vy; b.a += b.spin;
+    c2.save(); c2.translate(b.x, b.y); c2.rotate(b.a); c2.fillStyle = b.color;
+    for (const [x, y, r] of [[0,0,1],[-1,-1,.6],[1,-1,.6]]) { c2.beginPath(); c2.arc(x*b.r, y*b.r, r*b.r, 0, 7); c2.fill(); }
+    c2.restore();
+  }
+  if (bits.length) requestAnimationFrame(drawBits);
+}
+
+let lit = true;
+function blow(){
+  lit = !lit;
+  $('wish').textContent = lit ? 'اطفي الشمعة مع شيفو' : 'كل سنة وأنت طيب يا شيفو';
+  $('say').textContent = lit ? 'اتمنى أمنية واضغط على الزر' : 'وجودكم هو أحلى هدية ليه. عائلة شيفو';
+  $('blow').textContent = lit ? 'اطفي الشمعة' : 'ولّعها تاني';
+  if (!lit) { music(true); burst(innerWidth / 2, innerHeight * .4, 90, 14); }
+}
+$('blow').onclick = blow;
+
+const figures = [...$('photos').children];
+let shown = 0;
+function show(i){
+  if (i === shown) return;
+  figures[shown].classList.remove('on'); figures[shown = i].classList.add('on');
+}
+const steps = () => {
+  const w = $('wheel');
+  return clamp((scrollY - w.offsetTop) / (w.offsetHeight - innerHeight));
+};
+
+// ================= The park =================
+function park(){
+  const T = THREE, V = (x, y, z) => new T.Vector3(x, y, z);
+  const gl = new T.WebGLRenderer({canvas: $('world'), antialias: true, powerPreference: 'high-performance'});
+  let ratio = Math.min(devicePixelRatio, 2);
+  gl.outputEncoding = T.sRGBEncoding;
+  gl.shadowMap.enabled = true; gl.shadowMap.type = T.PCFSoftShadowMap;
+  const scene = new T.Scene(), cam = new T.PerspectiveCamera(50, 1, .5, 420);
+  scene.fog = new T.Fog('#fdf0c8', 45, 190);
+
+  const hex = c => new T.Color(c).convertSRGBToLinear();
+  const clay = (c, rough = .65) => new T.MeshStandardMaterial({color: hex(c), roughness: rough});
+  const gloss = c => new T.MeshPhysicalMaterial({color: hex(c), roughness: .2, clearcoat: 1, clearcoatRoughness: .05});
+  const glow = c => new T.MeshBasicMaterial({color: hex(c)});
+  const M = {red: clay('#dc1c28'), gold: clay('#ffbe1a'), black: clay('#17110f', .6), cream: clay('#fff3dc'), wood: clay('#9a5a2c'),
+    gRed: gloss('#dc1420'), gGold: gloss('#ffb500'), gBlack: gloss('#15100f'), gCream: gloss('#fff0da')};
+  const G = {ball: new T.SphereGeometry(1, 32, 24), cyl: new T.CylinderGeometry(1, 1, 1, 32), cone: new T.ConeGeometry(1, 1, 32), box: new T.BoxGeometry(1, 1, 1)};
+  function add(parent, geo, mat, x, y, z, sx = 1, sy = sx, sz = sx, shadow = true){
+    const m = new T.Mesh(geo, mat);
+    m.position.set(x, y, z); m.scale.set(sx, sy, sz); m.castShadow = shadow; m.receiveShadow = true;
+    parent.add(m); return m;
+  }
+  function group(x, y, z, parent = scene){ const g = new T.Group(); g.position.set(x, y, z); parent.add(g); return g; }
+  function canvasTex(w, h, paint, rx = 1, ry = 1){
+    const c = document.createElement('canvas'); c.width = w; c.height = h; paint(c.getContext('2d'), w, h);
+    const t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(rx, ry); t.anisotropy = 4; return t;
+  }
+  // seeded so every guest sees the same park
+  let seed = 18; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+
+  // Reflections
+  const room = new T.Scene(); room.background = new T.Color('#b9d7e6');
+  [[-5,6,5,4,5,'#fff'],[6,3,4,2,6,'#fff3d0'],[0,-7,2,14,8,'#6b8a4a'],[0,8,-3,10,4,'#fff']].forEach(([x,y,z,w,h,c]) => {
+    const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({color: c, side: T.DoubleSide}));
+    m.position.set(x, y, z); m.lookAt(0, 0, 0); room.add(m);
+  });
+  const env = new T.PMREMGenerator(gl).fromScene(room, .03).texture;
+  ['gRed','gGold','gBlack','gCream'].forEach(k => { M[k].envMap = env; M[k].envMapIntensity = k === 'gBlack' ? .55 : .7; });
+
+  // Sky and light
+  const skyU = {top: {value: new T.Color()}, low: {value: new T.Color()}, stars: {value: 0}};
+  const sky = new T.Mesh(new T.SphereGeometry(300, 32, 20), new T.ShaderMaterial({side: T.BackSide, depthWrite: false, fog: false, uniforms: skyU,
+    vertexShader: 'varying vec3 p;void main(){p=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    fragmentShader: `varying vec3 p;uniform vec3 top,low;uniform float stars;
+      float h(vec2 q){return fract(sin(dot(q,vec2(12.9898,78.233)))*43758.5453);}
+      void main(){vec3 c=mix(low,top,smoothstep(0.,.62,p.y));
+        vec2 u=vec2(atan(p.x,p.z)*34.,p.y*40.),i=floor(u);float r=h(i);
+        float s=step(.9,r)*smoothstep(.16,.0,length(fract(u)-.5-(r-.95)*5.));
+        gl_FragColor=vec4(c+s*stars*smoothstep(.05,.3,p.y),1.);}`}));
+  scene.add(sky);
+  const hemi = new T.HemisphereLight('#fff', '#9bbf7a', .75), sun = new T.DirectionalLight('#fff', 1.1);
+  sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); sun.shadow.bias = -.0008; sun.shadow.normalBias = .05;
+  Object.assign(sun.shadow.camera, {left: -24, right: 24, top: 24, bottom: -24, near: 1, far: 110});
+  scene.add(hemi, sun, sun.target);
+  // time of day: 0 noon, 1 sunset, 2 night
+  const TIMES = [
+    {top: '#3fb4e6', low: '#fdf3d0', sun: '#fff4dc', si: .82, hi: .5, sky: '#ffffff', gnd: '#9bbf7a'},
+    {top: '#e2527a', low: '#ffd08a', sun: '#ffb070', si: .8, hi: .45, sky: '#ffc9b8', gnd: '#b07a5a'},
+    {top: '#0d0c30', low: '#5a2f7c', sun: '#8f9cff', si: .3, hi: .3, sky: '#8a80e0', gnd: '#2c2350'}
+  ].map(t => { for (const k of ['top','low','sun','sky','gnd']) t[k] = new T.Color(t[k]); return t; });
+  let night = 0;
+  function time(v){
+    const i = Math.min(1, Math.floor(v)), f = v - i, a = TIMES[i], b = TIMES[i + 1];
+    skyU.top.value.lerpColors(a.top, b.top, f); skyU.low.value.lerpColors(a.low, b.low, f);
+    scene.fog.color.copy(skyU.low.value);
+    sun.color.lerpColors(a.sun, b.sun, f); sun.intensity = a.si + (b.si - a.si) * f;
+    hemi.color.lerpColors(a.sky, b.sky, f); hemi.groundColor.lerpColors(a.gnd, b.gnd, f); hemi.intensity = a.hi + (b.hi - a.hi) * f;
+    night = clamp(v - .7); skyU.stars.value = clamp(v - 1);
+  }
+
+  // Ground, road, hills
+  const grass = add(scene, new T.CircleGeometry(340, 48), clay('#79c45f', 1), 0, 0, -60, 1, 1, 1, false); grass.rotation.x = -Math.PI / 2;
+  const road = add(scene, new T.PlaneGeometry(6, 170), clay('#ffe9bd', 1), 0, .03, -50, 1, 1, 1, false); road.rotation.x = -Math.PI / 2;
+  [M.red, M.red].forEach((m, i) => add(scene, G.box, m, i ? 3.1 : -3.1, .1, -50, .3, .25, 170, false));
+  const hills = [clay('#74c263', 1), clay('#98d97c', 1)];
+  for (let i = 0; i < 26; i++) {
+    const s = i % 2 ? 1 : -1, r = 14 + rnd() * 18;
+    add(scene, G.ball, hills[i % 2], s * (44 + r * .6 + rnd() * 40), -r * .3, 30 - i * 8.5, r * 1.4, r * .75, r, false);
+  }
+
+  // Topiary trees shaped like the mouse, lamps, clouds (instanced)
+  const dummy = new T.Object3D();
+  function scatter(geo, mat, list, shadow){
+    const m = new T.InstancedMesh(geo, mat, list.length);
+    list.forEach(([x, y, z, sx, sy = sx, sz = sx], i) => { dummy.position.set(x, y, z); dummy.scale.set(sx, sy, sz); dummy.updateMatrix(); m.setMatrixAt(i, dummy.matrix); });
+    m.castShadow = shadow; m.receiveShadow = shadow; m.frustumCulled = false; scene.add(m); return m;
+  }
+  const heads = [[], []], trunks = [], poles = [], lampBulbs = [], puffs = [], halos = [];
+  for (let i = 0; i < 64; i++) {
+    const side = i % 2 ? 1 : -1, z = 12 - i * 2.3 + rnd() * 2, x = side * (8.5 + rnd() * 20), s = .9 + rnd() * .8;
+    if ((x > 3 && Math.abs(z + 26) < 7) || (Math.abs(z + 58) < 7 && Math.abs(x) < 15) || z < -108 && Math.abs(x) < 22) continue;
+    trunks.push([x, s * .7, z, .2 * s, 1.5 * s, .2 * s]);
+    heads[i % 3 ? 0 : 1].push([x, 2.3 * s, z, 1.15 * s], [x - s, 3.3 * s, z, .66 * s], [x + s, 3.3 * s, z, .66 * s]);
+  }
+  for (let z = 8; z > -108; z -= 9) for (const x of [-4.4, 4.4]) {
+    poles.push([x, 1.6, z, .09, 3.2, .09]); lampBulbs.push([x, 3.4, z, .34]); halos.push([x, 3.4, z]);
+  }
+  for (let i = 0; i < 34; i++) {
+    const x = (rnd() - .5) * 150, y = 22 + rnd() * 26, z = 10 - rnd() * 170, s = 1.6 + rnd() * 2.2;
+    if (Math.abs(x) < 15) continue;
+    puffs.push([x, y, z, s * 1.5, s, s], [x - s * 1.5, y - s * .25, z, s, s * .7, s * .8], [x + s * 1.5, y - s * .2, z, s * 1.1, s * .75, s * .8]);
+  }
+  [[-11,29,-92,3],[12,32,-96,3.6],[-15,40,-98,4],[10,25,-84,2],[-7,25,-78,1.6]].forEach(([x, y, z, s]) =>
+    puffs.push([x, y, z, s * 1.5, s, s], [x - s * 1.5, y - s * .25, z, s, s * .7, s * .8], [x + s * 1.5, y - s * .2, z, s * 1.1, s * .75, s * .8]));
+  scatter(G.ball, clay('#3fa55a', .9), heads[0], true); scatter(G.ball, clay('#6cc04a', .9), heads[1], true);
+  scatter(G.cyl, M.wood, trunks, true); scatter(G.cyl, M.black, poles, true);
+  const bulbMat = glow('#fff3c4'); scatter(G.ball, bulbMat, lampBulbs, false);
+  const cloudMat = new T.MeshStandardMaterial({color: '#fff', roughness: 1, emissive: '#fff', emissiveIntensity: .25});
+  scatter(G.ball, cloudMat, puffs, false);
+
+  // ---- Gate ----
+  const stripes = canvasTex(128, 128, (c, w) => { c.fillStyle = '#fff6e2'; c.fillRect(0, 0, w, w); c.fillStyle = '#dc1c28';
+    for (const o of [-w, 0, w]) { c.beginPath(); c.moveTo(o, 0); c.lineTo(o + w / 2, 0); c.lineTo(o + w * 1.5, w); c.lineTo(o + w, w); c.fill(); } }, 2, 3);
+  const striped = new T.MeshStandardMaterial({map: stripes, roughness: .55});
+  for (const x of [-5, 5]) {
+    add(scene, G.cyl, striped, x, 3.2, 0, 1, 6.4, 1);
+    add(scene, G.cyl, M.gold, x, .3, 0, 1.35, .6, 1.35); add(scene, G.cyl, M.gold, x, 6.5, 0, 1.25, .4, 1.25);
+    add(scene, G.ball, M.gBlack, x, 7.9, 0, 1.15); add(scene, G.ball, M.gBlack, x - .95, 8.95, 0, .68); add(scene, G.ball, M.gBlack, x + .95, 8.95, 0, .68);
+  }
+  const arch = add(scene, new T.TorusGeometry(5, .42, 16, 48, Math.PI), M.red, 0, 6.2, 0); arch.scale.y = .42;
+  const archBulbs = [];
+  for (let i = 1; i < 20; i++) { const a = i / 20 * Math.PI; archBulbs.push([Math.cos(a) * 5, 6.2 + Math.sin(a) * 2.1, .5, .15]); }
+  scatter(G.ball, bulbMat, archBulbs, false);
+
+  // Foil balloon letters
+  const line = (...p) => p.slice(1).map((q, i) => new T.LineCurve3(V(...p[i], 0), V(...q, 0)));
+  const curve = (p, closed) => [new T.CatmullRomCurve3(p.map(q => V(...q, 0)), closed)];
+  const glyphs = [
+    [-3.35, 'gRed', curve([[.58,.62],[.12,1],[-.48,.82],[-.5,.3],[.05,0],[.54,-.32],[.5,-.82],[-.1,-1],[-.6,-.66]])],
+    [-1.5, 'gGold', [...line([-.52,1],[-.52,-1]), ...line([.52,1],[.52,-1]), ...line([-.5,0],[.5,0])]],
+    [-.18, 'gRed', line([0,1],[0,-1])],
+    [1.2, 'gGold', [...line([-.62,1],[0,-1]), ...line([0,-1],[.62,1])]],
+    [3.2, 'gRed', curve(Array.from({length: 12}, (_, i) => [Math.cos(i / 12 * 6.283) * .68, Math.sin(i / 12 * 6.283)]), true)]
+  ];
+  const letters = glyphs.map(([x, m, curves], i) => {
+    const g = group(x * 1.3, 11.2, .6); g.scale.setScalar(1.3);
+    curves.forEach(c => {
+      add(g, new T.TubeGeometry(c, c.closed ? 64 : 40, .31, 20, !!c.closed), M[m], 0, 0, 0);
+      if (!c.closed) for (const t of [0, 1]) { const p = c.getPoint(t); add(g, G.ball, M[m], p.x, p.y, 0, .31); }
+    });
+    g.userData = {tap: 'letter', i, hop: 0}; return g;
+  });
+
+  // Mouse balloons
+  const stringGeo = new T.CylinderGeometry(.02, .02, 3, 5);
+  const floats = Array.from({length: 11}, (_, i) => {
+    const g = group(0, 0, 0), m = [M.gRed, M.gBlack, M.gGold, M.gCream][i % 4];
+    add(g, G.ball, m, 0, 0, 0, 1); add(g, G.ball, m, -.86, .92, 0, .6); add(g, G.ball, m, .86, .92, 0, .6); add(g, stringGeo, M.wood, 0, -2.4, 0);
+    g.scale.setScalar(.62 + rnd() * .3);
+    g.userData = {tap: 'balloon', x: (i % 2 ? 1 : -1) * (2.5 + rnd() * 8), z: -9 + rnd() * 11, off: rnd() * 22, v: .7 + rnd() * .6, gone: 0};
+    return g;
+  });
+
+  // ---- Clock tower: hands settle on seven, the party hour ----
+  const tower = group(9, 0, -26); tower.rotation.y = -.5;
+  add(tower, G.box, M.gold, 0, 2.8, 0, 3.4, 5.6, 3.4); add(tower, G.box, M.red, 0, 5.7, 0, 4, .4, 4); add(tower, G.box, M.red, 0, .25, 0, 4.2, .5, 4.2);
+  add(tower, G.box, M.wood, 0, 1.4, 1.72, 1.3, 2.2, .1); add(tower, G.ball, M.gold, .4, 1.4, 1.82, .1);
+  const face = group(0, 8.6, .3, tower);
+  const disc = (m, x, y, z, r, d) => { const o = add(face, G.cyl, m, x, y, z, r, d, r); o.rotation.x = Math.PI / 2; return o; };
+  disc(M.gBlack, 0, 0, 0, 2.9, 1.2); disc(M.gBlack, -2.5, 2.7, -.1, 1.7, .9); disc(M.gBlack, 2.5, 2.7, -.1, 1.7, .9); disc(M.cream, 0, 0, .62, 2.45, .12);
+  for (let i = 0; i < 12; i++) { const a = i / 12 * 6.283, big = i % 3 === 0; const o = add(face, G.box, big ? M.red : M.black, Math.sin(a) * 2.05, Math.cos(a) * 2.05, .72, .13, big ? .5 : .28, .06); o.rotation.z = -a; }
+  const hand = (len, w, m) => { const g = group(0, 0, .82, face); add(g, G.box, m, 0, len / 2, 0, w, len, .08); add(g, G.ball, M.cream, 0, len, .03, w * 1.25, w * 1.25, .1); return g; };
+  const hour = hand(1.15, .24, M.black), minute = hand(1.75, .17, M.red); add(face, G.ball, M.gGold, 0, 0, .86, .2);
+
+  // ---- Ferris wheel ----
+  const R = 9.5, WY = 13, WZ = -58, wheel = group(0, WY, WZ);
+  for (const z of [-.9, .9]) {
+    add(wheel, new T.TorusGeometry(R - 2.6, .16, 10, 90), M.red, 0, 0, z); add(wheel, new T.TorusGeometry(R - 5.2, .1, 8, 60), M.gold, 0, 0, z);
+    for (let i = 0; i < 14; i++) { const a = i / 14 * 6.283, s = add(wheel, G.cyl, i % 2 ? M.cream : M.gold, Math.sin(a) * (R - 2.6) / 2, Math.cos(a) * (R - 2.6) / 2, z, .08, R - 2.6, .08); s.rotation.z = -a; }
+  }
+  const hub = add(wheel, G.cyl, M.gBlack, 0, 0, 0, 1.3, 2.6, 1.3); hub.rotation.x = Math.PI / 2;
+  const rimBulbs = [[], []];
+  for (let i = 0; i < 56; i++) { const a = i / 56 * 6.283; rimBulbs[i % 2].push([Math.sin(a) * (R - 2.6), Math.cos(a) * (R - 2.6), 1.1, .15]); }
+  const chase = rimBulbs.map(l => { const m = glow('#fff3c4'), s = scatter(G.ball, m, l, false); wheel.add(s); return m; });
+  for (const z of [-2, 2]) for (const x of [-1, 1]) { const l = add(scene, G.cyl, M.cream, x * 3, WY / 2, WZ + z * 1.05, .28, WY * 1.1, .28); l.rotation.z = x * .44; }
+  add(scene, G.box, M.red, 0, .4, WZ, 15, .8, 6.5);
+
+  function roundRect(w, h, r){
+    const s = new T.Shape(), x = -w / 2, y = -h / 2;
+    s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.absarc(x + w - r, y + r, r, -Math.PI / 2, 0); s.lineTo(x + w, y + h - r); s.absarc(x + w - r, y + h - r, r, 0, Math.PI / 2);
+    s.lineTo(x + r, y + h); s.absarc(x + r, y + h - r, r, Math.PI / 2, Math.PI); s.lineTo(x, y + r); s.absarc(x + r, y + r, r, Math.PI, Math.PI * 1.5); return s;
+  }
+  const PW = 3.5, PH = PW * 1.25;
+  const frameGeo = new T.ExtrudeGeometry(roundRect(PW + .5, PH + .5, .5), {depth: .3, bevelSize: .08, bevelThickness: .08, bevelSegments: 4, curveSegments: 10});
+  const photoGeo = new T.ShapeGeometry(roundRect(PW, PH, .32), 10), uv = photoGeo.attributes.uv;
+  for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) / PW + .5, uv.getY(i) / PH + .5);
+  const loader = new T.TextureLoader();
+  const cabins = figures.map((f, i) => {
+    const a = i / 7 * 6.283, g = group(Math.sin(a) * R, Math.cos(a) * R, 2.6, wheel), m = [M.gRed, M.gGold, M.gBlack][i % 3];
+    add(g, frameGeo, m, 0, 0, 0);
+    for (const x of [-1.75, 1.75]) { const e = add(g, G.cyl, m, x, PH / 2 + .75, .1, 1.05, .34, 1.05); e.rotation.x = Math.PI / 2; }
+    const tex = loader.load(f.querySelector('img').src, undefined, undefined, () => document.documentElement.classList.remove('gl')); tex.encoding = T.sRGBEncoding; tex.anisotropy = 4;
+    add(g, photoGeo, new T.MeshBasicMaterial({map: tex}), 0, 0, .4, 1, 1, 1, false);
+    return g;
+  });
+
+  // ---- Hot-air balloon ----
+  const gore = canvasTex(512, 8, (c, w, h) => { for (let i = 0; i < 12; i++) { c.fillStyle = i % 2 ? '#ffc21f' : '#dc1c28'; c.fillRect(i * w / 12, 0, w / 12 + 1, h); } });
+  const air = group(0, 37, -80);
+  add(air, new T.SphereGeometry(4.6, 48, 32), new T.MeshStandardMaterial({map: gore, roughness: .5}), 0, 0, 0, 1, 1.06, 1);
+  add(air, G.ball, M.black, -4, 4.3, 0, 2.6); add(air, G.ball, M.black, 4, 4.3, 0, 2.6);
+  add(air, G.cyl, M.red, 0, -4.7, 0, 1.6, .5, 1.6);
+  for (const [x, z] of [[-1,-1],[1,-1],[-1,1],[1,1]]) add(air, G.cyl, M.wood, x * .95, -5.9, z * .95, .05, 2.2, .05);
+  add(air, G.box, M.wood, 0, -7.5, 0, 2.4, 1.5, 2.4); add(air, G.box, M.gold, 0, -6.75, 0, 2.6, .2, 2.6);
+  add(air, G.ball, M.gBlack, 0, -6.2, 0, .75); add(air, G.ball, M.gBlack, -.65, -5.45, 0, .45); add(air, G.ball, M.gBlack, .65, -5.45, 0, .45);
+
+  // ---- Cake and castle ----
+  const cake = group(0, 0, -125); cake.userData = {tap: 'cake'};
+  add(cake, G.cyl, M.cream, 0, .25, 0, 7, .5, 7); add(cake, G.cyl, M.gGold, 0, 1.7, 0, 5.6, 2.4, 5.6);
+  add(cake, G.cyl, M.gRed, 0, 4.1, 0, 4.2, 2.6, 4.2); add(cake, G.cyl, M.gBlack, 0, 6.6, 0, 2.9, 2.6, 2.9);
+  for (const [r, y, n] of [[5.5, 2.85, 30], [4.12, 5.35, 22], [2.84, 7.85, 16]]) {
+    add(cake, new T.TorusGeometry(r, .36, 14, 64), M.gCream, 0, y, 0).rotation.x = Math.PI / 2;
+    for (let i = 0; i < n; i++) { const a = i / n * 6.283, l = [.75, .4, 1, .55][i % 4]; add(cake, G.ball, M.gCream, Math.sin(a) * (r + .08), y - l * .5, Math.cos(a) * (r + .08), .3, l, .3); }
+  }
+  for (let i = 0; i < 8; i++) { const a = (i + .5) / 8 * 6.283, b = add(cake, G.ball, M.cream, Math.sin(a) * 4.2, 3.9, Math.cos(a) * 4.2, .5, .72, .2); b.rotation.y = a; }
+  for (const x of [-2.4, 2.4]) add(cake, G.ball, M.gBlack, x, 9, 0, 1.6, 1.6, .9);
+  const one = new T.ExtrudeGeometry(new T.Shape([[-.2,-1.1],[.42,-1.1],[.42,1.1],[-.06,1.1],[-.62,.66],[-.62,.16],[-.2,.36]].map(p => new T.Vector2(...p))), {depth: .35, bevelSize: .14, bevelThickness: .14, bevelSegments: 5});
+  one.center(); add(cake, one, M.gRed, 0, 9.2, 0, 1.05);
+  add(cake, G.cyl, M.cream, .16, 10.7, 0, .05, .5, .05);
+  const flame = group(.16, 10.95, 0, cake);
+  add(flame, G.ball, glow('#ff9a1f'), 0, .42, 0, .34, .62, .34, false); add(flame, G.ball, glow('#fff0a0'), 0, .32, .12, .2, .36, .26, false);
+  const candle = new T.PointLight('#ffa640', 0, 45, 1.6); candle.position.set(0, 12, 3); cake.add(candle);
+  const spot = new T.PointLight('#ffd9a0', 0, 60, 1.4); spot.position.set(0, 12, 18); cake.add(spot);
+
+  const wall = clay('#f3d9ee'), roof = clay('#c21a45'), win = glow('#ffd76a');
+  const castle = group(0, 0, -158);
+  [[0,24,3.6],[-7,17,2.8],[7,17,2.8],[-13.5,12,2.6],[13.5,12,2.6],[-3.6,20,1.6],[3.6,20,1.6]].forEach(([x, h, r]) => {
+    add(castle, G.cyl, wall, x, h / 2, 0, r, h, r, false); add(castle, G.cone, roof, x, h + r * 1.5, 0, r * 1.3, r * 3, r * 1.3, false); add(castle, G.ball, M.gold, x, h + r * 3.1, 0, .35, .35, .35, false);
+    for (let y = 5; y < h - 1; y += 4) { add(castle, G.ball, win, x, y, r, .45, .8, .15, false); halos.push([x, y, -158 + r + .5]); }
+  });
+  add(castle, G.box, wall, 0, 5, -1, 30, 10, 3, false);
+
+  // Night glows
+  const dot = canvasTex(64, 64, c => { const g = c.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, '#fff'); g.addColorStop(.25, 'rgba(255,255,255,.75)'); g.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = g; c.fillRect(0, 0, 64, 64); });
+  const haloMat = new T.PointsMaterial({map: dot, color: '#ffb64a', size: 5, transparent: true, opacity: 0, depthWrite: false, blending: T.AdditiveBlending, fog: false});
+  scene.add(new T.Points(new T.BufferGeometry().setFromPoints(halos.map(h => V(...h))), haloMat));
+
+  // Fireworks: every other one opens as the mouse head
+  const shells = 7, per = 150, N = shells * per, pos = new Float32Array(N * 3).fill(-999), colr = new Float32Array(N * 3), vel = new Float32Array(N * 3);
+  const fwGeo = new T.BufferGeometry(); fwGeo.setAttribute('position', new T.BufferAttribute(pos, 3)); fwGeo.setAttribute('color', new T.BufferAttribute(colr, 3));
+  const fw = new T.Points(fwGeo, new T.PointsMaterial({map: dot, size: 1.5, vertexColors: true, transparent: true, depthWrite: false, blending: T.AdditiveBlending, fog: false}));
+  fw.frustumCulled = false; scene.add(fw);
+  const shell = Array.from({length: shells}, () => ({life: 9, c: new T.Color()})); let nextShell = 0, si = 0;
+  function fire(){
+    const k = si++ % shells, s = shell[k], half = cam.aspect < 1 ? 8 : 20, cx = (Math.random() - .5) * 2 * half, cy = 25 + Math.random() * 9;
+    s.life = 0; s.c.set(['#ff3b46','#ffd23f','#fff3d0','#ff8fc0','#7fd8ff'][si % 5]);
+    for (let j = 0; j < per; j++) {
+      const n = (k * per + j) * 3; let x, y, z;
+      if (si % 2) { const a = Math.random() * 6.283, q = j % 5; const [ox, oy, r] = q < 3 ? [0, -.15, .62] : q === 3 ? [-.62, .58, .37] : [.62, .58, .37]; x = ox + Math.cos(a) * r; y = oy + Math.sin(a) * r; z = 0; }
+      else { const u = Math.random() * 2 - 1, a = Math.random() * 6.283, q = Math.sqrt(1 - u * u), r = .75 + Math.random() * .3; x = q * Math.cos(a) * r; y = u * r; z = q * Math.sin(a) * r; }
+      pos[n] = cx; pos[n + 1] = cy; pos[n + 2] = -146; vel[n] = x * 11; vel[n + 1] = y * 11; vel[n + 2] = z * 11;
+    }
+  }
+  function fireworks(dt){
+    shell.forEach((s, k) => {
+      if (s.life > 3) return;
+      s.life += dt; const drag = Math.exp(-dt * 1.7), b = Math.max(0, 1 - s.life / 2.6);
+      for (let j = 0; j < per; j++) {
+        const n = (k * per + j) * 3;
+        for (let q = 0; q < 3; q++) { pos[n + q] += vel[n + q] * dt; vel[n + q] *= drag; }
+        pos[n + 1] -= s.life * .55 * dt;
+        const f = b * (s.life > 1.1 ? .55 + Math.random() * .45 : 1);
+        colr[n] = s.c.r * f; colr[n + 1] = s.c.g * f; colr[n + 2] = s.c.b * f;
+      }
+    });
+    fwGeo.attributes.position.needsUpdate = fwGeo.attributes.color.needsUpdate = true;
+  }
+
+  // ---- Camera ride: keys tied to page sections ----
+  let keys = [];
+  function layout(){
+    const W = innerWidth, H = innerHeight, a = W / H, t = Math.tan(25 * Math.PI / 180);
+    gl.setPixelRatio(ratio); gl.setSize(W, H, false);
+    cam.aspect = a; cam.setViewOffset(W, H, 0, H * .12, W, H);
+    const fit = (x, y, z, w, h, dx = 0, dy = 0) => {
+      const d = Math.max(h / (2 * t), w / (2 * t * a)), dir = V(dx, dy, 1).normalize().multiplyScalar(d);
+      return [x + dir.x, y + dir.y, z + dir.z, x, y, z];
+    };
+    const at = (id, f) => $(id).offsetTop + f * $(id).offsetHeight;
+    const K = (y, v, tod, pass) => ({y, v: [...v, tod], pass});
+    const E = innerHeight;
+    keys = [
+      K(0, fit(0, 6.6, 0, 13, 22, .12, .03), 0),
+      K(at('gate', .62), [0, 3, 2, 0, 3.2, -14], 0, true),
+      K(at('clock', .05), fit(9, 8, -26, 8.6, 13, -.75, -.1), .05),
+      K(at('clock', 1) - E, fit(9, 8.2, -26, 8, 12.5, -.3, -.04), .15),
+      K(at('wheel', 0), fit(0, 13, WZ, 20, 39, 0, -.08), .3),
+      K(at('wheel', .085), fit(0, WY + R + .35, WZ + 3, 5.9, 9.4), .4),
+      K(at('wheel', 1) - E * 1.25, fit(0, WY + R + .35, WZ + 3, 5.9, 9.4), .85),
+      K(at('sky', .12), fit(0, 34.5, -80, 14, 25, .22, -.12), 1),
+      K(at('sky', 1) - E, fit(0, 34.5, -80, 14, 24, -.22, -.08), 1.15),
+      K(at('night', .3), fit(0, 6, -125, 14, 20, 0, .16), 2),
+      K(at('night', 1) - E, fit(0, 15, -134, 19, 44, 0, -.03), 2)
+    ];
+  }
+  const out = new Array(7);
+  function ride(y){
+    let i = 0; while (i < keys.length - 2 && y > keys[i + 1].y) i++;
+    const a = keys[i], b = keys[i + 1], span = b.y - a.y, u = clamp((y - a.y) / span);
+    const tan = (k, n) => k.pass ? (keys[keys.indexOf(k) + 1].v[n] - keys[keys.indexOf(k) - 1].v[n]) / (keys[keys.indexOf(k) + 1].y - keys[keys.indexOf(k) - 1].y) * span : 0;
+    const u2 = u * u, u3 = u2 * u;
+    for (let n = 0; n < 7; n++) out[n] = (2*u3 - 3*u2 + 1) * a.v[n] + (u3 - 2*u2 + u) * tan(a, n) + (3*u2 - 2*u3) * b.v[n] + (u3 - u2) * tan(b, n);
+    return out;
+  }
+
+  const look = V(0, 0, 0), pointer = {x: 0, y: 0}; let px = 0, py = 0;
+  addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { pointer.x = e.clientX / innerWidth - .5; pointer.y = e.clientY / innerHeight - .5; } });
+
+  let moved = 0; addEventListener('scroll', () => { moved = performance.now(); }, {passive: true});
+  let y = scrollY, stepNow = 0, last = performance.now(), slow = 0, frames = 0;
+  function frame(now){
+    const raw = (now - last) / 1000, dt = Math.min(raw, .05), t = calm ? 0 : now / 1000; last = now;
+    // Weaker phones: drop resolution, then shadows
+    if (raw < .25 && frames++ > 40) { slow += raw > .026 ? 1 : -1; slow = Math.max(0, slow);
+      if (slow > 45) { slow = 0; if (ratio > 1.1) { ratio = Math.max(1, ratio * .75); layout(); } else if (sun.castShadow) sun.castShadow = false; } }
+
+    y += (scrollY - y) * (calm ? 1 : 1 - Math.exp(-dt * 6));
+    const p = ride(y);
+    px += (pointer.x - px) * .05; py += (pointer.y - py) * .05;
+    cam.position.set(p[0] + px * 2.2, Math.max(1.2, p[1] - py * 1.2), p[2]); look.set(p[3], p[4], p[5]); cam.lookAt(look);
+    const open = smooth(y / keys[2].y); scene.fog.near = 30 + open * 40; scene.fog.far = 100 + open * 170;
+    sky.position.copy(cam.position); time(clamp(p[6], 0, 2));
+    sun.target.position.copy(look); sun.position.set(look.x - 16, look.y + 34, look.z + 24);
+
+    letters.forEach((g, i) => { const u = g.userData; u.hop *= Math.exp(-dt * 2.6);
+      g.position.y = 11.2 + Math.sin(t * 1.6 + i * .8) * .16 + Math.abs(Math.sin(t * 9)) * u.hop * 1.6; g.rotation.z = Math.sin(t * 1.2 + i) * .06; g.rotation.y = Math.sin(t * .9 + i * .7) * .22 + u.hop * 6.283; });
+    floats.forEach((g, i) => { const u = g.userData, h = (u.off + t * u.v) % 24; if (h < .4) u.gone = 0;
+      g.visible = !u.gone; g.position.set(u.x + Math.sin(t * .6 + i) * .5, h - 1, u.z); g.rotation.set(0, Math.sin(t * .5 + i) * .5, Math.sin(t + i) * .1); });
+
+    const wind = 1 - smooth((y - $('clock').offsetTop + innerHeight * .6) / (innerHeight * 1.1));
+    minute.rotation.z = wind * 6.283 * 5; hour.rotation.z = -7 / 12 * 6.283 + wind * 6.283 * 1.4;
+    face.rotation.z = Math.sin(t * 2) * .03;
+
+    const f = clamp((y - keys[5].y) / (keys[6].y - keys[5].y)) * 7 - .5, base = Math.floor(f);
+    let aim = clamp(base + smooth((f - base - .32) / .36), 0, 6);
+    if (now - moved > 220) aim = Math.round(aim);
+    stepNow = calm ? Math.round(aim) : stepNow + (aim - stepNow) * (1 - Math.exp(-dt * 9));
+    show(Math.round(stepNow));
+    wheel.rotation.z = stepNow / 7 * 6.283;
+    cabins.forEach((g, i) => { g.rotation.z = -wheel.rotation.z + Math.sin(t * 1.4 + i) * .025 + (aim - stepNow) * .28; g.rotation.y = Math.sin(t * .8 + i) * .07 + px * .5; });
+    const blink = Math.floor(t * 3) % 2; chase[blink].color.set('#fff1b8'); chase[1 - blink].color.set('#e08a1a');
+
+    air.position.y = 37 + Math.sin(t * .7) * .6; air.rotation.y = t * .16; air.rotation.z = Math.sin(t * .5) * .04;
+
+    cloudMat.color.lerpColors(TIMES[0].sky, TIMES[2].low, night); cloudMat.emissive.copy(skyU.low.value); cloudMat.emissiveIntensity = .28;
+    haloMat.opacity = night * .6; win.color.set(night > .25 ? '#ffd76a' : '#8a5f8a');
+    flame.visible = lit; flame.scale.set(1 + Math.sin(t * 17) * .06, 1 + Math.sin(t * 13) * .12, 1); flame.rotation.z = Math.sin(t * 7) * .1;
+    candle.intensity = lit ? night * (1.5 + Math.sin(t * 15) * .2) : 0; spot.intensity = night * (lit ? .2 : .7);
+    if (!lit && night > .5 && !calm && now > nextShell) { fire(); nextShell = now + 420 + Math.random() * 500; }
+    fireworks(dt);
+
+    gl.render(scene, cam);
+    requestAnimationFrame(frame);
+  }
+
+  const ray = new T.Raycaster(), notes = [72, 74, 76, 79, 84];
+  $('world').addEventListener('click', e => {
+    ray.setFromCamera({x: e.clientX / innerWidth * 2 - 1, y: 1 - e.clientY / innerHeight * 2}, cam);
+    let o = ray.intersectObjects([...letters, ...floats.filter(g => g.visible), cake], true)[0]?.object;
+    while (o && !o.userData.tap) o = o.parent;
+    if (!o) return;
+    const u = o.userData;
+    if (u.tap === 'cake') return blow();
+    audio();
+    if (u.tap === 'letter') { u.hop = 1; pluck(notes[u.i], ctx.currentTime, 1, .3, ctx.destination); burst(e.clientX, e.clientY, 10, 6); }
+    else { u.gone = 1; pluck(50, ctx.currentTime, .12, .5, ctx.destination); burst(e.clientX, e.clientY, 30, 8); }
+  });
+  addEventListener('resize', layout);
+  layout();
+  document.documentElement.classList.add('gl');
+  requestAnimationFrame(frame);
+}
+let ok = false;
+if (window.THREE) try { park(); ok = true; } catch (e) { console.error(e); document.documentElement.classList.remove('gl'); }
+if (!ok) { const f = () => show(Math.min(6, Math.floor(steps() * 7))); addEventListener('scroll', f); f(); }
+</script>
+</body>
+</html>

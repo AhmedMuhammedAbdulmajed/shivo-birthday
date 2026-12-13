@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لفة شيفو حوالين الشمس</title>
+<meta name="robots" content="noindex,noimageindex">
+<meta property="og:title" content="لفة شيفو حوالين الشمس">
+<meta property="og:description" content="الجمعة ١٨ ديسمبر ٢٠٢٦، الساعة ٧ مساءً. مستنيينكم">
+<meta property="og:image" content="https://ahmedmuhammedabdulmajed.github.io/shivo-birthday/card.jpg">
+<meta property="og:url" content="https://ahmedmuhammedabdulmajed.github.io/shivo-birthday/space/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: full-screen flight; words sit straight on space at the bottom edge, one step at a time. */
+:root{
+  --space:#070a1c;
+  --red:#e3222e;
+  --gold:#ffc525;
+  --paper:#fff6e2;
+  --ink:#17110f;
+  --body:'Baloo Bhaijaan 2','Segoe UI',Tahoma,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+[hidden]{display:none!important}
+body{background:var(--space);color:var(--paper);font:500 18px/1.5 var(--body)}
+button,a{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--paper);outline-offset:3px}
+canvas{display:none}
+.panel{max-width:520px;margin:0 auto;padding:30px 20px;text-align:center}
+h1,h2{font-weight:800;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(31px,8.4vw,48px)}
+h2{font-size:clamp(28px,7.6vw,42px)}
+.panel p{text-wrap:balance;margin-top:6px}
+.when{font-weight:800;color:var(--gold);font-size:20px}
+.row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:6px 28px;border:0;border-radius:99px;font-weight:800;text-decoration:none;cursor:pointer;background:var(--gold);color:var(--ink);transition:transform .15s}
+.btn:hover{transform:scale(1.04)}.btn:active{transform:scale(.95)}
+.btn.line{background:#070a1c99;color:var(--paper);box-shadow:inset 0 0 0 2px #fff6e2aa}
+.btn.red{background:var(--red);color:var(--paper)}
+.big{min-height:62px;padding:8px 38px;font-size:21px}
+.count{display:flex;justify-content:center;gap:clamp(14px,5vw,30px);margin-top:10px}
+.count b{display:block;min-width:1.4em;font-size:clamp(36px,10vw,50px);line-height:1.15;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums}
+.count span{font-size:15px}
+.count.done{font-size:24px;font-weight:800}
+#bar,.next,#hint{display:none}
+#album figure{margin:0 auto 26px}
+#album img{width:min(80vw,340px);border-radius:24px}
+#album figcaption{font-size:clamp(24px,6.6vw,34px);font-weight:800;line-height:1.3}
+#link{font-size:15px;overflow-wrap:anywhere}
+
+.gl,.gl body{overflow:hidden;overscroll-behavior:none}
+.gl canvas{display:block;position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+.gl .panel{position:fixed;z-index:2;left:0;right:0;bottom:0;max-width:none;padding:70px 18px max(26px,4vh);visibility:hidden;pointer-events:none;
+  background:linear-gradient(#070a1c00,#070a1cb8 45%,#070a1ce0)}
+.gl .panel>*{max-width:560px;margin-inline:auto}
+.gl .panel.on{visibility:visible}
+.gl .panel.on>*{animation:rise .7s cubic-bezier(.2,1.2,.4,1) backwards}
+.gl .panel.on>:nth-child(2){animation-delay:.08s}.gl .panel.on>:nth-child(3){animation-delay:.16s}.gl .panel.on>:nth-child(n+4){animation-delay:.24s}
+.gl .panel.on .btn{pointer-events:auto}
+.gl #album{background:none}
+.gl #album figure{display:none}
+.gl #hint{display:block;font-weight:700}
+.gl #album figure.on{display:block;margin:0 auto;animation:rise .5s cubic-bezier(.2,1.4,.4,1)}
+.gl #album img{display:none}
+.gl #album figcaption{text-shadow:0 2px 10px #070a1c,0 0 26px #070a1c}
+.gl .next{display:flex}
+.gl #bar{position:fixed;z-index:3;top:14px;left:14px;right:14px;display:flex;align-items:center;gap:10px;direction:ltr}
+.icon{width:50px;height:50px;border-radius:50%;border:0;background:#070a1c99;box-shadow:inset 0 0 0 2px #fff6e2aa;display:grid;place-items:center;cursor:pointer}
+.icon svg{width:24px}.icon[aria-pressed=true] .wave{display:none}.icon[aria-pressed=false] .cross{display:none}
+#score{display:none;align-items:center;gap:6px;font-weight:800;font-size:22px;color:var(--gold);font-variant-numeric:tabular-nums;text-shadow:0 1px 8px #070a1c}
+#score svg{width:26px}
+[data-s=flight] #score{display:flex}
+#score.hit{animation:hit .25s}
+#when{margin-left:auto;min-height:50px;padding:4px 22px}
+[data-s=date] #when,[data-s=cake] #when{display:none}
+@keyframes rise{from{transform:translateY(34px);opacity:0}}
+@keyframes hit{40%{transform:scale(1.35)}}
+@media (max-height:640px){.gl .panel{padding-top:40px}.big{min-height:52px}.count b{font-size:32px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-s="title">
+<canvas id="world" aria-hidden="true"></canvas>
+
+<div id="bar">
+  <button class="icon" id="mute" aria-pressed="false" aria-label="كتم الصوت">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500Z"/><path class="wave" d="M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="cross" d="m16 9.500 5 5m0-5-5 5"/></svg>
+  </button>
+  <div id="score" aria-label="النجوم"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.600 7 .8-5.200 4.800 1.400 7L12 17.700 5.800 21.200l1.400-7L2 9.400l7-.8Z"/></svg><span id="stars">٠</span></div>
+  <button class="btn line" id="when">الموعد</button>
+</div>
+
+<main>
+  <section class="panel on" id="title">
+    <h1>شيفو بيكمّل أول لفة حوالين الشمس</h1>
+    <p>أشرف أحمد محمد بيتم سنته الأولى</p>
+    <p class="when">الجمعة ١٨ ديسمبر، ٧ مساءً</p>
+    <div class="row"><button class="btn big" id="launch">اركب الصاروخ معاه</button></div>
+  </section>
+
+  <section class="panel" id="album" aria-label="صور أول سنة">
+    <p id="hint">حرّك صباعك واجمع النجوم لشيفو</p>
+    <figure><img src="p1.webp" alt="صورة سونار"><figcaption>أول إشارة وصلت مني</figcaption></figure>
+    <figure><img src="p2.webp" alt="شيفو مولود في سريره"><figcaption>تم الهبوط على كوكب الأرض</figcaption></figure>
+    <figure><img src="p3.webp" alt="شيفو نايم بجوانتي أصفر"><figcaption>جوانتي رواد الفضاء</figcaption></figure>
+    <figure><img src="p4.webp" alt="شيفو نايم بلبس عليه دباديب"><figcaption>وضع توفير الطاقة</figcaption></figure>
+    <figure><img src="p5.webp" alt="شيفو بيبتسم"><figcaption>الكابتن بيخطط لمقلب</figcaption></figure>
+    <figure><img src="p6.webp" alt="شيفو بلبس رمضان"><figcaption>أول رمضان على الكوكب</figcaption></figure>
+    <figure><img src="p7.webp" alt="شيفو أكبر شوية ونايم"><figcaption>بيشحن للسنة التانية</figcaption></figure>
+    <div class="row next"><button class="btn line" id="next">كمّل الرحلة</button></div>
+  </section>
+
+  <section class="panel" id="date">
+    <h2>موعد الهبوط</h2>
+    <p class="when">الجمعة ١٨ ديسمبر ٢٠٢٦، الساعة ٧ مساءً</p>
+    <div class="count" id="count" role="timer">
+      <div><b id="d">٠</b><span>يوم</span></div><div><b id="h">٠</b><span>ساعة</span></div>
+      <div><b id="m">٠</b><span>دقيقة</span></div><div><b id="s">٠</b><span>ثانية</span></div>
+    </div>
+    <div class="row"><a class="btn line" id="cal" target="_blank" rel="noopener" href="#">أضف للتقويم</a><button class="btn" id="tocake">يلا على التورتة</button></div>
+  </section>
+
+  <section class="panel" id="cake">
+    <h2 id="wish" aria-live="polite">اطفي الشمعة مع شيفو</h2>
+    <p id="say">امسح بصباعك بسرعة على الشمعة</p>
+    <div class="row" id="unlit"><button class="btn red" id="blow">أو اطفيها من هنا</button></div>
+    <div class="row" id="after" hidden>
+      <a class="btn" id="wa" target="_blank" rel="noopener" href="#">ابعتها واتساب</a>
+      <button class="btn line" id="copy">انسخ الرابط</button>
+      <button class="btn line" id="again">لفة كمان</button>
+    </div>
+    <p id="link" aria-live="polite"></p>
+  </section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const PAGE = 'https://ahmedmuhammedabdulmajed.github.io/shivo-birthday/space/';
+const FACE = 'data:image/webp;base64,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';
+const START = Date.parse('2026-12-18T19:00:00+02:00');
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const smooth = v => { v = clamp(v); return v * v * (3 - 2 * v); };
+const ar = n => n.toLocaleString('ar-EG');
+
+$('cal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' +
+  encodeURIComponent('عيد ميلاد شيفو الأول') + '&dates=20261218T190000/20261218T220000&ctz=Africa/Cairo';
+function tick(){
+  const left = Math.floor((START - Date.now()) / 1000);
+  if (left <= 0) { clearInterval(timer); $('count').className = 'count done'; $('count').textContent = 'كل سنة وأنت طيب يا شيفو'; return; }
+  $('d').textContent = ar(Math.floor(left / 86400));
+  $('h').textContent = ar(Math.floor(left / 3600) % 24);
+  $('m').textContent = ar(Math.floor(left / 60) % 60);
+  $('s').textContent = ar(left % 60);
+}
+const timer = setInterval(tick, 1000); tick();
+$('copy').onclick = async () => {
+  try { await navigator.clipboard.writeText(PAGE); $('link').textContent = 'تم نسخ الرابط'; }
+  catch { $('link').textContent = PAGE; }
+};
+
+// ================= Sound =================
+let ctx, master, muted = false, tuneTimer, playing;
+function audio(){
+  if (!ctx) { ctx = new AudioContext(); master = ctx.createGain(); master.gain.value = muted ? 0 : 1; master.connect(ctx.destination); }
+  ctx.resume(); return ctx;
+}
+function pluck(midi, at, len, vol, out = master){
+  [[1,vol],[3,vol*.2]].forEach(([mult, v]) => {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.frequency.value = 440 * 2 ** ((midi - 69) / 12) * mult;
+    g.gain.setValueAtTime(v, at); g.gain.exponentialRampToValueAtTime(.0001, at + len);
+    o.connect(g).connect(out); o.start(at); o.stop(at + len);
+  });
+}
+function rush(len, from, to, vol){
+  if (!ctx) return;
+  const n = ctx.sampleRate * len, buf = ctx.createBuffer(1, n, ctx.sampleRate), d = buf.getChannelData(0);
+  for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+  const src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(), t = ctx.currentTime;
+  src.buffer = buf; f.type = 'lowpass'; f.frequency.setValueAtTime(from, t); f.frequency.exponentialRampToValueAtTime(to, t + len);
+  g.gain.setValueAtTime(.001, t); g.gain.linearRampToValueAtTime(vol, t + len * .35); g.gain.linearRampToValueAtTime(.001, t + len);
+  src.connect(f).connect(g).connect(master); src.start();
+}
+// [MIDI note, beats, bass note]
+const BIRTHDAY = [[67,.75],[67,.25],[69,1,48],[67,1,55],[72,1,55],[71,2,43],[67,.75],[67,.25],[69,1,43],[67,1,50],[74,1,50],[72,2,48],
+  [67,.75],[67,.25],[79,1,48],[76,1,55],[72,1,55],[71,1,53],[69,1,57],[77,.75],[77,.25],[76,1,48],[72,1,55],[74,1,43],[72,3,48]];
+const CRUISE = [[48,[60,64,67,72]],[45,[60,64,69,72]],[41,[60,65,69,72]],[43,[59,62,67,74]]]
+  .flatMap(([bass, c]) => [0,1,2,3,2,1,2,3].map((k, i) => [c[k], .5, i % 4 ? 0 : bass]));
+function play(tune){
+  clearTimeout(tuneTimer); playing?.disconnect(); playing = null;
+  if (!tune) return;
+  audio(); const out = playing = ctx.createGain(); out.connect(master);
+  const soft = tune === CRUISE, beat = soft ? .46 : .5;
+  (function once(){
+    const from = ctx.currentTime + .08; let at = from;
+    for (const [note, beats, bass] of tune) {
+      pluck(note + 12, at, beats * beat + .7, soft ? .07 : .2, out);
+      if (bass) pluck(bass, at, .9, soft ? .12 : .16, out);
+      at += beats * beat;
+    }
+    tuneTimer = setTimeout(once, (at - from + (soft ? -.06 : .5)) * 1000);
+  })();
+}
+$('mute').onclick = () => {
+  muted = !muted; if (master) master.gain.value = muted ? 0 : 1;
+  $('mute').setAttribute('aria-pressed', muted); $('mute').setAttribute('aria-label', muted ? 'تشغيل الصوت' : 'كتم الصوت');
+};
+
+// ================= Trip state =================
+const figures = [...document.querySelectorAll('#album figure')];
+const TR = 4.2, DW = 4.4, LEG = TR + DW;            // seconds flying, seconds at a photo
+let state = 'title', since = 0, ft = 0, score = 0, lit = true, wind = 0, enter = () => {};
+function go(s){
+  state = document.body.dataset.s = s; since = performance.now();
+  for (const p of document.querySelectorAll('.panel')) p.classList.toggle('on', p.id === (s === 'flight' ? 'album' : s === 'launch' ? '' : s));
+  enter(s);
+}
+function caption(i, hint){
+  figures.forEach((f, k) => f.classList.toggle('on', k === i));
+  $('hint').style.display = hint ? 'block' : 'none';
+  $('next').parentNode.style.visibility = i >= 0 ? 'visible' : 'hidden';
+}
+function addStar(){
+  score++; $('stars').textContent = ar(score);
+  const el = $('score'); el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit');
+  if (ctx) pluck([72,74,76,79,81,84,86,88,91][score % 9], ctx.currentTime, .6, .16);
+}
+function setLit(v){
+  lit = v; wind = 0;
+  $('unlit').hidden = !v; $('after').hidden = v;
+  $('wish').textContent = v ? 'اطفي الشمعة مع شيفو' : 'كل سنة وأنت طيب يا شيفو';
+  $('say').textContent = v ? 'امسح بصباعك بسرعة على الشمعة' :
+    (score ? `جمعت ${ar(score)} نجمة هدية ليه. ` : '') + 'مستنيينكم في الحفلة، عائلة شيفو';
+  $('wa').href = 'https://wa.me/?text=' + encodeURIComponent((score ? `جمعت ${ar(score)} نجمة لشيفو في رحلته حوالين الشمس!\n` : '') +
+    'عيد ميلاد شيفو الأول، الجمعة ١٨ ديسمبر الساعة ٧ مساءً\n' + PAGE);
+}
+setLit(true);
+const toDate = () => { audio(); if (!playing) play(CRUISE); go('date'); };
+$('launch').onclick = () => { audio(); score = 0; $('stars').textContent = ar(0); go('launch'); };
+$('when').onclick = toDate;
+$('tocake').onclick = () => { setLit(true); go('cake'); };
+$('next').onclick = () => { ft = (Math.floor(ft / LEG) + 1) * LEG + (calm ? TR + .1 : 0); };
+$('again').onclick = () => { score = 0; $('stars').textContent = ar(0); go('launch'); };
+
+// ================= Space =================
+function space(){
+  const T = THREE, V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), PI2 = Math.PI * 2;
+  const gl = new T.WebGLRenderer({canvas: $('world'), antialias: true, powerPreference: 'high-performance'});
+  let ratio = Math.min(devicePixelRatio, 2);
+  gl.outputEncoding = T.sRGBEncoding;
+  const scene = new T.Scene(), cam = new T.PerspectiveCamera(55, 1, .1, 900); scene.add(cam);
+  let seed = 18; const rnd = (a = 0, b = 1) => a + (b - a) * ((seed = seed * 16807 % 2147483647) / 2147483647);
+  const hex = c => new T.Color(c).convertSRGBToLinear();
+  const NOISE = `float h(vec3 p){return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453);}
+    float n(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+      return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),
+                 mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z);}
+    float fbm(vec3 p){return n(p)*.5+n(p*2.1+3.)*.27+n(p*4.3+7.)*.15+n(p*8.7+1.)*.08;}`;
+
+  // Nebula: painted once into a cube map
+  const cubeRT = new T.WebGLCubeRenderTarget(innerWidth < 700 ? 768 : 1024); cubeRT.texture.encoding = T.sRGBEncoding;
+  const nebula = new T.Mesh(new T.SphereGeometry(10, 32, 20), new T.ShaderMaterial({side: T.BackSide,
+    vertexShader: 'varying vec3 p;void main(){p=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    fragmentShader: NOISE + `varying vec3 p;void main(){
+      float a=fbm(p*2.2+fbm(p*3.)*1.6),b=fbm(p*3.1+9.),c=fbm(p*1.7+20.);
+      vec3 col=vec3(.02,.03,.1);
+      col+=vec3(.62,.1,.2)*pow(smoothstep(.42,.85,a),1.6)*1.2;
+      col+=vec3(.05,.2,.5)*pow(smoothstep(.4,.85,b),1.3);
+      col+=vec3(.95,.5,.14)*pow(smoothstep(.52,.9,a*c*1.9),2.)*1.1;
+      vec3 g=p*95.,i=floor(g);float s=h(i);float d=length(fract(g)-.5);
+      col+=step(.985,s)*smoothstep(.32,.0,d)*mix(vec3(1.,.85,.65),vec3(.75,.87,1.),h(i+5.))*(.4+h(i+2.));
+      gl_FragColor=vec4(col+(h(p*800.)-.5)*.012,1.);}`}));
+  const nebScene = new T.Scene(); nebScene.add(nebula);
+  new T.CubeCamera(.1, 50, cubeRT).update(gl, nebScene); scene.background = cubeRT.texture;
+
+  // Light
+  scene.add(new T.HemisphereLight('#cfd8ff', '#5a2a3a', .55));
+  const sunLight = new T.PointLight('#ffdf9e', 1.15, 0); scene.add(sunLight);
+  const fill = new T.DirectionalLight('#fff4e0', .7); fill.position.set(-3, 6, 4); cam.add(fill, fill.target); fill.target.position.set(0, 0, -10);
+
+  const room = new T.Scene(); room.background = new T.Color('#2a2f55');
+  [[-5,6,5,5,5,'#fff'],[6,3,4,2,6,'#ffd89a'],[0,-7,2,14,6,'#7a1f35'],[0,8,-3,10,4,'#fff']].forEach(([x,y,z,w,h,c]) => {
+    const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({color: c, side: T.DoubleSide})); m.position.set(x, y, z); m.lookAt(0, 0, 0); room.add(m); });
+  const env = new T.PMREMGenerator(gl).fromScene(room, .03).texture;
+  const gloss = (c, o = {}) => new T.MeshPhysicalMaterial({color: hex(c), roughness: .22, clearcoat: 1, clearcoatRoughness: .05, envMap: env, envMapIntensity: .8, ...o});
+  const M = {red: gloss('#dc1420'), gold: gloss('#ffb500'), black: gloss('#17110f'), cream: gloss('#fff0da')};
+  const basic = (c, o = {}) => new T.MeshBasicMaterial({color: hex(c), ...o});
+  const glowMat = (c, op = 1) => basic(c, {transparent: true, opacity: op, blending: T.AdditiveBlending, depthWrite: false});
+  const G = {ball: new T.SphereGeometry(1, 40, 28), low: new T.SphereGeometry(1, 14, 10), cyl: new T.CylinderGeometry(1, 1, 1, 40), box: new T.BoxGeometry(1, 1, 1)};
+  function add(parent, geo, mat, x = 0, y = 0, z = 0, sx = 1, sy = sx, sz = sx){ const m = new T.Mesh(geo, mat); m.position.set(x, y, z); m.scale.set(sx, sy, sz); parent.add(m); return m; }
+  const group = (parent = scene) => { const g = new T.Group(); parent.add(g); return g; };
+  function canvasTex(w, h, paint){ const c = document.createElement('canvas'); c.width = w; c.height = h; paint(c.getContext('2d'), w, h); const t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; t.anisotropy = 4; return t; }
+  const dot = canvasTex(64, 64, c => { const g = c.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, '#fff'); g.addColorStop(.2, 'rgba(255,255,255,.7)'); g.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = g; c.fillRect(0, 0, 64, 64); });
+  const halo = (parent, c, s, op = 1) => { const o = new T.Sprite(new T.SpriteMaterial({map: dot, color: c, opacity: op, blending: T.AdditiveBlending, depthWrite: false, transparent: true})); o.scale.setScalar(s); parent.add(o); return o; };
+
+  // ---- The orbit ----
+  const SEG = 78, LAP = SEG * 8, RO = LAP / PI2, UP = V(0, 1, 0);
+  const at = s => { const a = s / RO; return V(RO * Math.cos(a), 7 * Math.sin(a * 3), RO * Math.sin(a)); };
+  function frameAt(s){
+    const p = at(s), t = at(s + .5).sub(at(s - .5)).normalize(), r = t.clone().cross(UP).normalize(), u = r.clone().cross(t);
+    return {p, t, r, u};
+  }
+  const place = (o, s, x = 0, y = 0, z = 0) => { const f = frameAt(s + z); o.position.copy(f.p).addScaledVector(f.r, x).addScaledVector(f.u, y);
+    o.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(f.r, f.u, f.t.clone().negate())); return o; };
+
+  // ---- Sun, wearing ears ----
+  const sunMat = new T.ShaderMaterial({uniforms: {time: {value: 0}},
+    vertexShader: 'varying vec3 p,q;void main(){p=normalize(position);q=normalize(normalMatrix*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    fragmentShader: NOISE + `varying vec3 p,q;uniform float time;void main(){
+      float f=fbm(p*4.+vec3(0.,time*.12,time*.05)+fbm(p*7.-time*.08)*.9);
+      vec3 c=mix(vec3(.93,.2,.04),vec3(1.,.72,.1),smoothstep(.28,.55,f));c=mix(c,vec3(1.,.97,.75),smoothstep(.55,.78,f));
+      float rim=pow(1.-max(0.,q.z),2.5);gl_FragColor=vec4(c+vec3(1.,.55,.1)*rim*.7,1.);}`});
+  const sun = group(); add(sun, G.ball, sunMat, 0, 0, 0, 21);
+  const ears = [group(), group()]; ears.forEach(e => { sun.add(e); add(e, G.ball, sunMat, 0, 0, 0, 12.5); });
+  halo(sun, '#ff8a2a', 150, .75); halo(sun, '#ffcf6a', 84, .6);
+
+  // ---- Planets ----
+  const skins = [
+    (c, w, h) => { c.fillStyle = '#dc1c28'; c.fillRect(0, 0, w, h); c.fillStyle = '#fff2d6'; for (let y = 0; y < 6; y++) for (let x = 0; x < 12; x++) { c.beginPath(); c.arc((x + (y % 2) / 2 + .25) * w / 12, (y + .5) * h / 6, 11, 0, 7); c.fill(); } },
+    (c, w, h) => { ['#ffc21f','#f39a12','#ffd95c','#e87f10','#ffe9a8','#f5a81a','#ffc94a'].forEach((k, i) => { c.fillStyle = k; c.fillRect(0, i * h / 7, w, h / 7 + 1); }); },
+    (c, w, h) => { c.fillStyle = '#ffd24a'; c.fillRect(0, 0, w, h); for (let i = 0; i < 60; i++) { const x = rnd(0, w), y = rnd(h * .12, h * .88), r = rnd(4, 17); c.fillStyle = '#d9921a'; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); c.fillStyle = '#eeb12e'; c.beginPath(); c.arc(x + 2, y + 2, r * .8, 0, 7); c.fill(); } },
+    (c, w, h) => { c.fillStyle = '#2a9fd6'; c.fillRect(0, 0, w, h); c.fillStyle = '#7ed36a'; for (let i = 0; i < 26; i++) { const x = rnd(0, w), y = rnd(h * .2, h * .8); for (let k = 0; k < 5; k++) { c.beginPath(); c.arc(x + rnd(-20, 20), y + rnd(-14, 14), rnd(8, 20), 0, 7); c.fill(); } } },
+    (c, w, h) => { for (let i = 0; i < 16; i++) { c.fillStyle = i % 2 ? '#dc1c28' : '#fff2d6'; c.fillRect(i * w / 16, 0, w / 16 + 1, h); } },
+    (c, w, h) => { c.fillStyle = '#231a18'; c.fillRect(0, 0, w, h); c.fillStyle = '#ffc21f'; for (let i = 0; i < 90; i++) { c.beginPath(); c.arc(rnd(0, w), rnd(0, h), rnd(2, 6), 0, 7); c.fill(); } }
+  ].map(p => new T.MeshStandardMaterial({map: canvasTex(512, 256, p), roughness: .6}));
+  const planets = [];
+  function planet(s, x, y, r, k, ring){
+    const g = place(group(), s, x, y), body = group(g); body.rotation.z = rnd(-.4, .4);
+    add(body, G.ball, skins[k], 0, 0, 0, r);
+    add(g, G.ball, skins[k], -r * .86, r * .9, 0, r * .56); add(g, G.ball, skins[k], r * .86, r * .9, 0, r * .56);
+    if (ring) for (const [a, b, c] of [[1.45, 1.8, '#fff0cf'], [1.86, 2.1, '#ffb52e'], [2.15, 2.25, '#e3222e']]) {
+      const o = add(g, new T.RingGeometry(r * a, r * b, 90), basic(c, {side: T.DoubleSide, transparent: true, opacity: .85}));  o.rotation.set(-1.25, .25, 0); }
+    halo(g, ['#ff5a5a','#ffb84a','#ffd66a','#6ac8ff','#ff8a8a','#ffb84a'][k], r * 4.4, .28);
+    planets.push(body);
+  }
+  planet(SEG * .62, 15, 4, 6, 3); planet(SEG * 1.45, -19, -3, 7.5, 2); planet(SEG * 1.75, 13, 7, 3.4, 0);
+  planet(SEG * 2.8, -22, 6, 7, 4); planet(SEG * 3.8, 15, -7, 4.2, 5); planet(SEG * 4.55, -44, 3, 15, 1, true);
+  planet(SEG * 5.85, -18, 6, 5.5, 0); planet(SEG * 6.5, -19, -6, 6.5, 5); planet(SEG * 7.35, -20, 7, 7, 2);
+
+  // ---- Things along the way (instanced) ----
+  const dummy = new T.Object3D();
+  function many(geo, mat, n, fn){ const m = new T.InstancedMesh(geo, mat, n); for (let i = 0; i < n; i++) { dummy.scale.set(1, 1, 1); fn(dummy, i, m); dummy.updateMatrix(); m.setMatrixAt(i, dummy.matrix); } m.frustumCulled = false; scene.add(m); return m; }
+  many(G.box, glowMat('#ffe6b0', .5), 1500, o => { const a = rnd(0, PI2), r = rnd(3.5, 26); place(o, rnd(-60, LAP), Math.cos(a) * r, Math.sin(a) * r); const w = rnd(.012, .04); o.scale.set(w, w, rnd(.6, 2.6)); });
+  const rocks = []; for (let i = 0; i < 130; i++) { const a = rnd(0, PI2), r = rnd(5.5, 24), s = rnd(.35, 1.5); rocks.push([SEG * rnd(3.12, 3.86), Math.cos(a) * r, Math.sin(a) * r, s]); }
+  const rock = new T.MeshStandardMaterial({color: hex('#8d5a44'), roughness: .9, flatShading: true});
+  many(new T.IcosahedronGeometry(1, 1), rock, rocks.length * 3, (o, i) => { const [s, x, y, r] = rocks[i / 3 | 0], k = i % 3; place(o, s, x + (k ? (k * 2 - 3) * r * .85 : 0), y + (k ? r * .85 : 0)); o.scale.setScalar(k ? r * .56 : r); });
+  const tunnel = many(new T.TorusGeometry(6.2, .13, 8, 60), new T.MeshBasicMaterial({color: '#fff'}), 34, (o, i, m) => { place(o, SEG * 5.14 + i * 1.55); m.setColorAt(i, hex(['#ff2a3a','#ffb81f','#fff0d0'][i % 3])); });
+  const comets = Array.from({length: 12}, (_, i) => { const g = place(group(), SEG * (6.1 + i * .065), 0, 0);
+    const tail = add(g, new T.ConeGeometry(.3, 9, 12, 1, true), glowMat(i % 2 ? '#ffb84a' : '#8fd0ff', .5), 4.6, 0, 0); tail.rotation.z = -Math.PI / 2;
+    halo(g, i % 2 ? '#ffd27a' : '#bfe4ff', 2.6); g.rotateZ(-.5); g.userData = {home: g.position.clone(), dir: V(-1, 0, 0).applyQuaternion(g.quaternion), v: rnd(14, 26), off: rnd(0, 70), up: rnd(-7, 10)}; return g; });
+
+  // ---- Stars to collect ----
+  const starShape = new T.Shape(Array.from({length: 10}, (_, i) => { const a = i / 10 * PI2 + Math.PI / 2, r = i % 2 ? .21 : .46; return new T.Vector2(Math.cos(a) * r, Math.sin(a) * r); }));
+  const starGeo = new T.ExtrudeGeometry(starShape, {depth: .12, bevelSize: .05, bevelThickness: .06, bevelSegments: 3}); starGeo.center();
+  const coins = []; [0, 1, 3, 5, 6].forEach((leg, k) => { for (let i = 0; i < 10; i++) { const u = i / 9;
+    coins.push({s: SEG * (leg + .24) + i * 3.7, x: Math.sin(u * Math.PI * (k % 2 ? 2 : 1.4) + k * 1.3) * .85, y: Math.cos(u * Math.PI * 1.6 + k) * .6 + .1, got: 0}); } });
+  const starMesh = new T.InstancedMesh(starGeo, gloss('#ffb400', {emissive: hex('#ff9a00'), emissiveIntensity: .45}), coins.length); starMesh.frustumCulled = false; scene.add(starMesh);
+
+  // ---- Rocket ----
+  const rocket = group(), ship = group(rocket);
+  const profile = [[.02,1.62],[.16,1.42],[.34,1],[.45,.45],[.47,-.1],[.42,-.7],[.3,-1.02],[0,-1.02]].map(p => new T.Vector2(...p));
+  const hull = add(ship, new T.LatheGeometry(new T.SplineCurve(profile.slice(0, 7)).getPoints(40).concat(profile[7]), 40), M.red); hull.rotation.x = -Math.PI / 2; hull.material.side = T.DoubleSide;
+  const nose = add(ship, new T.LatheGeometry([[.001,1.66],[.17,1.43],[.27,1.2],[.33,1.04]].map(p => new T.Vector2(...p)), 32), gloss('#fff0da', {side: T.DoubleSide})); nose.rotation.x = -Math.PI / 2; nose.scale.set(1.04, 1.01, 1.04);
+  const band = add(ship, new T.TorusGeometry(.465, .05, 12, 40), M.gold, 0, 0, .1);
+  const finShape = new T.Shape([[0,0],[.62,-.5],[.62,-.95],[0,-.6]].map(p => new T.Vector2(...p)));
+  const finGeo = new T.ExtrudeGeometry(finShape, {depth: .06, bevelSize: .04, bevelThickness: .03, bevelSegments: 3});
+  for (let i = 0; i < 3; i++) { const g = group(ship); g.rotation.z = i / 3 * PI2 - Math.PI / 2; const f = add(g, finGeo, M.gold, .36, 0, .32); f.rotation.x = -Math.PI / 2; }
+  add(ship, G.cyl, M.black, 0, 0, 1.04, .26, .2, .26).rotation.x = Math.PI / 2;
+  const jets = [['#ff5a1a', .3, 2], ['#ffc83a', .2, 1.4], ['#fff6d0', .1, .8]].map(([c, r, l]) => { const g = group(ship); g.position.z = 1.1; const j = add(g, new T.ConeGeometry(r, l, 20, 1, true), glowMat(c, .5), 0, 0, l / 2); j.rotation.x = Math.PI / 2; return g; });
+  const burn = halo(ship, '#ff9a3a', 1.5, .5); burn.position.z = 1.3;
+  const faceImg = new Image(), faceCanvas = document.createElement('canvas'); faceCanvas.width = faceCanvas.height = 160;
+  const faceTex = new T.CanvasTexture(faceCanvas); faceTex.encoding = T.sRGBEncoding;
+  const pilot = group(rocket); pilot.position.set(0, .86, .1);
+  add(pilot, new T.CircleGeometry(.52, 48), new T.MeshBasicMaterial({map: faceTex}), 0, 0, .12);
+  add(pilot, new T.TorusGeometry(.54, .07, 14, 48), M.gold, 0, 0, .1);
+  add(pilot, G.cyl, M.black, 0, 0, 0, .58, .16, .58).rotation.x = Math.PI / 2;
+  for (const x of [-.52, .52]) add(pilot, G.ball, M.black, x, .56, 0, .34, .34, .16);
+  rocket.visible = false;
+
+  const PN = 260, pPos = new Float32Array(PN * 3).fill(1e4), pVel = new Float32Array(PN * 3), pLife = new Float32Array(PN), pCol = new Float32Array(PN * 3); let pi = 0;
+  const pGeo = new T.BufferGeometry(); pGeo.setAttribute('position', new T.BufferAttribute(pPos, 3)); pGeo.setAttribute('color', new T.BufferAttribute(pCol, 3));
+  const puffs = new T.Points(pGeo, new T.PointsMaterial({map: dot, size: .34, opacity: .7, vertexColors: true, transparent: true, depthWrite: false, blending: T.AdditiveBlending})); puffs.frustumCulled = false; scene.add(puffs);
+  const tones = ['#ffb03a','#ff4a3a','#fff0c0'].map(c => new T.Color(c));
+  function spark(p, v, spread, life){ const k = pi++ % PN, n = k * 3, c = tones[pi % 3];
+    pPos[n] = p.x; pPos[n + 1] = p.y; pPos[n + 2] = p.z; pVel[n] = v.x + (Math.random() - .5) * spread; pVel[n + 1] = v.y + (Math.random() - .5) * spread; pVel[n + 2] = v.z + (Math.random() - .5) * spread;
+    pLife[k] = life; pCol[n] = c.r; pCol[n + 1] = c.g; pCol[n + 2] = c.b; }
+
+  // ---- Photos that assemble from flying tiles ----
+  const CW = 5, CH = 6.25, NX = 16, NY = 20;
+  const tileGeo = (() => {
+    const pos = [], uv = [], mid = [], r = [], w = CW / NX, h = CH / NY;
+    for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) {
+      const x = -CW / 2 + i * w, y = -CH / 2 + j * h, q = [rnd(), rnd(), rnd()];
+      for (const [a, b] of [[0,0],[1,0],[1,1],[0,0],[1,1],[0,1]]) { pos.push(x + a * w, y + b * h, 0); uv.push((i + a) / NX, (j + b) / NY); mid.push(x + w / 2, y + h / 2, 0); r.push(...q); }
+    }
+    const g = new T.BufferGeometry(), f = (n, a, s) => g.setAttribute(n, new T.Float32BufferAttribute(a, s));
+    f('position', pos, 3); f('uv', uv, 2); f('mid', mid, 3); f('r', r, 3); return g;
+  })();
+  const loader = new T.TextureLoader();
+  const cards = figures.map((f, i) => {
+    const g = place(group(), SEG * (i + 1), 0, .95), tex = loader.load(f.querySelector('img').src, undefined, undefined, () => document.documentElement.classList.remove('gl')); tex.anisotropy = 4;
+    const mat = new T.ShaderMaterial({side: T.DoubleSide, uniforms: {map: {value: tex}, e: {value: 1}, time: {value: 0}, gone: {value: 0}},
+      vertexShader: `attribute vec3 mid,r;uniform float e,time,gone;varying vec2 u;varying float k;
+        mat3 rot(vec3 a,float t){a=normalize(a);float c=cos(t),s=sin(t),o=1.-c;return mat3(o*a.x*a.x+c,o*a.x*a.y-a.z*s,o*a.z*a.x+a.y*s,o*a.x*a.y+a.z*s,o*a.y*a.y+c,o*a.y*a.z-a.x*s,o*a.z*a.x-a.y*s,o*a.y*a.z+a.x*s,o*a.z*a.z+c);}
+        void main(){u=uv;k=clamp(e*1.7-r.x*.7,0.,1.);k=k*k*(3.-2.*k);
+          vec3 d=vec3(mid.xy*(1.2+r.y*2.6),mix((r.z-.3)*-26.,(r.z-.2)*20.,gone))+vec3(sin(r.y*6.28+k*3.),cos(r.z*6.28+k*3.),0.)*4.;
+          vec3 p=mid+d*k+rot(r-.5+vec3(.01),k*(6.+r.z*9.))*(position-mid)*(1.-k*.55);
+          p.z+=sin(position.x*1.1+time*1.7)*.07*(1.-k);
+          gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`,
+      fragmentShader: `uniform sampler2D map;varying vec2 u;varying float k;void main(){
+          vec2 q=abs((u-.5)*vec2(${CW.toFixed(2)},${CH.toFixed(2)}))-vec2(${(CW / 2 - .55).toFixed(2)},${(CH / 2 - .55).toFixed(2)});
+          float d=length(max(q,0.))+min(max(q.x,q.y),0.)-.55;if(d>0.&&k<.02)discard;
+          vec3 c=texture2D(map,u).rgb;c=mix(c,vec3(1.,.77,.15),smoothstep(-.19,-.17,d));
+          gl_FragColor=vec4(mix(c,vec3(1.,.75,.35),k*.45),1.);}`});
+    const mesh = new T.Mesh(tileGeo, mat); mesh.frustumCulled = false; g.add(mesh);
+    const ear = [-1, 1].map(x => { const e = add(g, G.cyl, basic(i % 2 ? '#ffb81f' : '#d81824'), x * 2.15, CH / 2 + .75, -.6, 1.45, .4, 1.45); e.rotation.x = Math.PI / 2; return e; });
+    return {g, mat, ear};
+  });
+
+  // ---- Cake on its own little planet ----
+  const home = place(group(), LAP), cake = group(home); cake.position.y = -2.4; cake.scale.setScalar(.56);
+  add(home, G.ball, skins[0], 0, -11.4, 0, 9); add(home, G.ball, skins[0], -8, -3.6, -4, 4); add(home, G.ball, skins[0], 8, -3.6, -4, 4);
+  add(cake, G.cyl, M.cream, 0, .25, 0, 7, .5, 7); add(cake, G.cyl, M.gold, 0, 1.7, 0, 5.6, 2.4, 5.6); add(cake, G.cyl, M.red, 0, 4.1, 0, 4.2, 2.6, 4.2); add(cake, G.cyl, M.black, 0, 6.6, 0, 2.9, 2.6, 2.9);
+  for (const [r, y, n] of [[5.5, 2.85, 30], [4.12, 5.35, 22], [2.84, 7.85, 16]]) {
+    add(cake, new T.TorusGeometry(r, .36, 14, 64), M.cream, 0, y, 0).rotation.x = Math.PI / 2;
+    for (let i = 0; i < n; i++) { const a = i / n * PI2, l = [.75, .4, 1, .55][i % 4]; add(cake, G.low, M.cream, Math.sin(a) * (r + .08), y - l * .5, Math.cos(a) * (r + .08), .3, l, .3); }
+  }
+  for (const x of [-2.4, 2.4]) add(cake, G.ball, M.black, x, 9.2, 0, 1.6, 1.6, .9);
+  const oneGeo = new T.ExtrudeGeometry(new T.Shape([[-.2,-1.1],[.42,-1.1],[.42,1.1],[-.06,1.1],[-.62,.66],[-.62,.16],[-.2,.36]].map(p => new T.Vector2(...p))), {depth: .35, bevelSize: .14, bevelThickness: .14, bevelSegments: 5}); oneGeo.center();
+  add(cake, oneGeo, M.red, 0, 9.5, 0, 1.2); add(cake, G.cyl, M.cream, .16, 11.15, 0, .06, .6, .06);
+  const flame = group(cake); flame.position.set(.16, 11.4, 0);
+  add(flame, G.ball, basic('#ff9a1f'), 0, .55, 0, .42, .8, .42); add(flame, G.ball, basic('#fff0a0'), 0, .4, .16, .25, .46, .3); const flameGlow = halo(flame, '#ffa640', 7, .8); flameGlow.position.y = .6;
+  const candle = new T.PointLight('#ffa640', 0, 40, 1.5); candle.position.set(0, 13, 4); cake.add(candle);
+
+  // ---- Fireworks around the cake planet ----
+  const SH = 7, PER = 150, FN = SH * PER, fPos = new Float32Array(FN * 3).fill(1e4), fCol = new Float32Array(FN * 3), fVel = new Float32Array(FN * 3);
+  const fGeo = new T.BufferGeometry(); fGeo.setAttribute('position', new T.BufferAttribute(fPos, 3)); fGeo.setAttribute('color', new T.BufferAttribute(fCol, 3));
+  const fw = new T.Points(fGeo, new T.PointsMaterial({map: dot, size: 1.1, vertexColors: true, transparent: true, depthWrite: false, blending: T.AdditiveBlending})); fw.frustumCulled = false; home.add(fw);
+  const shells = Array.from({length: SH}, () => ({life: 9, c: new T.Color()})); let si = 0, nextShell = 0;
+  function fire(){
+    const k = si++ % SH, s = shells[k], w = cam.aspect < 1 ? 7 : 17, cx = (Math.random() - .5) * 2 * w, cy = 5 + Math.random() * 11;
+    s.life = 0; s.c.set(['#ff3b46','#ffd23f','#fff3d0','#ff8fc0','#7fd8ff'][si % 5]);
+    for (let j = 0; j < PER; j++) { const n = (k * PER + j) * 3; let x, y, z;
+      if (si % 2) { const a = Math.random() * PI2, q = j % 5, [ox, oy, r] = q < 3 ? [0,-.15,.62] : q === 3 ? [-.62,.58,.37] : [.62,.58,.37]; x = ox + Math.cos(a) * r; y = oy + Math.sin(a) * r; z = 0; }
+      else { const u = Math.random() * 2 - 1, a = Math.random() * PI2, q = Math.sqrt(1 - u * u); x = q * Math.cos(a); y = u; z = q * Math.sin(a); }
+      fPos[n] = cx; fPos[n + 1] = cy; fPos[n + 2] = -14; fVel[n] = x * 8; fVel[n + 1] = y * 8; fVel[n + 2] = z * 8; }
+    if (ctx) { pluck(38, ctx.currentTime, .3, .25); rush(.5, 3000, 200, .05); }
+  }
+  function fireworks(dt){
+    shells.forEach((s, k) => { if (s.life > 3) return; s.life += dt; const drag = Math.exp(-dt * 1.7), b = Math.max(0, 1 - s.life / 2.6);
+      for (let j = 0; j < PER; j++) { const n = (k * PER + j) * 3; for (let q = 0; q < 3; q++) { fPos[n + q] += fVel[n + q] * dt; fVel[n + q] *= drag; } fPos[n + 1] -= s.life * .4 * dt;
+        const f = b * (s.life > 1.1 ? .5 + Math.random() * .5 : 1); fCol[n] = s.c.r * f; fCol[n + 1] = s.c.g * f; fCol[n + 2] = s.c.b * f; } });
+    fGeo.attributes.position.needsUpdate = fGeo.attributes.color.needsUpdate = true;
+  }
+
+  // ---- 20,000 stars that draw Shivo, his name and the numbers ----
+  const N = 21500, mGeo = new T.BufferGeometry(), A = new Float32Array(N * 3), B = new Float32Array(N * 3), CA = new Float32Array(N * 3), CB = new Float32Array(N * 3);
+  const rr = new Float32Array(N).map(() => Math.random());
+  [['position', A, 3], ['b', B, 3], ['ca', CA, 3], ['cb', CB, 3], ['r', rr, 1]].forEach(([n, a, s]) => mGeo.setAttribute(n, new T.BufferAttribute(a, s)));
+  const mMat = new T.ShaderMaterial({transparent: true, depthTest: false, depthWrite: false,
+    uniforms: {m: {value: 1}, time: {value: 0}, size: {value: 3}, ptr: {value: new T.Vector2(9, 9)}, push: {value: 0}, alpha: {value: 1}},
+    vertexShader: `attribute vec3 b,ca,cb;attribute float r;uniform float m,time,size,push;uniform vec2 ptr;varying vec3 c;varying float w;
+      void main(){float k=clamp(m*1.6-r*.6,0.,1.);k=k*k*(3.-2.*k);w=sin(k*3.1416);
+        vec3 p=mix(position,b,k);float a=r*400.;p+=w*vec3(sin(a+time),cos(a*1.3+time*.7),sin(a*.7))*(.25+.35*fract(a));
+        p.xy+=vec2(sin(time*1.3+a),cos(time*1.1+a*1.7))*.005;
+        vec2 d=p.xy-ptr;float f=exp(-dot(d,d)*16.)*push;p.xy+=normalize(d+.0001)*f*.34;p.z+=f*.5;
+        c=mix(ca,cb,k);c=mix(c,vec3(1.,.8,.45),w*.5);
+        gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);gl_PointSize=size*(1.+w*.7+f*.8);}`,
+    fragmentShader: `uniform float alpha;varying vec3 c;void main(){float d=length(gl_PointCoord-.5);gl_FragColor=vec4(c,alpha*smoothstep(.5,.34,d));}`});
+  const cloud = new T.Points(mGeo, mMat); cloud.frustumCulled = false; cloud.renderOrder = 10; cam.add(cloud);
+  function shape(w, h, paint, relief = 0){
+    const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); paint(x, w, h);
+    const d = x.getImageData(0, 0, w, h).data, list = [];
+    for (let i = 0; i < w * h; i++) if (d[i * 4 + 3] > 120) list.push(i);
+    for (let i = list.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [list[i], list[j]] = [list[j], list[i]]; }
+    const p = new Float32Array(N * 3), k = new Float32Array(N * 3);
+    for (let i = 0; i < N; i++) { const q = list[i % list.length], o = q * 4, j = i < list.length ? 0 : .9, r = d[o] / 255, g = d[o + 1] / 255, b = d[o + 2] / 255;
+      p[i * 3] = ((q % w) + .5 + (Math.random() - .5) * j - w / 2) / 95; p[i * 3 + 1] = (h / 2 - (q / w | 0) - .5 + (Math.random() - .5) * j) / 95; p[i * 3 + 2] = (r + g + b) / 3 * relief;
+      k[i * 3] = r; k[i * 3 + 1] = g; k[i * 3 + 2] = b; }
+    return {p, k};
+  }
+  const FONT = (s, w = 800) => `${w} ${s}px "Baloo Bhaijaan 2", sans-serif`;
+  const word = (text, size, w = 190, colors = ['#ffe07a', '#ff9d1e']) => shape(w, 150, (c, W, H) => {
+    const g = c.createLinearGradient(0, H * .15, 0, H * .85); g.addColorStop(0, colors[0]); g.addColorStop(1, colors[1]);
+    c.font = FONT(size); c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.fillStyle = g;
+    const b = c.measureText(text), mid = (b.actualBoundingBoxAscent - b.actualBoundingBoxDescent) / 2; c.fillText(text, W / 2, H / 2 + mid);
+  });
+  const galaxy = (() => { const p = new Float32Array(N * 3), k = new Float32Array(N * 3);
+    for (let i = 0; i < N; i++) { const r = Math.pow(Math.random(), .6) * 3.4, a = r * 2.2 + (i % 3) * 2.094 + (Math.random() - .5) * .7, c = tones[i % 3];
+      p[i * 3] = Math.cos(a) * r; p[i * 3 + 1] = Math.sin(a) * r * .62; p[i * 3 + 2] = (Math.random() - .5) * 2; k[i * 3] = c.r; k[i * 3 + 1] = c.g; k[i * 3 + 2] = c.b; } return {p, k}; })();
+  const S = {galaxy}; let queue = [], morphing = 1, rate = .6;
+  function morph(name, seconds = 1.7){ const to = S[name]; if (!to) return;
+    A.set(B); CA.set(CB); B.set(to.p); CB.set(to.k); for (const n of ['position', 'b', 'ca', 'cb']) mGeo.attributes[n].needsUpdate = true;
+    mMat.uniforms.m.value = morphing = calm ? 1 : 0; rate = 1 / seconds; }
+  function show(...list){ queue = list; step(); }          // [name, morph seconds, hold seconds]
+  let hold = 0;
+  function step(){ if (!queue.length) return; const q = queue.shift(); if (typeof q === 'function') { q(); return; } morph(q[0], q[1]); hold = (q[1] + q[2]) * 1000 + performance.now(); if (q[3]) queue.push(q); }
+  B.set(galaxy.p); CB.set(galaxy.k);
+  const loopFace = () => show(['face', 2, 6, 1], ['name', 1.6, 2.6, 1]);
+  faceImg.onload = () => {
+    const c = faceCanvas.getContext('2d'); c.drawImage(faceImg, 0, 0, 160, 160); faceTex.needsUpdate = true;
+    S.face = shape(190, 164, x => {
+      x.fillStyle = '#e3222e'; for (const a of [36, 154]) { x.beginPath(); x.arc(a, 38, 34, 0, 7); x.fill(); }
+      x.globalCompositeOperation = 'destination-out'; x.beginPath(); x.arc(95, 96, 69, 0, 7); x.fill(); x.globalCompositeOperation = 'source-over';
+      x.fillStyle = '#ffc525'; x.beginPath(); x.arc(95, 96, 66, 0, 7); x.fill();
+      x.beginPath(); x.arc(95, 96, 62, 0, 7); x.clip(); x.drawImage(faceImg, 33, 34, 124, 124);
+    }, .22);
+    if (state === 'title') loopFace();
+  };
+  faceImg.src = FACE;
+  const words = () => { S.name = word('SHIVO', 70); S.n3 = word('٣', 170); S.n2 = word('٢', 170); S.n1 = word('١', 170); S.days = word('٣٦٥', 100); S.d18 = word('١٨', 150); };
+  words(); document.fonts.load(FONT(100), 'SHIVO١٢٣٥٦٨').then(words).catch(() => {});
+
+  // ---- Screen fit ----
+  let W, H, tan, D, DC, limX, limY, cloudS; const AH = 7;
+  function layout(){
+    W = innerWidth; H = innerHeight; tan = Math.tan(27.5 * Math.PI / 180);
+    gl.setPixelRatio(ratio); gl.setSize(W, H, false); cam.aspect = W / H;
+    D = Math.max(5.9 / (2 * tan * cam.aspect), 10.6 / (2 * tan)); DC = Math.max(9 / (2 * tan * cam.aspect), 15 / (2 * tan));
+    limX = Math.min(4.4, tan * cam.aspect * AH * .78); limY = 1.9;
+    cloudS = Math.min(tan * 10 * cam.aspect * .9, tan * 10 * .5);
+  }
+  addEventListener('resize', layout); layout();
+
+  // ---- Pointer ----
+  const ptr = {x: 0, y: 0, on: 0, px: 0}; let roll = 0, downAt = 0, moved = 0;
+  const world = $('world');
+  const move = e => { const x = e.clientX / W * 2 - 1, y = 1 - e.clientY / H * 2;
+    if (state === 'cake' && lit && since + 900 < performance.now()) { wind += Math.abs(x - ptr.x) * W; ptr.px = clamp((x - ptr.x) * 14, -1.2, 1.2); if (wind > 1500) blow(); }
+    moved += Math.abs(x - ptr.x) * W + Math.abs(y - ptr.y) * H; ptr.x = x; ptr.y = y + (e.pointerType === 'touch' && state === 'flight' ? .16 : 0); ptr.on = performance.now(); };
+  world.addEventListener('pointermove', move);
+  world.addEventListener('pointerdown', e => { downAt = performance.now(); ptr.x = e.clientX / W * 2 - 1; ptr.y = 1 - e.clientY / H * 2; moved = 0; move(e); });
+  world.addEventListener('pointerup', () => { if (state === 'flight' && !calm && performance.now() - downAt < 260 && moved < 14 && roll <= 0) { roll = 1; rush(.6, 400, 2400, .12); } });
+
+  // ---- Scenes ----
+  let shake = 0, camS = -34, dateS = 0, leg = -1, dwelling = false;
+  function blow(){ if (!lit) return; setLit(false); play(BIRTHDAY); shake = 1; show(['galaxy', .7, 0], ['name', 1.4, 2.4], ['face', 1.8, 6, 1], ['name', 1.6, 2.4, 1]); for (let i = 0; i < 3; i++) setTimeout(fire, i * 260); }
+  $('blow').onclick = blow;
+  enter = s => {
+    if (s === 'launch') {
+      play(null); rocket.visible = false; home.visible = false; camS = -34; coins.forEach(c => { c.got = 0; }); leg = -1;
+      const lift = () => { go('flight'); ft = calm ? TR + .1 : 0; rocket.visible = true; shake = calm ? 0 : 1.6; rush(2.6, 120, 2600, .5); play(CRUISE); };
+      if (calm) return lift();
+      const beep = n => () => { pluck(n, ctx.currentTime, .4, .3); step(); };
+      show(beep(67), ['n3', .5, .45], beep(67), ['n2', .5, .45], beep(67), ['n1', .5, .45], () => { pluck(79, ctx.currentTime, .9, .3); morph('galaxy', .6); lift(); });
+    }
+    if (s === 'date') { rocket.visible = home.visible = true; dateS = Math.max(camS, LAP - DC - 46); caption(-1); show(['days', 1.5, 1.5], ['d18', 1.5, 1]); }
+    if (s === 'cake') { home.visible = rocket.visible = true; show(['galaxy', 1, 0]); if (!ctx) audio(); }
+  };
+  home.visible = false; caption(-1, true);
+
+  const q0 = new T.Quaternion(), m4 = new T.Matrix4(), off = {x: 0, y: -1}, camPos = V(), camLook = V(), vTmp = V();
+  let last = performance.now(), slow = 0, frames = 0, prevS = camS, speed = 0, cloudY = .3, cloudK = 1, alpha = 1, shift = 0, straight = 0, rx = 0, ry = 0;
+
+  function frame(now){
+    const raw = (now - last) / 1000, dt = Math.min(raw, .05), t = calm ? 1 : now / 1000, age = (now - since) / 1000; last = now;
+    if (raw < .25 && frames++ > 60) { slow = Math.max(0, slow + (raw > .027 ? 1 : -1)); if (slow > 45 && ratio > 1) { slow = 0; ratio = Math.max(1, ratio * .75); layout(); } }
+
+    // where along the orbit
+    let psi = 0, sgn = 1, s = camS;
+    if (state === 'title' || state === 'launch') s = -34 + (calm ? 0 : Math.sin(t * .2));
+    if (state === 'flight') {
+      if (!calm) ft += dt;
+      const i = Math.min(7, Math.floor(ft / LEG)), tau = ft - i * LEG, stop = k => k < 7 ? SEG * (k + 1) - D : LAP - DC - 40;
+      const from = i ? stop(i - 1) + 1.4 : -34, u = clamp(tau / TR), e = u * u * u * (u * (u * 6 - 15) + 10);
+      s = tau < TR ? from + (stop(i) - from) * e : stop(i) + 1.4 * smooth((tau - TR) / DW);
+      if (!calm && (i === 2 || i === 4 || i === 7)) { psi = Math.sin(Math.PI * smooth(u)) * (i === 4 ? 1.25 : 1.38); sgn = i === 4 ? -1 : 1; }
+      const here = tau > TR - .55 && i < 7;
+      if (i !== leg) { leg = i; if (!calm) { rush(TR * .9, 160, 1900, .16); if (i) shake = .35; } caption(-1, i < 2); dwelling = false; }
+      if (here && !dwelling) { dwelling = true; caption(i); if (ctx) [72, 76, 79].forEach((n, k) => pluck(n, ctx.currentTime + k * .08, .7, .12)); }
+      cards.forEach((c, k) => { const inn = clamp((ft - (k * LEG + TR - 1.5)) / 1.5), out = clamp((ft - (k + 1) * LEG) / 1);
+        const v = out > 0 ? out : 1 - inn, U = c.mat.uniforms; c.g.visible = inn > 0 && out < 1; U.e.value = v; U.gone.value = out > 0 ? 1 : 0; U.time.value = t;
+        c.ear.forEach(o => { const z = 1.45 * smooth(1 - v * 1.6); o.scale.set(z + .001, .4, z + .001); }); });
+      home.visible = i >= 6;
+      if (i === 7 && tau > TR) { go('date'); return requestAnimationFrame(frame); }
+    } else cards.forEach(c => { c.g.visible = false; });
+    if (state === 'date') s = dateS + (LAP - DC - 24 - dateS) * smooth(age / 4);
+    if (state === 'cake') { const from = LAP - DC - 24; s = from + (LAP - DC - (lit ? 0 : 7) - from) * smooth(age / 2.6); s = camS + (s - camS) * (1 - Math.exp(-dt * 3)); }
+    if (state !== 'cake' && state !== 'date' && state !== 'flight') camS = s;
+    speed += (clamp((s - prevS) / Math.max(dt, .001), 0, 60) - speed) * .12; prevS = camS = s;
+
+    // rocket
+    const base = frameAt(s + AH);
+    straight += ((state === 'date' || state === 'cake' ? 1 : 0) - straight) * (state === 'date' || state === 'cake' ? 1 - Math.exp(-dt * 1.8) : 1);
+    if (straight > .001) { const f = frameAt(LAP); base.p.lerp(vTmp.copy(f.p).addScaledVector(f.t, s + AH - LAP), straight); base.t.lerp(f.t, straight).normalize(); base.r.lerp(f.r, straight).normalize(); base.u.lerp(f.u, straight).normalize(); }
+    const fast = clamp(speed / 36);
+    const steer = state === 'flight' && !dwelling && now - ptr.on < 1800;
+    let tx = Math.sin(t * .9) * limX * .6, ty = Math.sin(t * .7) * .9;
+    if (steer) { tx = ptr.x * tan * cam.aspect * AH; ty = ptr.y * tan * AH - .5; }
+    if (dwelling) { tx = Math.sin(t * 1.1) * .25; ty = -1.98 + Math.sin(t * 1.7) * .08; }
+    const kx = 1 - Math.exp(-dt * 6), ox = off.x, oy = off.y;
+    off.x += (clamp(tx, -limX, limX) - off.x) * kx; off.y += (clamp(ty, -2.6, limY) - off.y) * kx;
+    roll = Math.max(0, roll - dt * 1.5);
+    if (state === 'flight') {
+      const lift = leg === 0 ? smooth(ft / 1.6) : 1;
+      rocket.position.copy(base.p).addScaledVector(base.r, off.x).addScaledVector(base.u, off.y - (1 - lift) * 9);
+      rocket.quaternion.setFromRotationMatrix(m4.makeBasis(base.r, base.u, base.t.clone().negate()));
+      const vx = (off.x - ox) / Math.max(dt, .004), vy = (off.y - oy) / Math.max(dt, .004);
+      ship.rotation.set(clamp(vy * .07, -.5, .5), clamp(-vx * .07, -.6, .6), clamp(-vx * .1, -.9, .9) + smooth(roll) * PI2);
+      rocket.scale.setScalar(rocket.scale.x + ((dwelling ? .5 : .9) - rocket.scale.x) * kx);
+    } else {
+      const a = t * .55, f = frameAt(LAP), r = 7.2 * Math.min(1, cam.aspect * 1.25), x = Math.cos(a) * r, z = Math.sin(a) * 6.5;
+      rocket.position.copy(f.p).addScaledVector(f.r, x).addScaledVector(f.u, .6 + Math.sin(a * 2) * .7).addScaledVector(f.t, z);
+      vTmp.copy(f.r).multiplyScalar(-Math.sin(a) * r).addScaledVector(f.t, Math.cos(a) * 6.5).add(rocket.position); m4.lookAt(rocket.position, vTmp, UP); rocket.quaternion.setFromRotationMatrix(m4); ship.rotation.set(0, 0, 0); rocket.scale.setScalar(.6);
+    }
+    jets.forEach((j, i) => j.scale.set(1, 1, (.7 + fast * 1.5) * (.85 + Math.sin(t * 47 + i * 2) * .15)));
+    if (rocket.visible && !calm) { vTmp.set(0, 0, 1.6).applyQuaternion(rocket.quaternion).add(rocket.position); spark(vTmp, base.t.clone().multiplyScalar(state === 'flight' ? speed * .8 : 0), 1.1, .45); if (roll > 0) spark(rocket.position, base.t.clone().multiplyScalar(speed * .9), 9, .9); }
+    for (let k = 0; k < PN; k++) { if (pLife[k] <= 0) continue; pLife[k] -= dt; const n = k * 3; for (let q = 0; q < 3; q++) { pPos[n + q] += pVel[n + q] * dt; pCol[n + q] *= 1 - dt * 2; } if (pLife[k] <= 0 || vTmp.set(pPos[n], pPos[n + 1], pPos[n + 2]).distanceTo(cam.position) < 2.5) { pPos[n] = 1e4; pLife[k] = 0; } }
+    pGeo.attributes.position.needsUpdate = pGeo.attributes.color.needsUpdate = true;
+
+    // collectible stars, pulled in when close
+    coins.forEach((c, i) => {
+      const near = c.s - s; if (state !== 'flight' || c.got >= 1 || near < -6 || near > 90) { dummy.scale.setScalar(0); dummy.updateMatrix(); starMesh.setMatrixAt(i, dummy.matrix); return; }
+      place(dummy, c.s, c.x * limX, c.y * limY); dummy.rotateY(t * 2.4 + i * .5);
+      if (!c.got && state === 'flight' && Math.abs(near - AH) < 2.4 && dummy.position.distanceTo(rocket.position) < 2.3) { c.got = .01; addStar(); for (let k = 0; k < 7; k++) spark(dummy.position, base.t.clone().multiplyScalar(speed), 7, .6); }
+      if (c.got) { c.got += dt * 5; dummy.position.lerp(rocket.position, clamp(c.got)); }
+      dummy.scale.setScalar(1.05 * (1 - clamp(c.got))); dummy.updateMatrix(); starMesh.setMatrixAt(i, dummy.matrix);
+    });
+    starMesh.instanceMatrix.needsUpdate = true;
+
+    // camera: chases from behind, swings out for the sun and the ringed planet
+    shake *= Math.exp(-dt * 1.6);
+    const dir = base.t.clone().multiplyScalar(Math.cos(psi)).addScaledVector(base.r, Math.sin(psi) * sgn);
+    const back = AH + Math.sin(psi) * 3.5;
+    camPos.copy(base.p).addScaledVector(dir, -back).addScaledVector(base.u, .35);
+    if (state === 'flight') camPos.addScaledVector(base.r, off.x * .25).addScaledVector(base.u, Math.max(off.y, -1) * .2);
+    camPos.x += (Math.random() - .5) * shake * .3; camPos.y += (Math.random() - .5) * shake * .3;
+    camLook.copy(base.p).addScaledVector(dir, 24).addScaledVector(base.u, .2);
+    cam.position.copy(camPos); cam.up.copy(base.u).applyAxisAngle(dir, state === 'flight' && !calm ? clamp(off.x * .035 + (dwelling ? 0 : Math.sin(t * .5) * .07 * fast), -.25, .25) : 0); cam.lookAt(camLook);
+    rx += ((state === 'title' ? ptr.x : 0) - rx) * .05; ry += ((state === 'title' ? ptr.y : 0) - ry) * .05; cam.rotateY(-rx * .06); cam.rotateX(ry * .05);
+    const fov = calm ? 55 : 55 + fast * 27 * (1 - Math.sin(psi) * .8);
+    shift += ((state === 'cake' ? (lit ? .13 : -.02) : state === 'date' ? .03 : 0) - shift) * (1 - Math.exp(-dt * 3));
+    cam.fov = fov; cam.setViewOffset(W, H, 0, H * shift, W, H);
+    pilot.quaternion.copy(q0.copy(rocket.quaternion).invert().multiply(cam.quaternion));
+
+    // star drawing
+    if (morphing < 1) { morphing = Math.min(1, morphing + dt * rate); mMat.uniforms.m.value = morphing; }
+    if (queue.length && now > hold) step();
+    const small = state === 'cake', want = state === 'flight' || (state === 'cake' && lit && age > .5) ? 0 : 1;
+    alpha += (want - alpha) * (1 - Math.exp(-dt * (want ? 5 : 3.5)));
+    cloudY += ((small ? .6 : state === 'launch' ? .08 : state === 'date' ? .56 : .34) - cloudY) * .06; cloudK += ((small ? .62 : state === 'date' ? .66 : 1) - cloudK) * .06;
+    cloud.visible = alpha > .01; mMat.uniforms.alpha.value = alpha; mMat.uniforms.time.value = t;
+    cloud.position.set(0, (cloudY - shift * 2) * tan * 10, -10); cloud.scale.setScalar(cloudS * cloudK * (state === 'flight' ? 1 + (1 - alpha) * 2.5 : 1));
+    cloud.rotation.set(-ry * .25, rx * .35 + (calm ? 0 : Math.sin(t * .6) * .16), 0);
+    mMat.uniforms.size.value = cloudS * cloudK / (tan * 10) * H / 2 / 95 * ratio * 1.95;
+    const live = now - ptr.on < 900 && state !== 'cake' ? 1 : 0; mMat.uniforms.push.value += (live - mMat.uniforms.push.value) * .12;
+    mMat.uniforms.ptr.value.set(ptr.x * tan * cam.aspect * 10 / (cloudS * cloudK), (ptr.y * tan * 10 - cloud.position.y) / (cloudS * cloudK));
+
+    // ambience
+    sunMat.uniforms.time.value = t; ears.forEach((e, i) => { const a = Math.atan2(cam.position.x, cam.position.z) + (i ? Math.PI / 2 : -Math.PI / 2); e.position.set(Math.sin(a) * 19, 19, Math.cos(a) * 19); });
+    planets.forEach((p, i) => { p.rotation.y = t * .12 * (i % 2 ? 1 : -1); });
+    tunnel.material.color.setScalar(.75 + Math.sin(t * 6) * .25);
+    comets.forEach(g => { const u = g.userData, d = (t * u.v + u.off) % 90 - 45; g.position.copy(u.home).addScaledVector(u.dir, d).y += u.up; });
+    flame.visible = lit; ptr.px *= Math.exp(-dt * 5); flame.rotation.z = Math.sin(t * 7) * .1 - ptr.px; flame.scale.set(1, 1 + Math.sin(t * 15) * .1 - Math.min(.45, wind / 3400), 1); wind = Math.max(0, wind - dt * 260);
+    candle.intensity = lit ? 1.6 + Math.sin(t * 15) * .2 : .6; cake.rotation.y = calm ? 0 : Math.sin(t * .5) * .25;
+    if (state === 'cake' && !lit && !calm && now > nextShell) { fire(); nextShell = now + 480 + Math.random() * 520; }
+    fireworks(dt);
+
+    gl.render(scene, cam);
+    requestAnimationFrame(frame);
+  }
+  document.documentElement.classList.add('gl');
+  requestAnimationFrame(frame);
+}
+let ok = false;
+if (window.THREE) try { space(); ok = true; } catch (e) { console.error(e); document.documentElement.classList.remove('gl'); }
+if (!ok) { $('launch').parentNode.hidden = $('tocake').hidden = true; $('blow').onclick = () => { setLit(false); play(BIRTHDAY); }; $('say').textContent = ''; $('again').hidden = true; }
+</script>
+</body>
+</html>

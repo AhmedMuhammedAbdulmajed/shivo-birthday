@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فيلم شيفو الأول</title>
+<meta name="robots" content="noindex,noimageindex">
+<meta property="og:title" content="فيلم شيفو الأول">
+<meta property="og:description" content="الجمعة ١٨ ديسمبر ٢٠٢٦، الساعة ٧ مساءً. مستنيينكم">
+<meta property="og:image" content="https://ahmedmuhammedabdulmajed.github.io/shivo-birthday/card.jpg">
+<meta property="og:url" content="https://ahmedmuhammedabdulmajed.github.io/shivo-birthday/film/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;700&family=Rakkas&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: the screen is a cinema frame; words arrive as silent-film title cards at the bottom. */
+:root{
+  --ink:#17130f;
+  --paper:#f3ecdc;
+  --red:#e3262e;
+  --yellow:#ffc629;
+  --display:'Rakkas','El Messiri',serif;
+  --body:'El Messiri','Segoe UI',Tahoma,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{background:var(--ink);color:var(--paper);font:500 18px/1.5 var(--body)}
+button,a{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+#film{position:fixed;inset:0;width:100%;height:100%}
+h1,h2{font:400 clamp(38px,10.5vw,60px)/1.1 var(--display);text-wrap:balance}
+h2{font-size:clamp(30px,8vw,44px)}
+
+.card{position:fixed;z-index:3;left:50%;bottom:max(14px,2.4vh);width:min(calc(100% - 24px),600px);transform:translateX(-50%);padding:20px 22px 18px;text-align:center;
+  background:var(--ink);border:3px solid var(--paper);outline:5px solid var(--ink);box-shadow:inset 0 0 0 5px var(--ink),inset 0 0 0 6px #f3ecdc99;border-radius:20px}
+.card.in{animation:cut .35s steps(4)}
+.card p{text-wrap:balance}
+.when{font-weight:700;font-size:20px}
+.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin-top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:6px 26px;border:3px solid var(--ink);border-radius:14px;background:var(--paper);color:var(--ink);font-weight:700;text-decoration:none;cursor:pointer;transition:transform .12s}
+.btn:hover{transform:rotate(-1.5deg) scale(1.03)}.btn:active{transform:scale(.95)}
+.btn.line{background:none;color:var(--paper);border-color:#f3ecdc99}
+.btn.red{background:var(--red);color:#fff}
+.btn.yellow{background:var(--yellow)}
+
+#start{display:flex;align-items:center;gap:16px;margin:12px auto 0;padding:6px 8px 6px 24px;border:0;background:none;cursor:grab;touch-action:none;font-weight:700;font-size:20px}
+#start svg{width:92px;height:92px;overflow:visible}
+#arm{transform-box:view-box;transform-origin:50px 50px}
+
+#top{position:fixed;z-index:4;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;direction:ltr;pointer-events:none}
+#top button{pointer-events:auto;min-height:48px;border:3px solid var(--paper);background:var(--ink);border-radius:14px;font-weight:700;cursor:pointer;padding:2px 20px}
+#mute{width:50px;padding:0!important;display:grid;place-items:center}
+#mute svg{width:24px}#mute[aria-pressed=true] .wave{display:none}#mute[aria-pressed=false] .cross{display:none}
+
+#strip{--w:min(64vw,36vh,330px);position:fixed;z-index:2;left:50%;top:max(70px,8.5vh);width:calc(var(--w) + 60px);margin-left:calc(var(--w)/-2 - 30px);padding:12px 30px;background:var(--ink);border-radius:8px;touch-action:none;
+  transform:translateY(-130vh) rotate(-8deg);visibility:hidden}
+#strip::before,#strip::after{content:"";position:absolute;top:0;bottom:0;width:14px;background:radial-gradient(closest-side,#0000,#0000) , repeating-linear-gradient(#0000 0 9px,var(--paper) 9px 23px,#0000 23px 30px)}
+#strip::before{left:8px}#strip::after{right:8px}
+#strip.down{visibility:visible;transform:rotate(var(--tilt,-2deg));transition:transform .8s cubic-bezier(.25,1.45,.45,1)}
+#strip.fly{visibility:visible;transform:translate(var(--fx),var(--fy)) scale(.12) rotate(14deg);transition:transform .6s cubic-bezier(.6,-.2,.8,.6)}
+#strip .pic{position:relative;width:var(--w);aspect-ratio:4/5;overflow:hidden;border-radius:4px;cursor:crosshair}
+#strip img,#strip canvas{position:absolute;inset:0;width:100%;height:100%}
+#strip canvas{transition:opacity .5s}
+#strip .glove{position:absolute;width:74px;left:50%;top:44%;pointer-events:none;animation:rub 1.7s ease-in-out infinite}
+
+#poster{position:fixed;z-index:3;inset:0;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:12px;padding:70px 14px 16px}
+.sheet{flex:none;position:relative;width:min(92vw,52vh,430px);border:8px solid var(--paper);outline:3px solid var(--ink);overflow:hidden;text-align:center;color:#fff;padding:14px 12px 12px;
+  background:radial-gradient(circle at 50% 42%,#fff2b8 0 12%,#0000 46%),repeating-conic-gradient(from 4deg at 50% 42%,#e3262e 0 10deg,#c4151f 10deg 20deg);transform:rotate(-1.5deg);box-shadow:0 14px 0 #17130f66}
+#poster.in .sheet{animation:paste .7s cubic-bezier(.25,1.5,.45,1)}
+.sheet .by{font-weight:700;font-size:clamp(16px,2.3vh,20px)}
+.sheet h2{font-size:clamp(46px,8.6vh,80px);line-height:1;color:var(--yellow);-webkit-text-stroke:7px var(--ink);paint-order:stroke fill;margin-top:-8px;position:relative}
+.head{position:relative;width:46%;aspect-ratio:1;margin:17% auto 0}
+.head::before,.head::after{content:"";position:absolute;width:58%;height:58%;top:-31%;background:var(--ink);border-radius:50%}
+.head::before{left:-23%}.head::after{right:-23%}
+.head img{position:relative;z-index:1;display:block;width:100%;height:auto;aspect-ratio:1;border-radius:50%;border:7px solid var(--ink)}
+.date{margin:8px -12px 8px;padding:6px 8px;background:var(--yellow);color:var(--ink);font:400 clamp(25px,4.3vh,38px)/1.15 var(--display);border-block:4px solid var(--ink)}
+.credits{font-size:clamp(14px,2vh,17px);line-height:1.4}
+.count{display:flex;gap:8px;direction:rtl}
+.count div{min-width:66px;padding:5px 6px 3px;text-align:center;background:var(--ink);border:2px solid var(--paper);border-radius:12px;line-height:1.15}
+.count b{display:block;font:400 30px/1.1 var(--display);color:var(--yellow)}
+.count span{font-size:14px}
+.count.done{background:var(--ink);padding:10px 22px;border-radius:12px;font-weight:700}
+#poster .row{margin:0}
+#poster .btn{border-color:var(--ink);padding-inline:18px}
+
+#rope{position:fixed;z-index:2;right:max(26px,calc(50% - 330px));top:-190px;width:76px;height:440px;padding:0;border:0;background:none;cursor:grab;touch-action:none;animation:sway 2.4s ease-in-out infinite;transform-origin:50% 0}
+#rope svg{width:100%;height:100%;overflow:visible}
+#link{font-size:15px;overflow-wrap:anywhere}#link:not(:empty){margin-top:8px}
+
+@keyframes cut{from{opacity:0}}
+@keyframes rub{0%,100%{transform:translate(-95%,-60%) rotate(-12deg)}50%{transform:translate(10%,30%) rotate(10deg)}}
+@keyframes paste{from{transform:scale(1.6) rotate(12deg);opacity:0}}
+@keyframes sway{50%{transform:rotate(2.5deg)}}
+@media (max-height:660px){.card{padding:10px 16px}#start svg{width:66px;height:66px}h1{font-size:32px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="film" aria-hidden="true"></canvas>
+<div id="top">
+  <button id="mute" aria-pressed="false" aria-label="كتم الصوت"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500Z"/><path class="wave" d="M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="cross" d="m16 9.500 5 5m0-5-5 5"/></svg></button>
+  <button id="when">الموعد</button>
+</div>
+
+<main>
+  <section class="card" id="title">
+    <h1>فيلم شيفو الأول</h1>
+    <p>أشرف أحمد محمد بيتم سنة</p>
+    <p class="when">الجمعة ١٨ ديسمبر، ٧ مساءً</p>
+    <button id="start">لف الدراع وشغّل الفيلم
+      <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="#f3ecdc"/><g id="arm"><g fill="#17130f"><circle cx="50" cy="26" r="9"/><circle cx="29" cy="62" r="9"/><circle cx="71" cy="62" r="9"/><circle cx="50" cy="50" r="5"/></g><path d="M50 50 84 16" stroke="#e3262e" stroke-width="9" stroke-linecap="round"/><circle cx="86" cy="14" r="12" fill="#e3262e" stroke="#17130f" stroke-width="3"/></g></svg>
+    </button>
+  </section>
+
+  <section class="card" id="say" hidden>
+    <h2 id="line" aria-live="polite"></h2>
+    <div class="row" id="tools"><button class="btn line" id="auto">لوّنها إنت</button><button class="btn" id="next">المحطة الجاية</button></div>
+  </section>
+
+  <div id="strip"><div class="pic" id="pic"><img id="color" alt=""><canvas id="gray" width="640" height="800"></canvas>
+    <svg class="glove" id="glove" viewBox="0 0 80 80" aria-hidden="true"><g fill="#fff" stroke="#17130f" stroke-width="4" stroke-linejoin="round"><path d="M30 44V14a8 8 0 0 1 16 0v22l3-1a7 7 0 0 1 12 3 7 7 0 0 1 11 7c0 18-8 29-25 29-14 0-20-8-28-22a7 7 0 0 1 11-8Z"/><path d="M50 37v10M61 40v9" fill="none" stroke-linecap="round"/></g></svg>
+  </div></div>
+
+  <section id="poster" hidden>
+    <div class="sheet">
+      <div class="by">النجم الصغير أشرف أحمد محمد</div>
+      <div class="head"><img src="face.webp" alt="شيفو" width="420" height="420"></div>
+      <h2>شيفو</h2>
+      <div class="by">في فيلم عيد ميلاده الأول</div>
+      <div class="date">الجمعة ١٨ ديسمبر ٢٠٢٦، ٧ مساءً</div>
+      <div class="credits">قصة وضحك: شيفو. سهر وإخراج: ماما وبابا.<br>ضيوف الشرف: إنتم</div>
+    </div>
+    <div class="count" id="count" role="timer"><div><b id="cd">٠</b><span>يوم</span></div><div><b id="ch">٠</b><span>ساعة</span></div><div><b id="cm">٠</b><span>دقيقة</span></div><div><b id="cs">٠</b><span>ثانية</span></div></div>
+    <div class="row"><button class="btn yellow" id="tocake">يلا على التورتة</button><a class="btn" id="cal" target="_blank" rel="noopener" href="#">أضف للتقويم</a></div>
+  </section>
+
+  <button id="rope" hidden aria-label="شد صفارة القطر"><svg viewBox="0 0 76 440" aria-hidden="true"><path d="M38 0V384" stroke="#17130f" stroke-width="11"/><path d="M38 0V384" stroke="#f3ecdc" stroke-width="5" stroke-dasharray="11 7"/><circle cx="38" cy="405" r="25" fill="none" stroke="#17130f" stroke-width="17"/><circle cx="38" cy="405" r="25" fill="none" stroke="#ffc629" stroke-width="9"/></svg></button>
+
+  <section class="card" id="end" hidden>
+    <h2 id="wish" aria-live="polite"></h2>
+    <p id="sub"></p>
+    <div class="row" id="share"><a class="btn yellow" id="wa" target="_blank" rel="noopener" href="#">ابعتها واتساب</a><button class="btn line" id="copy">انسخ الرابط</button><button class="btn line" id="again">عيد الفيلم</button></div>
+    <p id="link" aria-live="polite"></p>
+  </section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const PAGE = 'https://ahmedmuhammedabdulmajed.github.io/shivo-birthday/film/';
+const START = Date.parse('2026-12-18T19:00:00+02:00');
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const TAU = Math.PI * 2, {sin, cos, abs, floor, min, max, random} = Math;
+const clamp = (v, a = 0, b = 1) => min(b, max(a, v)), smooth = v => { v = clamp(v); return v * v * (3 - 2 * v); };
+const ar = n => n.toLocaleString('ar-EG'), wait = ms => new Promise(r => setTimeout(r, ms));
+
+// What each photo gives back to the world, in order
+const SHOTS = [
+  {alt: 'صورة سونار', hue: '#e3262e', text: 'أول دقة قلب رجّعت الأحمر'},
+  {alt: 'شيفو مولود في سريره الأزرق', hue: '#6cc8ee', text: 'وسريره لوّن السما'},
+  {alt: 'شيفو نايم بجوانتي أصفر', hue: '#ffc629', text: 'جوانتيه الأصفر نوّر الشمس'},
+  {alt: 'شيفو نايم بلبس عليه دباديب', hue: '#f58a3c', text: 'دباديبه لوّنت البيوت'},
+  {alt: 'شيفو بيبتسم', hue: '#9b7be0', text: 'وضحكته لوّنت الجبال'},
+  {alt: 'شيفو بلبس رمضان', hue: '#6cc24a', text: 'أول رمضان فرش الأرض أخضر'},
+  {alt: 'شيفو أكبر شوية ونايم', hue: '#ff8fb8', text: 'وخدوده فتّحت الورد'}
+];
+
+$('cal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' +
+  encodeURIComponent('عيد ميلاد شيفو الأول') + '&dates=20261218T190000/20261218T220000&ctz=Africa/Cairo';
+$('wa').href = 'https://wa.me/?text=' + encodeURIComponent(
+  'فيلم شيفو الأول نزل، ومحتاج حد يلوّنه!\nعيد ميلاد شيفو الأول، الجمعة ١٨ ديسمبر الساعة ٧ مساءً\n' + PAGE);
+$('copy').onclick = async () => {
+  try { await navigator.clipboard.writeText(PAGE); $('link').textContent = 'تم نسخ الرابط'; }
+  catch { $('link').textContent = PAGE; }
+};
+function tick(){
+  const left = floor((START - Date.now()) / 1000);
+  if (left <= 0) { clearInterval(timer); $('count').className = 'count done'; $('count').textContent = 'كل سنة وأنت طيب يا شيفو'; return; }
+  $('cd').textContent = ar(floor(left / 86400)); $('ch').textContent = ar(floor(left / 3600) % 24);
+  $('cm').textContent = ar(floor(left / 60) % 60); $('cs').textContent = ar(left % 60);
+}
+const timer = setInterval(tick, 1000); tick();
+
+// ================= Sound: an old gramophone that clears up as colour returns =================
+let ctx, master, low, high, crackle, muted = false, tuneTimer, bus, beat0 = 0, spb = .42;
+function audio(){
+  if (!ctx) {
+    ctx = new AudioContext(); master = ctx.createGain(); master.gain.value = muted ? 0 : 1; master.connect(ctx.destination);
+    low = ctx.createBiquadFilter(); low.type = 'lowpass'; high = ctx.createBiquadFilter(); high.type = 'highpass'; low.connect(high).connect(master);
+    const n = ctx.sampleRate * 3, buf = ctx.createBuffer(1, n, ctx.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (random() - .5) * .025 + (random() < .0004 ? (random() - .5) * .9 : 0);
+    const s = ctx.createBufferSource(); s.buffer = buf; s.loop = true; crackle = ctx.createGain(); s.connect(crackle).connect(master); s.start();
+    clarity();
+  }
+  ctx.resume(); return ctx;
+}
+function clarity(){ if (!ctx) return; const k = n / 7, t = ctx.currentTime + 1;
+  low.frequency.linearRampToValueAtTime(1900 + k * k * 12000, t); high.frequency.linearRampToValueAtTime(480 - k * 440, t); crackle.gain.linearRampToValueAtTime(.55 * (1 - k), t); }
+function key(midi, at, len, vol, out = bus){
+  for (const [cents, type, v] of [[-7,'triangle',1],[8,'triangle',.9],[1200,'sine',.3]]) {
+    const o = ctx.createOscillator(), g = ctx.createGain(); o.type = type; o.frequency.value = 440 * 2 ** ((midi - 69 + cents / 100) / 12);
+    g.gain.setValueAtTime(vol * v, at); g.gain.exponentialRampToValueAtTime(.0001, at + len); o.connect(g).connect(out); o.start(at); o.stop(at + len);
+  }
+}
+const CH = {C: [36,[52,55,60]], G: [31,[50,53,59]], F: [41,[53,57,60]], A: [33,[52,57,60]], D: [38,[54,57,60]]};
+// Rag: [chord, melody as [beat, note]]
+const RAG = [['C',[[0,76],[.5,79],[1.5,76],[2,79],[3,84]]],['C',[[0,83],[.5,84],[1.5,79],[2.5,76]]],['A',[[0,81],[.5,84],[1.5,81],[2,84],[3,88]]],['D',[[0,86],[.5,84],[1.5,81],[2.5,78]]],
+  ['G',[[0,79],[.5,83],[1.5,79],[2,83],[3,86]]],['G',[[0,89],[.5,86],[1.5,83],[2.5,79]]],['F',[[0,81],[.5,84],[1,81],[1.5,79],[2.5,77]]],['C',[[0,76],[.5,79],[1.5,84],[2,84]]]];
+const BDAY = [['C',[[0,79],[1,76],[2,77],[2.66,78]]],['C',[[0,79],[.66,79],[1,81],[2,79],[3,84]]],['G',[[0,83],[2,79],[2.66,79]]],['G',[[0,81],[1,79],[2,86]]],['C',[[0,84],[2,79],[2.66,79]]],
+  ['C',[[0,91],[1,88],[2,84],[3,83]]],['F',[[0,81],[2,89],[2.66,89]]],['C',[[0,88],[1,84]]],['G',[[0,86],[1,86],[2,83]]],['C',[[0,84],[1,79],[2,84]]]];
+function play(tune, tempo = .42){
+  clearTimeout(tuneTimer); bus?.disconnect(); bus = null; if (!tune) return;
+  audio(); bus = ctx.createGain(); bus.connect(low); spb = tempo;
+  (function once(){
+    const from = beat0 = ctx.currentTime + .1;
+    tune.forEach(([c, mel], i) => { const b = from + i * 4 * spb, [root, tri] = CH[c];
+      key(root + 12, b, .5, .16); key(root + 19, b + 2 * spb, .5, .13);
+      for (const q of [1, 3]) tri.forEach(x => key(x, b + q * spb, .22, .05));
+      mel.forEach(([q, x]) => key(x, b + q * spb, .6, .13)); });
+    tuneTimer = setTimeout(once, tune.length * 4 * spb * 1000);
+  })();
+}
+function swoop(a, b, len, vol, type = 'sine'){ if (!ctx) return; const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime; o.type = type;
+  o.frequency.setValueAtTime(a, t); o.frequency.exponentialRampToValueAtTime(b, t + len); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + len); o.connect(g).connect(master); o.start(t); o.stop(t + len); }
+function whistle(){ if (!ctx) return; const t = ctx.currentTime; [[587,1],[740,.8],[880,.7]].forEach(([f, v]) => [0, .45].forEach((d, i) => { const o = ctx.createOscillator(), g = ctx.createGain(), L = i ? .9 : .3; o.type = 'triangle'; o.frequency.setValueAtTime(f * .94, t + d); o.frequency.linearRampToValueAtTime(f, t + d + .08);
+  g.gain.setValueAtTime(.0001, t + d); g.gain.linearRampToValueAtTime(.13 * v, t + d + .05); g.gain.linearRampToValueAtTime(.0001, t + d + L); o.connect(g).connect(master); o.start(t + d); o.stop(t + d + L); })); }
+$('mute').onclick = () => { muted = !muted; if (master) master.gain.value = muted ? 0 : 1; $('mute').setAttribute('aria-pressed', muted); $('mute').setAttribute('aria-label', muted ? 'تشغيل الصوت' : 'كتم الصوت'); };
+
+// ================= Pictures =================
+const pic = src => { const i = new Image(); i.src = src; return i; };
+const face = pic('face.webp'), faceG = pic('faceg.webp'), grays = SHOTS.map((_, i) => pic(`g${i + 1}.webp`)), colors = SHOTS.map((_, i) => pic(`c${i + 1}.webp`));
+const ready = i => i.complete && i.naturalWidth;
+
+// Every paint belongs to one of the seven colours; until it is found it prints grey
+const PAINT = {red:['#e3262e',0],redD:['#a8131d',0],sky:['#8fd8f2',1],skyL:['#dff5fb',1],yellow:['#ffc629',2],yellowL:['#ffe48a',2],orange:['#f58a3c',3],wood:['#a8653a',3],cream:['#ffeecb',3],
+  purple:['#a98cea',4],purpleD:['#8463d0',4],green:['#6cc24a',5],greenD:['#3f9e4d',5],greenL:['#a5de7a',5],pink:['#ff8fb8',6],pinkL:['#ffd0e0',6]};
+const palettes = Array.from({length: 8}, (_, k) => { const p = {};
+  for (const name in PAINT) { const [h, g] = PAINT[name]; let c = [1,3,5].map(i => parseInt(h.substr(i, 2), 16)); if (g >= k) { const l = c[0]*.3 + c[1]*.59 + c[2]*.11; c = [l, l*.985, l*.94]; } p[name] = `rgb(${c.map(Math.round)})`; }
+  p.n = k; return p; });
+
+// ================= The cartoon =================
+const cv = $('film'), C = cv.getContext('2d');
+let W, H, dpr, u, VW, VH, G, grain, vignette;
+function layout(){
+  W = innerWidth; H = innerHeight; dpr = min(devicePixelRatio, 2); cv.width = W * dpr; cv.height = H * dpr;
+  u = min(H / 800, W / 375); VW = W / u; VH = H / u; G = VH * .7;
+  grain = document.createElement('canvas'); grain.width = grain.height = 160; const g = grain.getContext('2d'), d = g.createImageData(160, 160);
+  for (let i = 0; i < d.data.length; i += 4) { d.data[i] = d.data[i+1] = d.data[i+2] = random() < .5 ? 0 : 255; d.data[i+3] = random() * 34; } g.putImageData(d, 0, 0);
+  vignette = C.createRadialGradient(VW/2, VH*.45, min(VW, VH)*.35, VW/2, VH*.45, max(VW, VH)*.68); vignette.addColorStop(0, 'rgba(15,11,7,0)'); vignette.addColorStop(1, 'rgba(15,11,7,.85)');
+}
+addEventListener('resize', layout); layout();
+
+const INK = '#17130f', WHITE = '#fffaf0';
+const hash = i => { const s = sin(i * 127.1 + 11.7) * 43758.5453; return s - floor(s); };
+const put = (fill, lw = 3.5) => { if (fill) { C.fillStyle = fill; C.fill(); } if (lw) { C.lineWidth = lw; C.strokeStyle = INK; C.stroke(); } };
+const ball = (x, y, r, fill, lw, ry = r) => { C.beginPath(); C.ellipse(x, y, r, ry, 0, 0, TAU); put(fill, lw); };
+const box = (x, y, w, h, r, fill, lw) => { C.beginPath(); C.moveTo(x + r, y); C.arcTo(x + w, y, x + w, y + h, r); C.arcTo(x + w, y + h, x, y + h, r); C.arcTo(x, y + h, x, y, r); C.arcTo(x, y, x + w, y, r); C.closePath(); put(fill, lw); };
+const poly = (pts, fill, lw) => { C.beginPath(); pts.forEach((p, i) => i ? C.lineTo(...p) : C.moveTo(...p)); C.closePath(); put(fill, lw); };
+function at(x, y, fn, sx = 1, sy = sx, rot = 0){ C.save(); C.translate(x, y); if (rot) C.rotate(rot); if (sx !== 1 || sy !== 1) C.scale(sx, sy); fn(); C.restore(); }
+// Pie-cut eyes and a hose smile
+function mug(s, blink){
+  for (const x of [-1, 1]) { if (blink) { C.beginPath(); C.arc(x * 5 * s, -2 * s, 3 * s, Math.PI, TAU); put(null, 2.5); } else { ball(x * 5 * s, -3 * s, 2.7 * s, INK, 0, 5 * s); C.fillStyle = WHITE; C.beginPath(); C.moveTo(x * 5 * s, -3 * s); C.arc(x * 5 * s, -3 * s, 5 * s, -1.1, -.3); C.fill(); } }
+  C.lineCap = 'round'; C.beginPath(); C.arc(0, 1 * s, 8 * s, .35, Math.PI - .35); put(null, 2.8);
+}
+const ears = (x, y, r, fill, lw) => { ball(x - r * .86, y - r * .9, r * .58, fill, lw); ball(x + r * .86, y - r * .9, r * .58, fill, lw); ball(x, y, r, fill, lw); };
+
+let X = 0, speed = 0, n = 0, t = 0, B = 0;       // distance, train speed, colours found, film time, beat
+const pump = (k = 0) => abs(sin((B + k) * Math.PI));
+function row(gap, par, fn){ const off = X * par, a = floor(-off / gap) - 2, b = a + VW / gap + 4; for (let i = a; i <= b; i++) fn(i * gap + off, i, hash(i + gap)); }
+
+function head(x, y, r, wide = 1){
+  for (const s of [-1, 1]) ball(x + s * r * .86, y - r * .88, r * .58, INK, 0);
+  ball(x, y, r * 1.12, INK, 0); C.save(); C.beginPath(); C.arc(x, y, r, 0, TAU); C.clip();
+  if (ready(faceG)) C.drawImage(faceG, x - r, y - r, r * 2, r * 2);
+  if (n && ready(face)) { C.globalAlpha = n / 7; C.drawImage(face, x - r, y - r, r * 2, r * 2); }
+  C.restore();
+}
+
+function backdrop(P){
+  const g = C.createLinearGradient(0, 0, 0, G); g.addColorStop(0, P.sky); g.addColorStop(1, P.skyL); C.fillStyle = g; C.fillRect(0, 0, VW, VH);
+  const sx = VW * .17, sy = VH * .2;
+  at(sx, sy, () => { for (let i = 0; i < 12; i++) at(0, 0, () => poly([[-7,-46],[7,-46],[0,-66 - 9 * pump(i % 2)]], P.yellow, 3), 1, 1, i / 12 * TAU + t * .3); ball(0, 0, 38, P.yellow); mug(2, floor(B) % 8 === 7); }, 1 + pump() * .05);
+  row(250, .08, (x, i, h) => at(x, VH * (.09 + h * .22), () => { C.beginPath(); C.arc(-30, 6, 18, 1.6, 4.6); C.arc(-6, -10, 24, 3.6, 5.8); C.arc(24, 0, 20, 4.6, 7.8); C.closePath(); put(WHITE, 3); }, .9 + h * .5));
+  // mountains
+  row(190, .16, (x, i, h) => { const k = 150 + h * 110, w = 135 + h * 30; C.beginPath(); C.moveTo(x - w, G); C.quadraticCurveTo(x - w * .35, G - k * .8, x - 16, G - k); C.quadraticCurveTo(x, G - k - 16, x + 16, G - k); C.quadraticCurveTo(x + w * .35, G - k * .8, x + w, G); put(i % 2 ? P.purple : P.purpleD);
+    C.beginPath(); C.moveTo(x - 33, G - k * .84); C.lineTo(x - 16, G - k); C.quadraticCurveTo(x, G - k - 16, x + 16, G - k); C.lineTo(x + 33, G - k * .84); C.lineTo(x + 16, G - k * .79); C.lineTo(x, G - k * .86); C.lineTo(x - 16, G - k * .79); C.closePath(); put(WHITE, 3);
+    at(x, G - k * .62, () => mug(1.5, (floor(B / 2) + i) % 5 === 0)); });
+  // far hills with houses
+  const hill = (base, amp, len, par, fill) => { C.beginPath(); C.moveTo(-10, VH); for (let x = -10; x <= VW + 20; x += 12) C.lineTo(x, base - amp * sin((x - X * par) / len)); C.lineTo(VW + 20, VH); C.closePath(); put(fill); };
+  hill(G - 42, 20, 105, .34, P.greenL);
+  row(170, .34, (x, i, h) => { const y = G - 38 - 20 * sin((x - X * .34) / 105), sq = 1 + (pump(i * .5) - .5) * .13; if (h < .25) return;
+    at(x, y, () => { box(-25, -46, 50, 50, 4, P.cream); poly([[-34,-42],[0,-78],[34,-42]], P.orange); box(14, -76, 10, 20, 1, P.wood, 3); at(0, -26, () => mug(1.5, false)); box(-8, -11, 16, 15, 4, P.wood, 2.5); }, (.85 + h * .35) / sq, (.85 + h * .35) * sq, sin(B * Math.PI + i) * .05); });
+  hill(G - 12, 13, 70, .62, P.green);
+  // mouse-eared trees
+  row(150, .62, (x, i, h) => { const y = G - 8 - 13 * sin((x - X * .62) / 70), s = .8 + h * .5; at(x, y, () => { box(-6, -44, 12, 50, 4, P.wood); at(0, -42, () => { ears(0, -30, 30, P.greenD); at(0, -28, () => mug(1.7, (floor(B) + i) % 7 === 0)); }, 1, 1, sin(B * Math.PI + i * 2) * .16); }, s); });
+}
+function track(P){
+  C.fillStyle = P.green; C.fillRect(0, G - 4, VW, VH); C.fillStyle = P.cream; C.fillRect(0, G + 2, VW, 22);
+  row(26, 1, x => box(x, G + 3, 14, 12, 2, P.wood, 2.5)); C.fillStyle = INK; C.fillRect(0, G, VW, 5);
+  C.lineWidth = 3; C.strokeStyle = INK; C.beginPath(); C.moveTo(0, G + 24); C.lineTo(VW, G + 24); C.stroke();
+}
+function front(P){
+  row(74, 1.35, (x, i, h) => { const y = G + 72 + h * 40, a = sin(B * Math.PI + i * 1.7) * .22; at(x, y, () => { C.lineWidth = 5; C.strokeStyle = INK; C.beginPath(); C.moveTo(0, 60); C.quadraticCurveTo(a * 40, 20, 0, 0); C.stroke();
+    for (let k = 0; k < 6; k++) ball(cos(k / 6 * TAU + a) * 13, sin(k / 6 * TAU + a) * 13, 8.5, i % 2 ? P.pink : P.pinkL, 2.8); ball(0, 0, 9.5, P.yellow, 2.8); at(0, 1, () => mug(.8, false)); }, .9 + h * .35, undefined, a); });
+}
+
+// Train runs to the left, the way Arabic reads
+const puffs = [], bits = [], rockets = [];
+let wagons = 0, wave = 0, trainX = 0;
+function wheel(x, y, r, P){ ball(x, y, r, P.yellow, 4); const a = -X / r; C.lineWidth = 3; C.strokeStyle = INK; for (let k = 0; k < 4; k++) { C.beginPath(); C.moveTo(x, y); C.lineTo(x + cos(a + k * TAU / 4) * r * .85, y + sin(a + k * TAU / 4) * r * .85); C.stroke(); } ball(x, y, r * .25, INK, 0); }
+function train(P){
+  const bob = pump() * 4;
+  for (let i = 0; i < wagons; i++) { const x = 150 + i * 104, b = pump(i * .3 + .2) * 4, im = ready(colors[i]) ? colors[i] : null;
+    C.fillStyle = INK; C.fillRect(x - 60, -28, 24, 6);
+    const tone = [P.red, P.sky, P.yellow, P.orange, P.purple, P.green, P.pink][i];
+    ears(x, -78 - b, 34, INK, 0); box(x - 33, -116 - b, 66, 82, 6, INK, 0); if (im) C.drawImage(im, x - 28, -110 - b, 56, 70);
+    box(x - 44, -42, 88, 24, 6, tone, 4); wheel(x - 25, -13, 13, P); wheel(x + 25, -13, 13, P); }
+  poly([[-126,-4],[-94,-40],[-94,-4]], P.redD, 4);
+  box(-98, -90 - bob * .4, 130, 54, 12, P.red, 4);
+  for (const x of [-72, -34]) box(x, -90 - bob * .4, 9, 54, 1, P.yellow, 3);
+  ball(-98, -63 - bob * .4, 9, P.yellow, 4, 25);
+  at(-74, -88, () => { poly([[-11,0],[11,0],[19,-42],[-19,-42]], INK, 3); box(-23, -50, 46, 12, 5, P.yellow, 4); }, 1 + pump(.5) * .07, 1 + pump() * .16);
+  C.beginPath(); C.arc(-18, -88 - bob * .4, 15, Math.PI, TAU); C.closePath(); put(P.yellow, 4);
+  box(18, -106, 84, 82, 8, P.red, 4); box(30, -70, 60, 26, 6, P.yellowL, 3.5);
+  head(60, -134 - bob, 42);
+  // waving white glove
+  const w = sin(B * Math.PI * 2) * (.25 + wave * .35), gx = 122 + w * 24, gy = -168 + abs(w) * 10;
+  C.lineCap = 'round'; C.beginPath(); C.moveTo(96, -92); C.quadraticCurveTo(132, -106, gx, gy + 14); C.lineWidth = 8; C.strokeStyle = INK; C.stroke();
+  at(gx, gy, () => { for (const a of [-.6, 0, .6]) ball(sin(a) * 17, -cos(a) * 17, 6.5, WHITE, 3, 9); ball(-14, 2, 8, WHITE, 3, 5.5); ball(0, 0, 13, WHITE, 3); C.fillStyle = WHITE; C.beginPath(); C.arc(0, 0, 11, 0, TAU); C.fill(); C.lineWidth = 2; for (const x of [-5, 0, 5]) { C.beginPath(); C.moveTo(x, 1); C.lineTo(x, 7); C.stroke(); } }, 1, 1, w);
+  wheel(-66, -15, 15, P); wheel(4, -24, 24, P); wheel(66, -24, 24, P);
+  const a = -X / 24; C.lineWidth = 8; C.strokeStyle = INK; C.beginPath(); C.moveTo(4 + cos(a) * 13, -24 + sin(a) * 13); C.lineTo(66 + cos(a) * 13, -24 + sin(a) * 13); C.stroke(); C.lineWidth = 3; C.strokeStyle = WHITE; C.stroke();
+}
+let lit = true;
+function cake(P){
+  const s = 1 + (pump() - .5) * .05; at(0, 0, () => {
+    box(-100, -16, 200, 16, 6, WHITE, 4);
+    const tier = (w, y, h, fill) => { box(-w, y - h, w * 2, h, 10, fill, 4); C.beginPath(); C.moveTo(-w - 5, y - h + 8); C.arcTo(-w - 5, y - h - 7, 0, y - h - 7, 12); C.arcTo(w + 5, y - h - 7, w + 5, y - h + 8, 12); C.lineTo(w + 5, y - h + 8); const m = 6, d = (w * 2 + 10) / m; for (let i = 0; i < m; i++) C.arc(w + 5 - d * (i + .5), y - h + 8 + (i % 2 ? 9 : 2), d / 2, 0, Math.PI); C.closePath(); put(WHITE, 4); };
+    tier(84, -16, 58, P.yellow); tier(62, -74, 56, P.red); for (const x of [-22, 22]) ball(x, -98, 9, WHITE, 3, 13);
+    tier(42, -130, 48, INK); ball(-40, -206, 23, INK, 0); ball(40, -206, 23, INK, 0);
+    poly([[-13,-222],[3,-240],[13,-240],[13,-186],[-2,-186],[-2,-218],[-13,-210]], P.red, 4);
+    C.lineWidth = 4; C.beginPath(); C.moveTo(5, -240); C.lineTo(5, -250); C.strokeStyle = INK; C.stroke();
+    if (lit) at(5, -252, () => { C.beginPath(); C.moveTo(0, -38); C.quadraticCurveTo(19, -10, 0, 0); C.quadraticCurveTo(-19, -10, 0, -38); put(P.yellow, 3.5); at(0, -12, () => mug(.75, false)); }, 1 + sin(t * 17) * .07, 1 + sin(t * 13) * .12, sin(t * 7) * .1);
+  }, 1 / s, s);
+}
+function puff(x, y, vx, vy, r, life = 1.7){ puffs.push({x, y, vx, vy, r, life, age: 0}); }
+
+// ================= Story =================
+let state = 'title', scene = 'title', irisR = 2, irisTo = 2, zoom = 1, zoomTo = 1, spread = null, leader = 0, burn = 0, hintDone = false, run = 0, away = false, lift = 0;
+function say(text, tools = ''){
+  const c = $('say'); c.hidden = !text; if (!text) return;
+  $('line').textContent = text; $('tools').hidden = !tools; $('auto').hidden = tools !== 'paint'; $('next').hidden = tools !== 'next';
+  c.classList.remove('in'); void c.offsetWidth; c.classList.add('in');
+}
+const iris = async to => { irisTo = to; if (calm) irisR = to; await wait(calm ? 0 : 620); };
+function clear(){ for (const id of ['title','say','poster','end','rope']) $(id).hidden = true; $('strip').className = ''; $('when').hidden = false; }
+
+let resolveStep = () => {};
+const pressed = () => new Promise(r => { resolveStep = r; });
+$('next').onclick = () => resolveStep();
+
+async function film(){
+  const me = ++run, alive = () => me === run; audio(); state = 'film'; clear(); n = wagons = 0; clarity(); lit = true;
+  swoop(300, 900, .12, .2, 'square');
+  if (!calm) { scene = 'leader'; leader = performance.now(); for (let i = 0; i < 3; i++) { swoop(880, 870, .12, .18); await wait(800); if (!alive()) return; } }
+  scene = 'world'; irisR = 0; irisTo = 2; speed = 230; trainX = VW + 200; away = true; zoom = zoomTo = 1; play(RAG);
+  say('زمان، الدنيا كانت أبيض وأسود'); await wait(3400); if (!alive()) return;
+  away = false; wave = 1; say('لحد ما شيفو وصل'); whistle(); await wait(2500); if (!alive()) return; wave = 0;
+  for (let i = 0; i < 7; i++) {
+    say(''); speed = 420; await wait(i ? 1500 : 300); if (!alive()) return;
+    speed = 60; load(i); say(i ? 'ولّون دي كمان' : 'لوّن الصورة بصباعك', 'paint'); await painted(); if (!alive()) return;
+    say(SHOTS[i].text, 'next'); await Promise.race([pressed(), wait(5200)]); if (!alive()) return;
+    flyToWagon(i); await wait(calm ? 0 : 560); if (!alive()) return; wagons = i + 1; $('strip').className = ''; swoop(200, 600, .15, .2, 'triangle');
+  }
+  say('الدنيا كلها رجعت ألوان'); speed = 420; wave = 1; whistle(); for (let i = 0; i < 4; i++) firework(); await wait(3600); if (!alive()) return;
+  poster();
+}
+
+// ---- Coloring a photo ----
+const gx = $('gray').getContext('2d'), cells = new Set(); let shot = 0, donePaint = () => {}, painting = false, lastP = null;
+function load(i){
+  shot = i; cells.clear(); painting = true; lastP = null; $('color').src = colors[i].src; $('color').alt = SHOTS[i].alt;
+  const g = $('gray'); g.style.transition = 'none'; g.style.opacity = 1; void g.offsetWidth; g.style.transition = '';
+  gx.globalCompositeOperation = 'source-over'; gx.clearRect(0, 0, 640, 800);
+  const draw = () => { if (shot === i) gx.drawImage(grays[i], 0, 0, 640, 800); }; ready(grays[i]) ? draw() : grays[i].onload = draw;
+  $('glove').style.display = hintDone ? 'none' : ''; const s = $('strip'); s.style.setProperty('--tilt', (i % 2 ? 2 : -2) + 'deg'); s.className = 'down'; swoop(900, 200, .35, .12);
+}
+const painted = () => new Promise(r => { donePaint = r; });
+function dab(x, y){
+  gx.globalCompositeOperation = 'destination-out';
+  for (let k = 0; k < 3; k++) { gx.beginPath(); gx.arc(x + (random() - .5) * 46, y + (random() - .5) * 46, 62 + random() * 34, 0, TAU); gx.fill(); }
+  for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) { const q = floor(x / 80) + a, w = floor(y / 80) + b; if (q >= 0 && q < 8 && w >= 0 && w < 10) cells.add(q + w * 8); }
+}
+function brush(e){
+  if (!painting) return; const r = $('pic').getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 640, y = (e.clientY - r.top) / r.height * 800;
+  if (!hintDone) { hintDone = true; $('glove').style.display = 'none'; }
+  const from = lastP || [x, y], d = Math.hypot(x - from[0], y - from[1]), m = max(1, floor(d / 34)); for (let i = 1; i <= m; i++) dab(from[0] + (x - from[0]) * i / m, from[1] + (y - from[1]) * i / m); lastP = [x, y];
+  if (d > 12 && random() < .5) drop(e.clientX / u, e.clientY / u, SHOTS[shot].hue, 170);
+  if (ctx && d > 30 && random() < .35) key(72 + [0,2,4,7,9,12][floor(random() * 6)], ctx.currentTime, .25, .05, master);
+  if (cells.size >= 56) finish();
+}
+$('pic').addEventListener('pointerdown', e => { try { $('pic').setPointerCapture(e.pointerId); } catch {} lastP = null; brush(e); });
+$('pic').addEventListener('pointermove', e => { if (e.buttons || e.pointerType === 'mouse') brush(e); });
+$('pic').addEventListener('pointerup', () => { lastP = null; });
+$('auto').onclick = () => { hintDone = true; $('glove').style.display = 'none'; finish(); };
+function finish(){
+  if (!painting) return; painting = false; $('gray').style.opacity = 0;
+  const r = $('pic').getBoundingClientRect(), x = (r.left + r.width / 2) / u, y = (r.top + r.height / 2) / u;
+  spread = {x, y, r: 0, hue: SHOTS[shot].hue, to: shot + 1}; if (calm) spread.r = 1e4;
+  for (let i = 0; i < 46; i++) drop(x, y, SHOTS[shot].hue, 620);
+  [0,4,7,12].forEach((k, i) => ctx && key(64 + shot + k, ctx.currentTime + i * .07, .7, .14, master)); swoop(160, 900, .4, .14, 'triangle'); donePaint();
+}
+function flyToWagon(i){ const r = $('pic').getBoundingClientRect(), x = (trainX + (150 + i * 104) * zoom) * u, y = (G - 70 * zoom) * u; const s = $('strip');
+  s.style.setProperty('--fx', clamp(x, 0, W + 60) - r.left - r.width / 2 + 'px'); s.style.setProperty('--fy', y - r.top - r.height / 2 + 'px'); s.className = 'fly'; }
+function drop(x, y, color, v){ const a = random() * TAU, p = v * (.3 + random()); bits.push({x, y, vx: cos(a) * p, vy: sin(a) * p - v * .35, r: 4 + random() * 8, color, a, kind: 0}); }
+function firework(){ rockets.push({x: VW * (.12 + random() * .76), y: VH * (.08 + random() * .26), age: -random() * .5, color: SHOTS[floor(random() * 7)].hue, r: 50 + random() * 45, k: random() < .5}); }
+
+function poster(){
+  const me = ++run; audio(); clear(); away = false; state = 'poster'; scene = 'world'; irisR = max(irisR, .01); irisTo = 2; n = 7; wagons = 7; spread = null; clarity(); speed = 230; zoom = zoomTo = 1; $('when').hidden = true;
+  if (!bus) play(RAG); const p = $('poster'); p.hidden = false; p.classList.remove('in'); void p.offsetWidth; p.classList.add('in'); p.scrollTop = 0;
+}
+$('when').onclick = poster;
+
+async function party(){
+  const me = ++run; audio(); clear(); $('when').hidden = true; await iris(0); if (me !== run) return;
+  state = 'cake'; scene = 'cake'; lit = true; n = wagons = 7; speed = 0; wave = 0; zoom = zoomTo = VW < 520 ? .74 : 1.15; trainX = VW + 260; irisTo = 2; play(null);
+  $('end').hidden = false; $('share').hidden = true; $('wish').textContent = 'شد صفارة القطر'; $('sub').textContent = 'بخار القطر هو اللي هيطفي الشمعة'; $('link').textContent = '';
+  await wait(calm ? 0 : 900); if (me === run) $('rope').hidden = false;
+}
+$('tocake').onclick = party;
+async function pull(){
+  if (state !== 'cake' || !lit || burn) return; const me = run; burn = 1; whistle(); wave = 1; await wait(1150); burn = 0; if (me !== run) return;
+  lit = false; $('rope').hidden = true; play(BDAY, .46); for (let i = 0; i < 5; i++) firework();
+  $('wish').textContent = 'كل سنة وأنت طيب يا شيفو'; $('sub').textContent = 'كل الأفلام بتخلص بكلمة النهاية، وفيلمه دي البداية. مستنيينكم، عائلة شيفو'; $('share').hidden = false;
+}
+const rope = $('rope'); let grab = null;
+rope.addEventListener('pointerdown', e => { grab = e.clientY; try { rope.setPointerCapture(e.pointerId); } catch {} rope.style.animation = 'none'; });
+rope.addEventListener('pointermove', e => { if (grab === null) return; const d = clamp(e.clientY - grab, 0, 120); rope.style.transform = `translateY(${d}px)`; if (d > 75) { letGo(); pull(); } });
+const letGo = () => { grab = null; rope.style.transform = ''; rope.style.animation = ''; };
+rope.addEventListener('pointerup', letGo); rope.addEventListener('pointercancel', letGo); rope.onclick = pull;
+
+// ---- Projector crank: turn it, or just tap ----
+const start = $('start'), arm = $('arm'); let turn = 0, prev = null, cranked = 0;
+const angle = e => { const r = start.querySelector('svg').getBoundingClientRect(); return Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2); };
+start.addEventListener('pointerdown', e => { prev = angle(e); cranked = 0; audio(); try { start.setPointerCapture(e.pointerId); } catch {} });
+start.addEventListener('pointermove', e => { if (prev === null) return; let d = angle(e) - prev; if (d > Math.PI) d -= TAU; if (d < -Math.PI) d += TAU; prev += d; const was = floor(turn * 3); turn += d; cranked += abs(d);
+  arm.style.transform = `rotate(${turn}rad)`; if (floor(turn * 3) !== was) swoop(1800, 500, .03, .16, 'square'); if (cranked > TAU * 1.1) { prev = null; go(); } });
+const go = () => { if (state === 'title') film(); };
+start.addEventListener('pointerup', () => { prev = null; }); start.onclick = go;
+$('again').onclick = film;
+
+// ================= Projector =================
+let last = performance.now(), smokeAt = 0, showAt = 0, jx = 0, jy = 0, jt = 0, scratches = [];
+function frame(now){
+  const dt = min((now - last) / 1000, .05); last = now; const old = 1 - n / 7;
+  const real = now / 1000, fps = n >= 7 ? 60 : 12 + n * 5; t = calm ? 1 : n >= 7 ? real : floor(real * fps) / fps;   // old film runs on fewer frames
+  B = calm ? .25 : ctx && bus ? max(0, (ctx.currentTime - beat0) / spb) : t * 1.9;
+  if (n < 7 && !calm) B = floor(B * 8) / 8;
+  if (!calm) X += (state === 'cake' && abs(trainX - cakeStop()) > 2 ? 120 : speed) * dt * (scene === 'title' ? 0 : 1);
+  irisR += (irisTo - irisR) * (1 - Math.exp(-dt * 6)); zoom += (zoomTo - zoom) * (1 - Math.exp(-dt * 4));
+  const stop = away ? VW + 200 : state === 'cake' ? cakeStop() : VW * (VW < 520 ? .4 : .34); trainX += (stop - trainX) * (calm ? 1 : 1 - Math.exp(-dt * 1.9));
+
+  C.setTransform(dpr * u, 0, 0, dpr * u, 0, 0); C.lineJoin = 'round'; C.globalAlpha = 1;
+  if (now - jt > 90) { jt = now; jx = (random() - .5) * 3 * old; jy = (random() - .5) * 4 * old; scratches = Array.from({length: random() * 4 * old + (old > .3)}, () => [random() * VW, random() * VH, random() < .5]); }
+  C.save(); if (!calm) C.translate(jx, jy);
+  lift += ((state === 'cake' && !lit ? (VW < 520 ? 95 : 60) : 0) - lift) * (calm ? 1 : 1 - Math.exp(-dt * 3)); C.translate(0, -lift);
+
+  if (scene === 'title') title(); else if (scene === 'leader') countdown(now); else {
+    world(palettes[n]);
+    if (spread) { spread.r += dt * (260 + spread.r * 2.4); C.save(); C.beginPath(); for (let i = 0; i <= 60; i++) { const a = i / 60 * TAU, r = spread.r * (1 + sin(a * 7 + t * 5) * .05 + sin(a * 12 - t * 4) * .03); C.lineTo(spread.x + cos(a) * r, spread.y + sin(a) * r); } C.closePath();
+      C.save(); C.lineWidth = 34; C.strokeStyle = spread.hue; C.stroke(); C.restore(); C.clip(); world(palettes[spread.to]); C.restore();
+      if (spread.r > Math.hypot(VW, VH) * 1.2) { n = spread.to; spread = null; clarity(); } }
+    particles(dt, now);
+  }
+  C.restore();
+
+  if (old > 0 && !calm) {
+    C.globalAlpha = old; C.fillStyle = vignette; C.fillRect(0, 0, VW, VH); C.fillStyle = C.createPattern(grain, 'repeat'); const ox = random() * 160, oy = random() * 160; C.save(); C.translate(-ox, -oy); C.fillRect(0, 0, VW + 160, VH + 160); C.restore();
+    C.globalAlpha = old * .1 * random(); C.fillStyle = '#fff'; C.fillRect(0, 0, VW, VH); C.globalAlpha = old * .5;
+    for (const [x, y, tall] of scratches) { C.strokeStyle = '#fff8e8'; C.lineWidth = 1; C.beginPath(); if (tall) { C.moveTo(x, 0); C.lineTo(x + 2, VH); } else C.arc(x, y, 5, 0, 3); C.stroke(); } C.globalAlpha = 1;
+  }
+  if (irisR < 1.5) { const r = irisR * Math.hypot(VW, VH) * .75; C.fillStyle = INK; C.beginPath(); C.rect(-5, -5, VW + 10, VH + 10); C.arc(VW / 2, G - 90, max(0, r), 0, TAU, true); C.fill(); }
+  requestAnimationFrame(frame);
+}
+const cakeStop = () => VW < 520 ? VW * .7 : VW * .58;
+function world(P){
+  backdrop(P); track(P);
+  if (state === 'cake') at(VW < 520 ? VW * .26 : VW * .36, G + 14, () => cake(P), zoom * (VW < 520 ? .95 : 1));
+  for (const p of puffs) { C.globalAlpha = clamp((p.life - p.age) * 2); ears(p.x, p.y, p.r * (.5 + p.age * .9), WHITE, 3); C.fillStyle = WHITE; C.beginPath(); C.arc(p.x, p.y - p.r * .3, p.r * (.5 + p.age * .9) * .8, 0, TAU); C.fill(); } C.globalAlpha = 1;
+  at(trainX, G + 1, () => train(P), zoom); front(P);
+}
+function particles(dt, now){
+  const z = zoom, cx = trainX - 74 * z, cy = G - 142 * z;
+  if (!calm && now > smokeAt) { smokeAt = now + (burn ? 45 : speed > 300 ? 170 : 300);
+    if (burn) { const tx = (VW < 520 ? VW * .26 : VW * .36) + 5, ty = G + 14 - 268 * z * (VW < 520 ? .95 : 1); puff(cx, cy, (tx - cx) * 1.7, (ty - cy) * 1.7, 24 * z, .75); } else puff(cx, cy, 40 + speed * .35, -60 - random() * 30, (10 + random() * 6) * z); }
+  for (let i = puffs.length; i--;) { const p = puffs[i]; p.age += dt; p.x += p.vx * dt; p.y += p.vy * dt; if (p.age > p.life) puffs.splice(i, 1); }
+  if (!calm && n >= 7 && (state === 'poster' || (state === 'cake' && !lit)) && now > showAt) { showAt = now + 520; firework(); if (state === 'cake') for (let i = 0; i < 5; i++) bits.push({x: random() * VW, y: -20, vx: (random() - .5) * 60, vy: 40, r: 6 + random() * 7, color: SHOTS[floor(random() * 7)].hue, a: random() * 6, kind: 1}); }
+  for (let i = rockets.length; i--;) { const f = rockets[i]; f.age += dt; if (f.age > 1.3) { rockets.splice(i, 1); continue; } if (f.age < 0) continue; const k = 1 - (1 - min(1, f.age / .7)) ** 3, o = clamp((1.3 - f.age) * 2.5);
+    C.globalAlpha = o; if (f.k) for (let j = 0; j < 30; j++) { const q = j % 5, a = j * 2.4, [ox, oy, r] = q < 3 ? [0, .12, .62] : q === 3 ? [-.62, -.58, .37] : [.62, -.58, .37]; ball(f.x + (ox + cos(a) * r) * f.r * k, f.y + (oy + sin(a) * r) * f.r * k, 4.5, f.color, 2); }
+    else for (let j = 0; j < 12; j++) { const a = j / 12 * TAU; C.lineWidth = 8; C.strokeStyle = INK; C.lineCap = 'round'; C.beginPath(); C.moveTo(f.x + cos(a) * f.r * k * .5, f.y + sin(a) * f.r * k * .5); C.lineTo(f.x + cos(a) * f.r * k, f.y + sin(a) * f.r * k); C.stroke(); C.lineWidth = 4.5; C.strokeStyle = f.color; C.stroke(); } C.globalAlpha = 1; }
+  if (calm) bits.length = 0;
+  for (let i = bits.length; i--;) { const b = bits[i]; b.vy += (b.kind ? 60 : 900) * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.a += dt * 3; if (b.y > VH + 30) { bits.splice(i, 1); continue; }
+    b.kind ? at(b.x, b.y, () => ears(0, 0, b.r, b.color, 2.2), 1, 1, sin(b.a) * .6) : ball(b.x, b.y, b.r, b.color, 2.2); }
+}
+function burstBack(a, b, cy, spin){ for (let i = 0; i < 24; i++) { C.fillStyle = i % 2 ? a : b; C.beginPath(); C.moveTo(VW / 2, cy); const q = i / 24 * TAU + spin, R = VW + VH; C.lineTo(VW / 2 + cos(q) * R, cy + sin(q) * R); C.lineTo(VW / 2 + cos(q + TAU / 24) * R, cy + sin(q + TAU / 24) * R); C.fill(); } }
+function title(){
+  const cy = VH * .36, r = min(VW * .31, VH * .17); C.fillStyle = '#8c877c'; C.fillRect(-5, -5, VW + 10, VH + 10); burstBack('#d9d3c5', '#a8a295', cy, t * .12 + turn * .25);
+  ball(VW / 2, cy - r * .15, r * 1.95, '#f3ecdc', 5); ball(VW / 2, cy - r * .15, r * 1.8, null, 3);
+  at(VW / 2, cy + r * .12, () => head(0, 0, r), 1 + pump() * .025, 1 + pump(.5) * .025, sin(B * Math.PI / 2) * .05);
+}
+function countdown(now){
+  const s = (now - leader) / 800, k = 3 - min(2, floor(s)), a = (s % 1) * TAU, cx = VW / 2, cy = VH * .45, r = min(VW, VH) * .36;
+  C.fillStyle = '#cfc8b8'; C.fillRect(-5, -5, VW + 10, VH + 10); C.fillStyle = '#8f897c'; C.beginPath(); C.moveTo(cx, cy); C.arc(cx, cy, VW + VH, -TAU / 4, -TAU / 4 + a); C.fill();
+  C.strokeStyle = INK; C.lineWidth = 3; C.beginPath(); C.moveTo(0, cy); C.lineTo(VW, cy); C.moveTo(cx, 0); C.lineTo(cx, VH); C.stroke(); ball(cx, cy, r, null, 5); ball(cx, cy, r * .88, null, 5);
+  C.fillStyle = INK; C.font = `${r * 1.5}px Rakkas, serif`; C.textAlign = 'center'; C.textBaseline = 'alphabetic'; const d = ar(k), m = C.measureText(d); C.fillText(d, cx, cy + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2);
+}
+document.fonts.load('80px Rakkas', '٣٢١');
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

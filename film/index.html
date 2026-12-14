@@ -23,10 +23,12 @@
   --yellow:#ffc629;
   --display:'Rakkas','El Messiri',serif;
   --body:'El Messiri','Segoe UI',Tahoma,sans-serif;
+  --vh:1vh;
   color-scheme:dark;
 }
 *{box-sizing:border-box;margin:0}
 [hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 body{background:var(--ink);color:var(--paper);font:500 18px/1.5 var(--body)}
 button,a{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
@@ -35,7 +37,7 @@ button,a{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 h1,h2{font:400 clamp(38px,10.5vw,60px)/1.1 var(--display);text-wrap:balance}
 h2{font-size:clamp(30px,8vw,44px)}
 
-.card{position:fixed;z-index:3;left:50%;bottom:max(14px,2.4vh);width:min(calc(100% - 24px),600px);transform:translateX(-50%);padding:20px 22px 18px;text-align:center;
+.card{position:fixed;z-index:3;left:50%;bottom:max(14px,calc(var(--vh)*2.4));width:min(calc(100% - 24px),600px);transform:translateX(-50%);padding:20px 22px 18px;text-align:center;
   background:var(--ink);border:3px solid var(--paper);outline:5px solid var(--ink);box-shadow:inset 0 0 0 5px var(--ink),inset 0 0 0 6px #f3ecdc99;border-radius:20px}
 .card.in{animation:cut .35s steps(4)}
 .card p{text-wrap:balance}
@@ -56,7 +58,7 @@ h2{font-size:clamp(30px,8vw,44px)}
 #mute{width:50px;padding:0!important;display:grid;place-items:center}
 #mute svg{width:24px}#mute[aria-pressed=true] .wave{display:none}#mute[aria-pressed=false] .cross{display:none}
 
-#strip{--w:min(64vw,36vh,330px);position:fixed;z-index:2;left:50%;top:max(70px,8.5vh);width:calc(var(--w) + 60px);margin-left:calc(var(--w)/-2 - 30px);padding:12px 30px;background:var(--ink);border-radius:8px;touch-action:none;
+#strip{--w:240px;position:fixed;z-index:2;left:50%;top:70px;width:calc(var(--w) + 60px);margin-left:calc(var(--w)/-2 - 30px);padding:12px 30px;background:var(--ink);border-radius:8px;touch-action:none;
   transform:translateY(-130vh) rotate(-8deg);visibility:hidden}
 #strip::before,#strip::after{content:"";position:absolute;top:0;bottom:0;width:14px;background:radial-gradient(closest-side,#0000,#0000) , repeating-linear-gradient(#0000 0 9px,var(--paper) 9px 23px,#0000 23px 30px)}
 #strip::before{left:8px}#strip::after{right:8px}
@@ -68,17 +70,17 @@ h2{font-size:clamp(30px,8vw,44px)}
 #strip .glove{position:absolute;width:74px;left:50%;top:44%;pointer-events:none;animation:rub 1.7s ease-in-out infinite}
 
 #poster{position:fixed;z-index:3;inset:0;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:12px;padding:70px 14px 16px}
-.sheet{flex:none;position:relative;width:min(92vw,52vh,430px);border:8px solid var(--paper);outline:3px solid var(--ink);overflow:hidden;text-align:center;color:#fff;padding:14px 12px 12px;
+.sheet{flex:none;position:relative;width:min(88vw,calc(var(--vh)*52),430px);border:8px solid var(--paper);outline:3px solid var(--ink);overflow:hidden;text-align:center;color:#fff;padding:14px 12px 12px;
   background:radial-gradient(circle at 50% 42%,#fff2b8 0 12%,#0000 46%),repeating-conic-gradient(from 4deg at 50% 42%,#e3262e 0 10deg,#c4151f 10deg 20deg);transform:rotate(-1.5deg);box-shadow:0 14px 0 #17130f66}
 #poster.in .sheet{animation:paste .7s cubic-bezier(.25,1.5,.45,1)}
-.sheet .by{font-weight:700;font-size:clamp(16px,2.3vh,20px)}
-.sheet h2{font-size:clamp(46px,8.6vh,80px);line-height:1;color:var(--yellow);-webkit-text-stroke:7px var(--ink);paint-order:stroke fill;margin-top:-8px;position:relative}
+.sheet .by{font-weight:700;font-size:clamp(16px,calc(var(--vh)*2.3),20px)}
+.sheet h2{font-size:clamp(46px,calc(var(--vh)*8.6),80px);line-height:1;color:var(--yellow);-webkit-text-stroke:7px var(--ink);paint-order:stroke fill;margin-top:-8px;position:relative}
 .head{position:relative;width:46%;aspect-ratio:1;margin:17% auto 0}
 .head::before,.head::after{content:"";position:absolute;width:58%;height:58%;top:-31%;background:var(--ink);border-radius:50%}
 .head::before{left:-23%}.head::after{right:-23%}
 .head img{position:relative;z-index:1;display:block;width:100%;height:auto;aspect-ratio:1;border-radius:50%;border:7px solid var(--ink)}
-.date{margin:8px -12px 8px;padding:6px 8px;background:var(--yellow);color:var(--ink);font:400 clamp(25px,4.3vh,38px)/1.15 var(--display);border-block:4px solid var(--ink)}
-.credits{font-size:clamp(14px,2vh,17px);line-height:1.4}
+.date{margin:8px -12px 8px;padding:6px 8px;background:var(--yellow);color:var(--ink);font:400 clamp(25px,calc(var(--vh)*4.3),38px)/1.15 var(--display);border-block:4px solid var(--ink)}
+.credits{font-size:clamp(14px,calc(var(--vh)*2),17px);line-height:1.4}
 .count{display:flex;gap:8px;direction:rtl}
 .count div{min-width:66px;padding:5px 6px 3px;text-align:center;background:var(--ink);border:2px solid var(--paper);border-radius:12px;line-height:1.15}
 .count b{display:block;font:400 30px/1.1 var(--display);color:var(--yellow)}
@@ -95,7 +97,9 @@ h2{font-size:clamp(30px,8vw,44px)}
 @keyframes rub{0%,100%{transform:translate(-95%,-60%) rotate(-12deg)}50%{transform:translate(10%,30%) rotate(10deg)}}
 @keyframes paste{from{transform:scale(1.6) rotate(12deg);opacity:0}}
 @keyframes sway{50%{transform:rotate(2.5deg)}}
-@media (max-height:660px){.card{padding:10px 16px}#start svg{width:66px;height:66px}h1{font-size:32px}}
+@media (max-height:700px){#poster{gap:7px;padding:60px 12px 8px}.sheet{padding:8px 12px}.head{width:38%;margin-top:14%}.sheet h2{font-size:42px;margin-top:-10px}.date{margin-block:4px 5px;padding:3px 8px}.credits{line-height:1.3}.count b{font-size:24px}.count div{padding-block:3px 1px}.card{padding:10px 14px 12px}.row{margin-top:8px;gap:8px}.btn{min-height:46px;padding:4px 18px}#start svg{width:66px;height:66px}h1{font-size:32px}}
+@media (max-height:480px) and (orientation:landscape){.card{left:auto;right:12px;bottom:12px;transform:none;width:290px}.sheet{width:270px}#poster{justify-content:flex-start}#rope{right:120px;top:-300px}#end{padding:8px 12px 10px}#end h1,#end h2{font-size:25px;line-height:1.2}#end p{font-size:14px;line-height:1.4}#end .row{gap:6px;margin-top:6px}#end .btn{min-height:44px;padding:2px 12px;font-size:15px}}
+@media (max-width:350px){#poster .btn{padding:4px 12px;font-size:15px}#poster .row{gap:6px;flex-wrap:nowrap}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -243,15 +247,15 @@ const palettes = Array.from({length: 8}, (_, k) => { const p = {};
 
 // ================= The cartoon =================
 const cv = $('film'), C = cv.getContext('2d');
-let W, H, dpr, u, VW, VH, G, grain, vignette;
+let W, H, dpr, u, VW, VH, G, SW, grain, vignette;
 function layout(){
-  W = innerWidth; H = innerHeight; dpr = min(devicePixelRatio, 2); cv.width = W * dpr; cv.height = H * dpr;
-  u = min(H / 800, W / 375); VW = W / u; VH = H / u; G = VH * .7;
+  W = innerWidth; H = Math.round(visualViewport && visualViewport.scale === 1 ? visualViewport.height : innerHeight); document.documentElement.style.setProperty('--vh', H / 100 + 'px'); cv.style.width = W + 'px'; cv.style.height = H + 'px'; dpr = min(devicePixelRatio, 2); cv.width = W * dpr; cv.height = H * dpr;
+  u = min(H / 800, W / 375); VW = W / u; VH = H / u; G = G || VH * .7; SW = SW || VW;
   grain = document.createElement('canvas'); grain.width = grain.height = 160; const g = grain.getContext('2d'), d = g.createImageData(160, 160);
   for (let i = 0; i < d.data.length; i += 4) { d.data[i] = d.data[i+1] = d.data[i+2] = random() < .5 ? 0 : 255; d.data[i+3] = random() * 34; } g.putImageData(d, 0, 0);
   vignette = C.createRadialGradient(VW/2, VH*.45, min(VW, VH)*.35, VW/2, VH*.45, max(VW, VH)*.68); vignette.addColorStop(0, 'rgba(15,11,7,0)'); vignette.addColorStop(1, 'rgba(15,11,7,.85)');
 }
-addEventListener('resize', layout); layout();
+addEventListener('resize', layout); window.visualViewport?.addEventListener('resize', layout); layout();
 
 const INK = '#17130f', WHITE = '#fffaf0';
 const hash = i => { const s = sin(i * 127.1 + 11.7) * 43758.5453; return s - floor(s); };
@@ -279,16 +283,20 @@ function head(x, y, r, wide = 1){
   C.restore();
 }
 
+// Draws a layer scaled about the rails, so scenery and train keep their proportions
+function scaled(z, fn){ const w = VW; C.save(); C.translate(0, G); C.scale(z, z); C.translate(0, -G); VW = w / z; fn(); VW = w; C.restore(); }
 function backdrop(P){
   const g = C.createLinearGradient(0, 0, 0, G); g.addColorStop(0, P.sky); g.addColorStop(1, P.skyL); C.fillStyle = g; C.fillRect(0, 0, VW, VH);
   const sx = VW * .17, sy = VH * .2;
   at(sx, sy, () => { for (let i = 0; i < 12; i++) at(0, 0, () => poly([[-7,-46],[7,-46],[0,-66 - 9 * pump(i % 2)]], P.yellow, 3), 1, 1, i / 12 * TAU + t * .3); ball(0, 0, 38, P.yellow); mug(2, floor(B) % 8 === 7); }, 1 + pump() * .05);
   row(250, .08, (x, i, h) => at(x, VH * (.09 + h * .22), () => { C.beginPath(); C.arc(-30, 6, 18, 1.6, 4.6); C.arc(-6, -10, 24, 3.6, 5.8); C.arc(24, 0, 20, 4.6, 7.8); C.closePath(); put(WHITE, 3); }, .9 + h * .5));
   // mountains
+  scaled(.45 + zoom * .55, () => {
   row(190, .16, (x, i, h) => { const k = 150 + h * 110, w = 135 + h * 30; C.beginPath(); C.moveTo(x - w, G); C.quadraticCurveTo(x - w * .35, G - k * .8, x - 16, G - k); C.quadraticCurveTo(x, G - k - 16, x + 16, G - k); C.quadraticCurveTo(x + w * .35, G - k * .8, x + w, G); put(i % 2 ? P.purple : P.purpleD);
     C.beginPath(); C.moveTo(x - 33, G - k * .84); C.lineTo(x - 16, G - k); C.quadraticCurveTo(x, G - k - 16, x + 16, G - k); C.lineTo(x + 33, G - k * .84); C.lineTo(x + 16, G - k * .79); C.lineTo(x, G - k * .86); C.lineTo(x - 16, G - k * .79); C.closePath(); put(WHITE, 3);
     at(x, G - k * .62, () => mug(1.5, (floor(B / 2) + i) % 5 === 0)); });
-  // far hills with houses
+  });
+  scaled(zoom, () => {
   const hill = (base, amp, len, par, fill) => { C.beginPath(); C.moveTo(-10, VH); for (let x = -10; x <= VW + 20; x += 12) C.lineTo(x, base - amp * sin((x - X * par) / len)); C.lineTo(VW + 20, VH); C.closePath(); put(fill); };
   hill(G - 42, 20, 105, .34, P.greenL);
   row(170, .34, (x, i, h) => { const y = G - 38 - 20 * sin((x - X * .34) / 105), sq = 1 + (pump(i * .5) - .5) * .13; if (h < .25) return;
@@ -296,6 +304,7 @@ function backdrop(P){
   hill(G - 12, 13, 70, .62, P.green);
   // mouse-eared trees
   row(150, .62, (x, i, h) => { const y = G - 8 - 13 * sin((x - X * .62) / 70), s = .8 + h * .5; at(x, y, () => { box(-6, -44, 12, 50, 4, P.wood); at(0, -42, () => { ears(0, -30, 30, P.greenD); at(0, -28, () => mug(1.7, (floor(B) + i) % 7 === 0)); }, 1, 1, sin(B * Math.PI + i * 2) * .16); }, s); });
+  });
 }
 function track(P){
   C.fillStyle = P.green; C.fillRect(0, G - 4, VW, VH); C.fillStyle = P.cream; C.fillRect(0, G + 2, VW, 22);
@@ -310,14 +319,15 @@ function front(P){
 // Train runs to the left, the way Arabic reads
 const puffs = [], bits = [], rockets = [];
 let wagons = 0, wave = 0, trainX = 0;
+const wagonX = i => 146 + i * 80, trainLen = k => 126 + (k ? wagonX(k - 1) + 38 : 138);
 function wheel(x, y, r, P){ ball(x, y, r, P.yellow, 4); const a = -X / r; C.lineWidth = 3; C.strokeStyle = INK; for (let k = 0; k < 4; k++) { C.beginPath(); C.moveTo(x, y); C.lineTo(x + cos(a + k * TAU / 4) * r * .85, y + sin(a + k * TAU / 4) * r * .85); C.stroke(); } ball(x, y, r * .25, INK, 0); }
 function train(P){
   const bob = pump() * 4;
-  for (let i = 0; i < wagons; i++) { const x = 150 + i * 104, b = pump(i * .3 + .2) * 4, im = ready(colors[i]) ? colors[i] : null;
-    C.fillStyle = INK; C.fillRect(x - 60, -28, 24, 6);
+  for (let i = 0; i < wagons; i++) { const x = wagonX(i), b = pump(i * .3 + .2) * 4, im = ready(colors[i]) ? colors[i] : null;
+    C.fillStyle = INK; C.fillRect(x - 48, -28, 16, 6);
     const tone = [P.red, P.sky, P.yellow, P.orange, P.purple, P.green, P.pink][i];
-    ears(x, -78 - b, 34, INK, 0); box(x - 33, -116 - b, 66, 82, 6, INK, 0); if (im) C.drawImage(im, x - 28, -110 - b, 56, 70);
-    box(x - 44, -42, 88, 24, 6, tone, 4); wheel(x - 25, -13, 13, P); wheel(x + 25, -13, 13, P); }
+    ears(x, -80 - b, 31, INK, 0); box(x - 32, -116 - b, 64, 80, 6, INK, 0); if (im) C.drawImage(im, x - 27, -111 - b, 54, 68);
+    box(x - 36, -42, 72, 24, 6, tone, 4); wheel(x - 20, -12, 12, P); wheel(x + 20, -12, 12, P); }
   poly([[-126,-4],[-94,-40],[-94,-4]], P.redD, 4);
   box(-98, -90 - bob * .4, 130, 54, 12, P.red, 4);
   for (const x of [-72, -34]) box(x, -90 - bob * .4, 9, 54, 1, P.yellow, 3);
@@ -348,7 +358,7 @@ function cake(P){
 function puff(x, y, vx, vy, r, life = 1.7){ puffs.push({x, y, vx, vy, r, life, age: 0}); }
 
 // ================= Story =================
-let state = 'title', scene = 'title', irisR = 2, irisTo = 2, zoom = 1, zoomTo = 1, spread = null, leader = 0, burn = 0, hintDone = false, run = 0, away = false, lift = 0;
+let state = 'title', scene = 'title', irisR = 2, irisTo = 2, zoom = 1, zoomTo = 1, spread = null, leader = 0, burn = 0, hintDone = false, run = 0, away = false;
 function say(text, tools = ''){
   const c = $('say'); c.hidden = !text; if (!text) return;
   $('line').textContent = text; $('tools').hidden = !tools; $('auto').hidden = tools !== 'paint'; $('next').hidden = tools !== 'next';
@@ -412,7 +422,7 @@ function finish(){
   for (let i = 0; i < 46; i++) drop(x, y, SHOTS[shot].hue, 620);
   [0,4,7,12].forEach((k, i) => ctx && key(64 + shot + k, ctx.currentTime + i * .07, .7, .14, master)); swoop(160, 900, .4, .14, 'triangle'); donePaint();
 }
-function flyToWagon(i){ const r = $('pic').getBoundingClientRect(), x = (trainX + (150 + i * 104) * zoom) * u, y = (G - 70 * zoom) * u; const s = $('strip');
+function flyToWagon(i){ const r = $('pic').getBoundingClientRect(), x = (trainX + wagonX(i) * zoom) * u, y = (G - 76 * zoom) * u; const s = $('strip');
   s.style.setProperty('--fx', clamp(x, 0, W + 60) - r.left - r.width / 2 + 'px'); s.style.setProperty('--fy', y - r.top - r.height / 2 + 'px'); s.className = 'fly'; }
 function drop(x, y, color, v){ const a = random() * TAU, p = v * (.3 + random()); bits.push({x, y, vx: cos(a) * p, vy: sin(a) * p - v * .35, r: 4 + random() * 8, color, a, kind: 0}); }
 function firework(){ rockets.push({x: VW * (.12 + random() * .76), y: VH * (.08 + random() * .26), age: -random() * .5, color: SHOTS[floor(random() * 7)].hue, r: 50 + random() * 45, k: random() < .5}); }
@@ -425,7 +435,7 @@ $('when').onclick = poster;
 
 async function party(){
   const me = ++run; audio(); clear(); $('when').hidden = true; await iris(0); if (me !== run) return;
-  state = 'cake'; scene = 'cake'; lit = true; n = wagons = 7; speed = 0; wave = 0; zoom = zoomTo = VW < 520 ? .74 : 1.15; trainX = VW + 260; irisTo = 2; play(null);
+  state = 'cake'; scene = 'cake'; lit = true; n = wagons = 7; speed = 0; wave = 0; trainX = VW + 260; irisTo = 2; play(null);
   $('end').hidden = false; $('share').hidden = true; $('wish').textContent = 'شد صفارة القطر'; $('sub').textContent = 'بخار القطر هو اللي هيطفي الشمعة'; $('link').textContent = '';
   await wait(calm ? 0 : 900); if (me === run) $('rope').hidden = false;
 }
@@ -453,19 +463,41 @@ $('again').onclick = film;
 
 // ================= Projector =================
 let last = performance.now(), smokeAt = 0, showAt = 0, jx = 0, jy = 0, jt = 0, scratches = [];
+// Measures what the cards leave free, then fits the whole train (and the photo above it) inside
+const TOP = 66, TALL = 222; let cakeX = 0;
+function arrange(dt){
+  let free = H, side = 0; for (const id of ['title', 'say', 'end']) if (!$(id).hidden) { const r = $(id).getBoundingClientRect(); if (r.width < W * .5 && H < 480) side = r.left; else free = r.top; }
+  SW = side ? side / u : VW; cardTop = free / u; const ease = calm ? 1 : 1 - Math.exp(-dt * 5);
+  const g = state === 'poster' ? VH * .7 : min(VH * .74, free / u - 32); G += (g - G) * ease;
+  if (state === 'cake') {
+    const width = k => 95 + 95 + 12 + trainLen(k), roomy = (SW - 20) / width(7) > .62; wagons = roomy ? 7 : 0;
+    zoomTo = min(1.15, (SW - 16) / width(wagons), (g - TOP / u) / 300); cakeX = (SW - width(wagons) * zoom) / 2 + 95 * zoom; return cakeX + (95 + 12 + 126) * zoom;
+  }
+  zoomTo = min(1, (SW - 16) / trainLen(wagons));
+  if ($('strip').className === 'down') {
+    const room = g * u - TOP - 12, ph = max(120, min(room - TALL * .58 * u - 24, 412, (side || W) * .66 / .8)); zoomTo = clamp((room - ph - 24) / (TALL * u), .3, zoomTo);
+    const st = $('strip').style; st.setProperty('--w', ph * .8 + 'px'); st.left = (side || W) / 2 + 'px'; st.top = TOP + max(0, room - ph - 24 - TALL * zoomTo * u) / 2 + 'px';
+  }
+  return away ? VW + 160 : (SW - trainLen(wagons) * zoom) / 2 + 126 * zoom;
+}
+let cardTop = 0;
+function garland(P){
+  const top = TOP / u, low = G - 300 * zoom, s = min(1.1, (low - top) / 120, SW / 400); if (s < .4) return; const y = top + (low - top) * .35 - 20 * s, sag = x => y + 26 * s * (1 - (x / SW * 2 - 1) ** 2);
+  C.lineWidth = 3; C.strokeStyle = INK; C.beginPath(); for (let x = 0; x <= SW; x += SW / 30) C.lineTo(x, sag(x)); C.stroke(); const tone = [P.red, P.sky, P.yellow, P.orange, P.purple, P.green, P.pink];
+  for (let i = 0; i < 7; i++) { const x = SW * (i + .5) / 7; at(x, sag(x), () => { ears(0, 34, 22, INK, 0); ball(0, 34, 24, tone[i], 3); C.save(); C.beginPath(); C.arc(0, 34, 19, 0, TAU); C.clip(); if (ready(colors[i])) C.drawImage(colors[i], -19, 10, 38, 47.5); C.restore(); }, s, s, sin(B * Math.PI / 2 + i) * .1); }
+}
 function frame(now){
   const dt = min((now - last) / 1000, .05); last = now; const old = 1 - n / 7;
   const real = now / 1000, fps = n >= 7 ? 60 : 12 + n * 5; t = calm ? 1 : n >= 7 ? real : floor(real * fps) / fps;   // old film runs on fewer frames
   B = calm ? .25 : ctx && bus ? max(0, (ctx.currentTime - beat0) / spb) : t * 1.9;
   if (n < 7 && !calm) B = floor(B * 8) / 8;
-  if (!calm) X += (state === 'cake' && abs(trainX - cakeStop()) > 2 ? 120 : speed) * dt * (scene === 'title' ? 0 : 1);
+  if (!calm) X += (state === 'cake' && trainX > SW ? 120 : speed) * dt * (scene === 'title' ? 0 : 1);
   irisR += (irisTo - irisR) * (1 - Math.exp(-dt * 6)); zoom += (zoomTo - zoom) * (1 - Math.exp(-dt * 4));
-  const stop = away ? VW + 200 : state === 'cake' ? cakeStop() : VW * (VW < 520 ? .4 : .34); trainX += (stop - trainX) * (calm ? 1 : 1 - Math.exp(-dt * 1.9));
+  const stop = arrange(dt); trainX += (stop - trainX) * (calm ? 1 : 1 - Math.exp(-dt * (abs(stop - trainX) < 60 ? 5 : 1.9)));
 
   C.setTransform(dpr * u, 0, 0, dpr * u, 0, 0); C.lineJoin = 'round'; C.globalAlpha = 1;
   if (now - jt > 90) { jt = now; jx = (random() - .5) * 3 * old; jy = (random() - .5) * 4 * old; scratches = Array.from({length: random() * 4 * old + (old > .3)}, () => [random() * VW, random() * VH, random() < .5]); }
   C.save(); if (!calm) C.translate(jx, jy);
-  lift += ((state === 'cake' && !lit ? (VW < 520 ? 95 : 60) : 0) - lift) * (calm ? 1 : 1 - Math.exp(-dt * 3)); C.translate(0, -lift);
 
   if (scene === 'title') title(); else if (scene === 'leader') countdown(now); else {
     world(palettes[n]);
@@ -484,17 +516,16 @@ function frame(now){
   if (irisR < 1.5) { const r = irisR * Math.hypot(VW, VH) * .75; C.fillStyle = INK; C.beginPath(); C.rect(-5, -5, VW + 10, VH + 10); C.arc(VW / 2, G - 90, max(0, r), 0, TAU, true); C.fill(); }
   requestAnimationFrame(frame);
 }
-const cakeStop = () => VW < 520 ? VW * .7 : VW * .58;
 function world(P){
-  backdrop(P); track(P);
-  if (state === 'cake') at(VW < 520 ? VW * .26 : VW * .36, G + 14, () => cake(P), zoom * (VW < 520 ? .95 : 1));
+  backdrop(P); scaled(zoom, () => track(P));
+  if (state === 'cake') { if (!wagons) garland(P); at(cakeX, G + 10 * zoom, () => cake(P), zoom * .95); }
   for (const p of puffs) { C.globalAlpha = clamp((p.life - p.age) * 2); ears(p.x, p.y, p.r * (.5 + p.age * .9), WHITE, 3); C.fillStyle = WHITE; C.beginPath(); C.arc(p.x, p.y - p.r * .3, p.r * (.5 + p.age * .9) * .8, 0, TAU); C.fill(); } C.globalAlpha = 1;
-  at(trainX, G + 1, () => train(P), zoom); front(P);
+  at(trainX, G + 1, () => train(P), zoom); scaled(zoom, () => front(P));
 }
 function particles(dt, now){
   const z = zoom, cx = trainX - 74 * z, cy = G - 142 * z;
   if (!calm && now > smokeAt) { smokeAt = now + (burn ? 45 : speed > 300 ? 170 : 300);
-    if (burn) { const tx = (VW < 520 ? VW * .26 : VW * .36) + 5, ty = G + 14 - 268 * z * (VW < 520 ? .95 : 1); puff(cx, cy, (tx - cx) * 1.7, (ty - cy) * 1.7, 24 * z, .75); } else puff(cx, cy, 40 + speed * .35, -60 - random() * 30, (10 + random() * 6) * z); }
+    if (burn) { const tx = cakeX + 5 * z, ty = G + 10 * z - 268 * z * .95; puff(cx, cy, (tx - cx) * 1.7, (ty - cy) * 1.7, 24 * z, .75); } else puff(cx, cy, 40 + speed * .35, -60 - random() * 30, (10 + random() * 6) * z); }
   for (let i = puffs.length; i--;) { const p = puffs[i]; p.age += dt; p.x += p.vx * dt; p.y += p.vy * dt; if (p.age > p.life) puffs.splice(i, 1); }
   if (!calm && n >= 7 && (state === 'poster' || (state === 'cake' && !lit)) && now > showAt) { showAt = now + 520; firework(); if (state === 'cake') for (let i = 0; i < 5; i++) bits.push({x: random() * VW, y: -20, vx: (random() - .5) * 60, vy: 40, r: 6 + random() * 7, color: SHOTS[floor(random() * 7)].hue, a: random() * 6, kind: 1}); }
   for (let i = rockets.length; i--;) { const f = rockets[i]; f.age += dt; if (f.age > 1.3) { rockets.splice(i, 1); continue; } if (f.age < 0) continue; const k = 1 - (1 - min(1, f.age / .7)) ** 3, o = clamp((1.3 - f.age) * 2.5);
@@ -506,9 +537,9 @@ function particles(dt, now){
 }
 function burstBack(a, b, cy, spin){ for (let i = 0; i < 24; i++) { C.fillStyle = i % 2 ? a : b; C.beginPath(); C.moveTo(VW / 2, cy); const q = i / 24 * TAU + spin, R = VW + VH; C.lineTo(VW / 2 + cos(q) * R, cy + sin(q) * R); C.lineTo(VW / 2 + cos(q + TAU / 24) * R, cy + sin(q + TAU / 24) * R); C.fill(); } }
 function title(){
-  const cy = VH * .36, r = min(VW * .31, VH * .17); C.fillStyle = '#8c877c'; C.fillRect(-5, -5, VW + 10, VH + 10); burstBack('#d9d3c5', '#a8a295', cy, t * .12 + turn * .25);
-  ball(VW / 2, cy - r * .15, r * 1.95, '#f3ecdc', 5); ball(VW / 2, cy - r * .15, r * 1.8, null, 3);
-  at(VW / 2, cy + r * .12, () => head(0, 0, r), 1 + pump() * .025, 1 + pump(.5) * .025, sin(B * Math.PI / 2) * .05);
+  const a = TOP / u - 20, cy = (a + cardTop) / 2 + (cardTop - a) * .04, r = min(SW * .31, (cardTop - a) / 3.5); C.fillStyle = '#8c877c'; C.fillRect(-5, -5, VW + 10, VH + 10); burstBack('#d9d3c5', '#a8a295', cy, t * .12 + turn * .25);
+  ball(SW / 2, cy - r * .15, r * 1.95, '#f3ecdc', 5); ball(SW / 2, cy - r * .15, r * 1.8, null, 3);
+  at(SW / 2, cy + r * .12, () => head(0, 0, r), 1 + pump() * .025, 1 + pump(.5) * .025, sin(B * Math.PI / 2) * .05);
 }
 function countdown(now){
   const s = (now - leader) / 800, k = 3 - min(2, floor(s)), a = (s % 1) * TAU, cx = VW / 2, cy = VH * .45, r = min(VW, VH) * .36;

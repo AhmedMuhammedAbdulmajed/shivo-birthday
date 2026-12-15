@@ -7,8 +7,8 @@
 <meta name="robots" content="noindex,noimageindex">
 <meta property="og:title" content="فيلم شيفو الأول">
 <meta property="og:description" content="الجمعة ١٨ ديسمبر ٢٠٢٦، الساعة ٧ مساءً. مستنيينكم">
-<meta property="og:image" content="https://ahmedmuhammedabdulmajed.github.io/shivo-birthday/card.jpg">
-<meta property="og:url" content="https://ahmedmuhammedabdulmajed.github.io/shivo-birthday/film2/">
+<meta property="og:image" content="https://ahmedmuhammedabdulmajed.github.io/shivo-birthday/film2/card.jpg">
+<meta property="og:url" content="https://ahmedmuhammedabdulmajed.github.io/shivo-birthday/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -201,7 +201,7 @@ h2{font-size:clamp(30px,8vw,44px)}
 
 <script>
 const $ = id => document.getElementById(id);
-const PAGE = 'https://ahmedmuhammedabdulmajed.github.io/shivo-birthday/film2/';
+const PAGE = 'https://ahmedmuhammedabdulmajed.github.io/shivo-birthday/';
 const START = Date.parse('2026-12-18T19:00:00+02:00');
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const TAU = Math.PI * 2, {sin, cos, abs, floor, min, max, random} = Math;
@@ -210,14 +210,15 @@ const ar = n => n.toLocaleString('ar-EG'), wait = ms => new Promise(r => setTime
 
 // What each photo gives back to the world, in order
 const SHOTS = [
-  {alt: 'صورة سونار', hue: '#e3262e', text: 'أول دقة قلب رجّعت الأحمر'},
-  {alt: 'شيفو مولود في سريره الأزرق', hue: '#6cc8ee', text: 'وسريره لوّن السما'},
   {alt: 'شيفو نايم بجوانتي أصفر', hue: '#ffc629', text: 'جوانتيه الأصفر نوّر الشمس'},
-  {alt: 'شيفو نايم بلبس عليه دباديب', hue: '#f58a3c', text: 'دباديبه لوّنت البيوت'},
-  {alt: 'شيفو بيبتسم', hue: '#9b7be0', text: 'وضحكته لوّنت الجبال'},
-  {alt: 'شيفو بلبس رمضان', hue: '#6cc24a', text: 'أول رمضان فرش الأرض أخضر'},
-  {alt: 'شيفو أكبر شوية ونايم', hue: '#ff8fb8', text: 'وخدوده فتّحت الورد'}
+  {alt: 'شيفو بفروة لبني', hue: '#6cc8ee', text: 'وبيجامته اللبني لوّنت السما'},
+  {alt: 'شيفو بلبس مكتوب عليه أشرف', hue: '#e3262e', text: 'والبطانية الحمرا رجّعت الأحمر للقطر'},
+  {alt: 'شيفو ببدلة كلب بودان بني', hue: '#f58a3c', text: 'وودان الكلب البني لوّنت البيوت'},
+  {alt: 'شيفو بيضحك بفروة رمادي', hue: '#9b7be0', text: 'وضحكته لوّنت الجبال'},
+  {alt: 'شيفو ببدلة وحش أخضر', hue: '#6cc24a', text: 'والوحش الأخضر فرش الأرض أخضر'},
+  {alt: 'شيفو ببدلة وحش أزرق ببقع بمبي', hue: '#ff8fb8', text: 'وبقعه البمبي فتّحت الورد'}
 ];
+const TUN = ['باندا أبيض وأسود، زي الأفلام زمان', 'أول رمضان', 'بصّة جد', 'برنس بابا', 'رايق على الآخر', 'راكب الفيل', 'بطوط وصباعه في بقه', 'اتولد عشان يبقى جامد', 'جاهز للمصيف', 'البط ماشي معاه في كل حتة', 'كابتن الكاب', 'سبّاح من صغره', 'ساعته في إيده', 'خطوة خطوة', 'رايح يجيب حاجات الحفلة'];
 
 $('cal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' +
   encodeURIComponent('عيد ميلاد شيفو الأول') + '&dates=20261218T190000/20261218T220000&ctz=Africa/Cairo';
@@ -282,11 +283,11 @@ $('mute').onclick = () => { muted = !muted; if (master) master.gain.value = mute
 
 // ================= Pictures =================
 const pic = src => { const i = new Image(); i.src = src; return i; };
-const face = pic('face.webp'), faceG = pic('faceg.webp'), grays = SHOTS.map((_, i) => pic(`g${i + 1}.webp`)), colors = SHOTS.map((_, i) => pic(`c${i + 1}.webp`));
+const face = pic('face.webp'), faceG = pic('faceg.webp'), grays = SHOTS.map((_, i) => pic(`g${i + 1}.webp`)), colors = SHOTS.map((_, i) => pic(`c${i + 1}.webp`)), tuns = TUN.map((_, i) => pic(`t${i + 1}.webp`));
 const ready = i => i.complete && i.naturalWidth;
 
 // Every paint belongs to one of the seven colours; until it is found it prints grey
-const PAINT = {red:['#e3262e',0],redD:['#a8131d',0],sky:['#8fd8f2',1],skyL:['#dff5fb',1],yellow:['#ffc629',2],yellowL:['#ffe48a',2],orange:['#f58a3c',3],wood:['#a8653a',3],cream:['#ffeecb',3],
+const PAINT = {red:['#e3262e',2],redD:['#a8131d',2],sky:['#8fd8f2',1],skyL:['#dff5fb',1],yellow:['#ffc629',0],yellowL:['#ffe48a',0],orange:['#f58a3c',3],wood:['#a8653a',3],cream:['#ffeecb',3],
   purple:['#a98cea',4],purpleD:['#8463d0',4],green:['#6cc24a',5],greenD:['#3f9e4d',5],greenL:['#a5de7a',5],pink:['#ff8fb8',6],pinkL:['#ffd0e0',6]};
 const palettes = Array.from({length: 8}, (_, k) => { const p = {};
   for (const name in PAINT) { const [h, g] = PAINT[name]; let c = [1,3,5].map(i => parseInt(h.substr(i, 2), 16)); if (g >= k) { const l = c[0]*.3 + c[1]*.59 + c[2]*.11; c = [l, l*.985, l*.94]; } p[name] = `rgb(${c.map(Math.round)})`; }
@@ -579,16 +580,30 @@ function drawJam(now){
 // ---- Tunnel of the year: a cutaway between two cliff edges, with the photos on its wall ----
 let cave = null;
 async function tunnel(alive){
-  if (calm) return; const ph = clamp((G - TALL * zoomTo - TOP / u) * .68, 90, 330), gap = ph * .8 + 54, L = 230 + 6.5 * gap + 160, v = (L + VW + 350) / 9;
-  cave = {p: -175, L, ph, gap, v}; say('النفق ده فيه سنة بحالها'); swoop(160, 60, .9, .25);
-  const last = (405 + VW * .2 + 6 * gap) / v * 1000;
-  await wait(3300); if (!alive()) return; say('');
-  await wait(max(0, last - 3300)); if (!alive()) return; say('من أول صورة لحد النهارده');
+  if (calm) return; const n = TUN.length, ph = clamp((G - TALL * zoomTo - TOP / u) * .56, 90, 300), gap = max(ph * .8 + 54, ph * .8 * 1.3 + 40), L = 230 + (n - .5) * gap + 160, v = (VW + ph * .8) / 5;
+  cave = {p: -175, L, ph, gap, v, hold: false, msg: ''}; swoop(160, 60, .9, .25);
+  const tell = m => { if (!cave) return; cave.msg = m; if (!cave.hold) say(m); }, last = 405 + VW * .2 + (n - 1) * gap - 175;
+  tell('النفق ده فيه سنة بحالها');
+  await wait(3300); if (!alive()) return; tell('اضغط على الشاشة يقف القطر، وشيل صباعك يكمّل');
+  while (cave && cave.p < last && alive()) await wait(60); if (!alive()) return; tell('من أول صورة لحد النهارده');
   while (cave && alive()) await wait(60);
 }
-function moveCave(dt){ cave.p += cave.v * dt; speed = cave.v / zoom; if (cave.p - cave.L > VW + 175) { cave = null; speed = 420; } }
+function moveCave(dt){ if (cave.hold) { speed = 0; return; } cave.p += cave.v * dt; speed = cave.v / zoom; if (cave.p - cave.L > VW + 175) { cave = null; speed = 420; } }
+// In the tunnel the train stands still while a finger is on the screen, so a sign can be read; lifting it moves the train on
+const holdCave = on => { if (!cave || cave.hold === on) return; cave.hold = on; say(on ? 'القطر واقف، شيل صباعك يكمّل' : cave.msg); };
+addEventListener('pointerdown', e => { if (!e.target.closest('button, a, input, label')) holdCave(true); });
+for (const k of ['pointerup', 'pointercancel', 'blur']) addEventListener(k, () => holdCave(false));
+addEventListener('contextmenu', e => { if (cave) e.preventDefault(); });
 function cliff(x, d, P){ C.beginPath(); C.moveTo(x, -20); C.lineTo(x + d * 36, -20); C.quadraticCurveTo(x + d * 60, G * .5, x + d * 172, G); C.lineTo(x, G); C.closePath(); put(P.purpleD, 4); at(x + d * 52, G * .62, () => mug(2, floor(B) % 5 === 0)); }
 function inCave(fn){ const a = max(-20, cave.p - cave.L), b = min(VW + 20, cave.p); if (b <= a) return; C.save(); C.beginPath(); C.rect(a, -20, b - a, VH + 40); C.clip(); fn(a, b); C.restore(); }
+function sign(text, top, w, h, P){
+  C.lineWidth = 3; C.strokeStyle = INK; for (const s of [-1, 1]) { C.beginPath(); C.moveTo(s * w * .3, top - 4); C.lineTo(s * w * .3, top + 10); C.stroke(); }
+  box(-w / 2, top + 8, w, h, 8, P.cream, 3.5); C.font = `${h}px Rakkas, serif`; const size = min(h * .68, h * (w - 20) / C.measureText(text).width);
+  words(text, 0, top + 8 + h / 2, size, INK);
+}
+// Each photo on the tunnel wall: index, centre x, centre y, width; the sign hangs under it
+function pics(fn){ const {p, ph, gap} = cave, sh = clamp(ph * .23, 36, 60), y = (TOP / u + G - TALL * zoom) / 2 - sh * .55;
+  for (let i = 0; i < TUN.length; i++) { const x = p - 230 - i * gap; if (x > -gap && x < VW + gap) fn(i, x, y, ph * .8, sh); } }
 function caveBack(P){
   const {p, L, ph, gap} = cave; cliff(p, 1, P); cliff(p - L, -1, P);
   inCave((a, b) => {
@@ -596,16 +611,17 @@ function caveBack(P){
     const each = (w, fn) => { for (let k = max(0, floor((p - b) / w) - 1); k <= (p - a) / w + 1; k++) fn(p - k * w, k); };
     C.strokeStyle = '#3b2d56'; C.lineWidth = 3; each(62, (x, k) => { for (let j = 0; j < 7; j++) { const y = (j + hash(k * 7 + j)) / 7 * G; C.beginPath(); C.arc(x - 20 * hash(k + j), y, 12 + 12 * hash(k * 3 + j), 3.5, 5.6); C.stroke(); } });
     each(78, (x, k) => { const y = TOP / u + hash(k * 5 + 2) * (G - TOP / u - 40), r = 6 + hash(k) * 6; if ((floor(t * 2.5) + k * 3) % 9 < 1) { C.lineWidth = 3; C.strokeStyle = '#ffe9a8'; for (const s of [-1, 1]) { C.beginPath(); C.moveTo(x + s * r - r * .6, y); C.lineTo(x + s * r + r * .6, y); C.stroke(); } } else for (const s of [-1, 1]) { ball(x + s * r, y, r * .8, '#ffe9a8', 0, r * 1.25); ball(x + s * r - r * .25, y + r * .15, r * .38, INK, 0, r * .7); } });
-    const y = (TOP / u + G - TALL * zoom) / 2, tone = [P.red, P.sky, P.yellow, P.orange, P.purple, P.green, P.pink];
-    for (let i = 0; i < 7; i++) { const x = p - 230 - i * gap, w = ph * .8; if (x < -gap || x > VW + gap) continue; const g = C.createRadialGradient(x, y, ph * .2, x, y, ph * .95); g.addColorStop(0, 'rgba(255,222,140,.6)'); g.addColorStop(1, 'rgba(255,222,140,0)'); C.fillStyle = g; C.fillRect(x - ph, y - ph, ph * 2, ph * 2);
-      at(x, y - ph / 2 - 10, () => { ears(0, 14, ph * .2, INK, 0); box(-w / 2 - 9, 0, w + 18, ph + 18, 8, tone[i], 4); if (ready(colors[i])) C.drawImage(colors[i], -w / 2, 9, w, ph); C.lineWidth = 3; C.strokeRect(-w / 2, 9, w, ph); }, 1, 1, sin(t * 2.2 + i) * .04); }
+    const tone = [P.red, P.sky, P.yellow, P.orange, P.purple, P.green, P.pink];
+    pics((i, x, y, w) => { const g = C.createRadialGradient(x, y, ph * .2, x, y, ph * .95); g.addColorStop(0, 'rgba(255,222,140,.6)'); g.addColorStop(1, 'rgba(255,222,140,0)'); C.fillStyle = g; C.fillRect(x - ph, y - ph, ph * 2, ph * 2);
+      at(x, y - ph / 2 - 10, () => { ears(0, 14, ph * .2, INK, 0); box(-w / 2 - 9, 0, w + 18, ph + 18, 8, tone[i], 4); if (ready(tuns[i])) C.drawImage(tuns[i], -w / 2, 9, w, ph); C.lineWidth = 3; C.strokeRect(-w / 2, 9, w, ph); }, 1, 1, sin(t * 2.2 + i) * .04); });
     scaled(zoom, () => track(P)); C.fillStyle = 'rgba(26,18,42,.88)'; C.fillRect(a, G - 5, b - a, VH);
   });
   for (const x of [p, p - L]) if (x > -30 && x < VW + 30) for (let y = -10, i = 0; y < G; y += 46, i++) box(x - (i % 2 ? 17 : 21), y, i % 2 ? 34 : 42, 46, 7, i % 2 ? P.cream : P.orange, 4);
 }
-function caveFront(){
+function caveFront(P){
   inCave((a, b) => { const z = zoom, top = G - TALL * z - 20, x = trainX - 100 * z, y = G - 63 * z, g = C.createLinearGradient(0, top, 0, G); g.addColorStop(0, 'rgba(24,16,38,0)'); g.addColorStop(.6, 'rgba(24,16,38,.34)'); C.fillStyle = g; C.fillRect(a, top, b - a, VH - top);
-    const l = C.createLinearGradient(x, 0, x - 260 * z, 0); l.addColorStop(0, 'rgba(255,232,150,.75)'); l.addColorStop(1, 'rgba(255,232,150,0)'); C.fillStyle = l; C.beginPath(); C.moveTo(x, y - 18 * z); C.lineTo(x - 260 * z, y - 90 * z); C.lineTo(x - 260 * z, G); C.lineTo(x, y + 18 * z); C.fill(); });
+    const l = C.createLinearGradient(x, 0, x - 260 * z, 0); l.addColorStop(0, 'rgba(255,232,150,.75)'); l.addColorStop(1, 'rgba(255,232,150,0)'); C.fillStyle = l; C.beginPath(); C.moveTo(x, y - 18 * z); C.lineTo(x - 260 * z, y - 90 * z); C.lineTo(x - 260 * z, G); C.lineTo(x, y + 18 * z); C.fill();
+    pics((i, x, y, w, sh) => at(x, y - cave.ph / 2 - 10, () => sign(TUN[i], cave.ph + 18, w * 1.3, sh, P), 1, 1, sin(t * 2.2 + i) * .04)); });
 }
 
 // ---- A seat for the guest ----
@@ -773,7 +789,7 @@ function world(P){
   backdrop(P); scaled(zoom, () => track(P)); if (cave) caveBack(P);
   if (state === 'cake' || state === 'after') { if (!wagons) garland(P); at(cakeX, G + 10 * zoom, () => cake(P), zoom * .95); }
   for (const p of puffs) { C.globalAlpha = clamp((p.life - p.age) * 2); ears(p.x, p.y, p.r * (.5 + p.age * .9), WHITE, 3); C.fillStyle = WHITE; C.beginPath(); C.arc(p.x, p.y - p.r * .3, p.r * (.5 + p.age * .9) * .8, 0, TAU); C.fill(); } C.globalAlpha = 1;
-  at(trainX, G + 1, () => train(P), zoom); if (cave) caveFront();
+  at(trainX, G + 1, () => train(P), zoom); if (cave) caveFront(P);
   C.save(); if (cave) { C.beginPath(); C.rect(-20, -20, VW + 40, VH + 40); C.rect(cave.p - cave.L, -20, cave.L, VH + 40); C.clip('evenodd'); } scaled(zoom, () => front(P)); C.restore();
 }
 function particles(dt, now){

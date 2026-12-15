@@ -210,14 +210,16 @@ const ar = n => n.toLocaleString('ar-EG'), wait = ms => new Promise(r => setTime
 
 // What each photo gives back to the world, in order
 const SHOTS = [
+  {alt: 'صورة سونار', hue: '#e3262e', text: 'أول دقة قلب رجّعت الأحمر'},
   {alt: 'شيفو نايم بجوانتي أصفر', hue: '#ffc629', text: 'جوانتيه الأصفر نوّر الشمس'},
   {alt: 'شيفو بفروة لبني', hue: '#6cc8ee', text: 'وبيجامته اللبني لوّنت السما'},
-  {alt: 'شيفو بلبس مكتوب عليه أشرف', hue: '#e3262e', text: 'والبطانية الحمرا رجّعت الأحمر للقطر'},
+  {alt: 'شيفو بلبس مكتوب عليه أشرف', hue: '#a8653a', text: 'واسمه على هدومه لوّن جذوع الشجر'},
   {alt: 'شيفو ببدلة كلب بودان بني', hue: '#f58a3c', text: 'وودان الكلب البني لوّنت البيوت'},
   {alt: 'شيفو بيضحك بفروة رمادي', hue: '#9b7be0', text: 'وضحكته لوّنت الجبال'},
   {alt: 'شيفو ببدلة وحش أخضر', hue: '#6cc24a', text: 'والوحش الأخضر فرش الأرض أخضر'},
   {alt: 'شيفو ببدلة وحش أزرق ببقع بمبي', hue: '#ff8fb8', text: 'وبقعه البمبي فتّحت الورد'}
 ];
+const NS = SHOTS.length;
 const TUN = ['باندا أبيض وأسود، زي الأفلام زمان', 'أول رمضان', 'بصّة جد', 'برنس بابا', 'رايق على الآخر', 'راكب الفيل', 'بطوط وصباعه في بقه', 'اتولد عشان يبقى جامد', 'جاهز للمصيف', 'البط ماشي معاه في كل حتة', 'كابتن الكاب', 'سبّاح من صغره', 'ساعته في إيده', 'خطوة خطوة', 'رايح يجيب حاجات الحفلة'];
 
 $('cal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' +
@@ -249,7 +251,7 @@ function audio(){
   }
   ctx.resume(); return ctx;
 }
-function clarity(){ if (!ctx) return; const k = n / 7, t = ctx.currentTime + 1;
+function clarity(){ if (!ctx) return; const k = n / NS, t = ctx.currentTime + 1;
   low.frequency.linearRampToValueAtTime(1900 + k * k * 12000, t); high.frequency.linearRampToValueAtTime(480 - k * 440, t); crackle.gain.linearRampToValueAtTime(.55 * (1 - k), t); }
 function key(midi, at, len, vol, out = bus){
   for (const [cents, type, v] of [[-7,'triangle',1],[8,'triangle',.9],[1200,'sine',.3]]) {
@@ -287,9 +289,9 @@ const face = pic('face.webp'), faceG = pic('faceg.webp'), grays = SHOTS.map((_, 
 const ready = i => i.complete && i.naturalWidth;
 
 // Every paint belongs to one of the seven colours; until it is found it prints grey
-const PAINT = {red:['#e3262e',2],redD:['#a8131d',2],sky:['#8fd8f2',1],skyL:['#dff5fb',1],yellow:['#ffc629',0],yellowL:['#ffe48a',0],orange:['#f58a3c',3],wood:['#a8653a',3],cream:['#ffeecb',3],
-  purple:['#a98cea',4],purpleD:['#8463d0',4],green:['#6cc24a',5],greenD:['#3f9e4d',5],greenL:['#a5de7a',5],pink:['#ff8fb8',6],pinkL:['#ffd0e0',6]};
-const palettes = Array.from({length: 8}, (_, k) => { const p = {};
+const PAINT = {red:['#e3262e',0],redD:['#a8131d',0],yellow:['#ffc629',1],yellowL:['#ffe48a',1],sky:['#8fd8f2',2],skyL:['#dff5fb',2],wood:['#a8653a',3],orange:['#f58a3c',4],cream:['#ffeecb',4],
+  purple:['#a98cea',5],purpleD:['#8463d0',5],green:['#6cc24a',6],greenD:['#3f9e4d',6],greenL:['#a5de7a',6],pink:['#ff8fb8',7],pinkL:['#ffd0e0',7]};
+const palettes = Array.from({length: NS + 1}, (_, k) => { const p = {};
   for (const name in PAINT) { const [h, g] = PAINT[name]; let c = [1,3,5].map(i => parseInt(h.substr(i, 2), 16)); if (g >= k) { const l = c[0]*.3 + c[1]*.59 + c[2]*.11; c = [l, l*.985, l*.94]; } p[name] = `rgb(${c.map(Math.round)})`; }
   p.n = k; return p; });
 
@@ -327,7 +329,7 @@ function head(x, y, r, wide = 1){
   for (const s of [-1, 1]) ball(x + s * r * .86, y - r * .88, r * .58, INK, 0);
   ball(x, y, r * 1.12, INK, 0); C.save(); C.beginPath(); C.arc(x, y, r, 0, TAU); C.clip();
   if (ready(faceG)) C.drawImage(faceG, x - r, y - r, r * 2, r * 2);
-  if (n && ready(face)) { C.globalAlpha = n / 7; C.drawImage(face, x - r, y - r, r * 2, r * 2); }
+  if (n && ready(face)) { C.globalAlpha = n / NS; C.drawImage(face, x - r, y - r, r * 2, r * 2); }
   C.restore();
 }
 
@@ -373,7 +375,7 @@ function train(P){
   const bob = pump() * 4; if (seat) seatWagon(P);
   for (let i = 0; i < wagons; i++) { const x = wagonX(i), b = pump(i * .3 + .2) * 4, im = ready(colors[i]) ? colors[i] : null;
     C.fillStyle = INK; C.fillRect(x - 48, -28, 16, 6);
-    const tone = [P.red, P.sky, P.yellow, P.orange, P.purple, P.green, P.pink][i];
+    const tone = [P.red, P.yellow, P.sky, P.wood, P.orange, P.purple, P.green, P.pink][i];
     ears(x, -80 - b, 31, INK, 0); box(x - 32, -116 - b, 64, 80, 6, INK, 0); if (im) C.drawImage(im, x - 27, -111 - b, 54, 68);
     box(x - 36, -42, 72, 24, 6, tone, 4); wheel(x - 20, -12, 12, P); wheel(x + 20, -12, 12, P); }
   poly([[-126,-4],[-94,-40],[-94,-4]], P.redD, 4);
@@ -429,7 +431,7 @@ async function film(){
   say('زمان، الدنيا كانت أبيض وأسود'); await wait(3400); if (!alive()) return;
   away = false; wave = 1; say('لحد ما شيفو وصل'); whistle(); await wait(2500); if (!alive()) return; wave = 0;
   await pickHat(alive); if (!alive()) return;
-  for (let i = 0; i < 7; i++) {
+  for (let i = 0; i < NS; i++) {
     say(''); speed = 420; await wait(i ? 1500 : 300); if (!alive()) return;
     speed = 60; load(i); say(i ? 'ولّون دي كمان' : 'لوّن الصورة بصباعك', 'paint'); await painted(); if (!alive()) return;
     say(SHOTS[i].text, 'next'); await Promise.race([pressed(), wait(5200)]); if (!alive()) return;
@@ -479,17 +481,17 @@ function finish(){
 function flyToWagon(i){ const r = $('pic').getBoundingClientRect(), x = (trainX + wagonX(i) * zoom) * u, y = (G - 76 * zoom) * u; const s = $('strip');
   s.style.setProperty('--fx', clamp(x, 0, W + 60) - r.left - r.width / 2 + 'px'); s.style.setProperty('--fy', y - r.top - r.height / 2 + 'px'); s.className = 'fly'; }
 function drop(x, y, color, v){ const a = random() * TAU, p = v * (.3 + random()); bits.push({x, y, vx: cos(a) * p, vy: sin(a) * p - v * .35, r: 4 + random() * 8, color, a, kind: 0}); }
-function firework(){ rockets.push({x: VW * (.12 + random() * .76), y: VH * (.08 + random() * .26), age: -random() * .5, color: SHOTS[floor(random() * 7)].hue, r: 50 + random() * 45, k: random() < .5}); }
+function firework(){ rockets.push({x: VW * (.12 + random() * .76), y: VH * (.08 + random() * .26), age: -random() * .5, color: SHOTS[floor(random() * NS)].hue, r: 50 + random() * 45, k: random() < .5}); }
 
 function poster(){
-  const me = ++run; audio(); clear(); away = false; state = 'poster'; scene = 'world'; irisR = max(irisR, .01); irisTo = 2; n = 7; wagons = 7; seat = guest ? 1 : 0; spread = null; clarity(); speed = 230; zoom = zoomTo = 1; $('when').hidden = true;
+  const me = ++run; audio(); clear(); away = false; state = 'poster'; scene = 'world'; irisR = max(irisR, .01); irisTo = 2; n = NS; wagons = NS; seat = guest ? 1 : 0; spread = null; clarity(); speed = 230; zoom = zoomTo = 1; $('when').hidden = true;
   if (!bus) play(RAG); const p = $('poster'); p.hidden = false; p.classList.remove('in'); void p.offsetWidth; p.classList.add('in'); p.scrollTop = 0;
 }
 $('when').onclick = poster;
 
 async function party(){
   const me = ++run; audio(); clear(); $('when').hidden = true; await iris(0); if (me !== run) return;
-  state = 'cake'; scene = 'cake'; lit = true; n = wagons = 7; seat = guest ? 1 : 0; away = false; speed = 0; wave = 0; trainX = VW + 260; irisTo = 2; play(null);
+  state = 'cake'; scene = 'cake'; lit = true; n = wagons = NS; seat = guest ? 1 : 0; away = false; speed = 0; wave = 0; trainX = VW + 260; irisTo = 2; play(null);
   $('end').hidden = false; $('share').hidden = true; $('wish').textContent = 'شد صفارة القطر'; $('sub').textContent = 'بخاره هيطفي الشمعة، أو انفخ فيها بنفسك'; $('blowrow').hidden = !navigator.mediaDevices?.getUserMedia; $('blow').disabled = false; $('link').textContent = '';
   await wait(calm ? 0 : 900); if (me === run) $('rope').hidden = false;
 }
@@ -544,7 +546,7 @@ function wear(kind, r, P){
 }
 for (const b of document.querySelectorAll('.hat')) onto(b.firstElementChild, () => at(88, 152, () => wear(b.dataset.hat, 78, palettes[0])));
 for (const b of document.querySelectorAll('[data-hat]')) b.onclick = () => { hat = b.dataset.hat; hatAt = performance.now(); posterHat(); if (hat) { swoop(300, 1100, .16, .2, 'triangle'); for (let i = 0; i < 18; i++) drop(trainX + 60 * zoom, G - 190 * zoom, '#f3ecdc', 300); } resolveStep(hat); };
-function posterHat(){ const c = $('phat'); c.width = 450; c.height = 450; if (hat) onto(c, () => at(225, 450, () => wear(hat, 150, palettes[7]))); }
+function posterHat(){ const c = $('phat'); c.width = 450; c.height = 450; if (hat) onto(c, () => at(225, 450, () => wear(hat, 150, palettes[NS]))); }
 async function pickHat(alive){ speed = 60; say('لبّس شيفو طاقية', 'hats'); const got = await pressed(); if (!alive()) return; if (got) { wave = 1; say('كده بقى نجم الفيلم'); await wait(1700); } wave = 0; }
 
 // ---- The film jams, burns and gets taped back together ----
@@ -611,9 +613,9 @@ function caveBack(P){
     const each = (w, fn) => { for (let k = max(0, floor((p - b) / w) - 1); k <= (p - a) / w + 1; k++) fn(p - k * w, k); };
     C.strokeStyle = '#3b2d56'; C.lineWidth = 3; each(62, (x, k) => { for (let j = 0; j < 7; j++) { const y = (j + hash(k * 7 + j)) / 7 * G; C.beginPath(); C.arc(x - 20 * hash(k + j), y, 12 + 12 * hash(k * 3 + j), 3.5, 5.6); C.stroke(); } });
     each(78, (x, k) => { const y = TOP / u + hash(k * 5 + 2) * (G - TOP / u - 40), r = 6 + hash(k) * 6; if ((floor(t * 2.5) + k * 3) % 9 < 1) { C.lineWidth = 3; C.strokeStyle = '#ffe9a8'; for (const s of [-1, 1]) { C.beginPath(); C.moveTo(x + s * r - r * .6, y); C.lineTo(x + s * r + r * .6, y); C.stroke(); } } else for (const s of [-1, 1]) { ball(x + s * r, y, r * .8, '#ffe9a8', 0, r * 1.25); ball(x + s * r - r * .25, y + r * .15, r * .38, INK, 0, r * .7); } });
-    const tone = [P.red, P.sky, P.yellow, P.orange, P.purple, P.green, P.pink];
+    const tone = [P.red, P.yellow, P.sky, P.wood, P.orange, P.purple, P.green, P.pink];
     pics((i, x, y, w) => { const g = C.createRadialGradient(x, y, ph * .2, x, y, ph * .95); g.addColorStop(0, 'rgba(255,222,140,.6)'); g.addColorStop(1, 'rgba(255,222,140,0)'); C.fillStyle = g; C.fillRect(x - ph, y - ph, ph * 2, ph * 2);
-      at(x, y - ph / 2 - 10, () => { ears(0, 14, ph * .2, INK, 0); box(-w / 2 - 9, 0, w + 18, ph + 18, 8, tone[i], 4); if (ready(tuns[i])) C.drawImage(tuns[i], -w / 2, 9, w, ph); C.lineWidth = 3; C.strokeRect(-w / 2, 9, w, ph); }, 1, 1, sin(t * 2.2 + i) * .04); });
+      at(x, y - ph / 2 - 10, () => { ears(0, 14, ph * .2, INK, 0); box(-w / 2 - 9, 0, w + 18, ph + 18, 8, tone[i % NS], 4); if (ready(tuns[i])) C.drawImage(tuns[i], -w / 2, 9, w, ph); C.lineWidth = 3; C.strokeRect(-w / 2, 9, w, ph); }, 1, 1, sin(t * 2.2 + i) * .04); });
     scaled(zoom, () => track(P)); C.fillStyle = 'rgba(26,18,42,.88)'; C.fillRect(a, G - 5, b - a, VH);
   });
   for (const x of [p, p - L]) if (x > -30 && x < VW + 30) for (let y = -10, i = 0; y < G; y += 46, i++) box(x - (i % 2 ? 17 : 21), y, i % 2 ? 34 : 42, 46, 7, i % 2 ? P.cream : P.orange, 4);
@@ -633,7 +635,7 @@ function seatWagon(P){
   box(x - 36, -42, 72, 24, 6, P.yellow, 4); wheel(x - 20, -12, 12, P); wheel(x + 20, -12, 12, P);
 }
 function ride(){
-  if (guest) return party(); ++run; audio(); clear(); state = 'ride'; scene = 'world'; irisTo = 2; n = 7; spread = null; wagons = 0; seat = 1; away = false; trainX = VW + 200; speed = 120; wave = 1; if (!bus) play(RAG); whistle();
+  if (guest) return party(); ++run; audio(); clear(); state = 'ride'; scene = 'world'; irisTo = 2; n = NS; spread = null; wagons = 0; seat = 1; away = false; trainX = VW + 200; speed = 120; wave = 1; if (!bus) play(RAG); whistle();
   say('فاضل مكان ورا شيفو', 'ride');
 }
 $('alone').onclick = () => party(); $('go').onclick = () => party();
@@ -678,13 +680,13 @@ lens.addEventListener('pointermove', e => { if (!hold || !source) return; const 
 for (const k of ['pointerup', 'pointercancel']) lens.addEventListener(k, () => { hold = null; });
 $('leave').onclick = () => { closeCamera(); booth.hidden = true; say('فاضل مكان ورا شيفو', 'ride'); };
 $('board').onclick = () => { guest = document.createElement('canvas'); guest.width = guest.height = LS; guest.getContext('2d').drawImage(lens, 0, 0); source = null; closeCamera(); booth.hidden = true; guestAt = performance.now(); whistle(); swoop(200, 900, .25, .2, 'triangle');
-  for (let i = 0; i < 40; i++) drop(trainX + 146 * zoom, G - 90 * zoom, SHOTS[i % 7].hue, 480); say('نوّرت قطر شيفو', 'rode'); };
+  for (let i = 0; i < 40; i++) drop(trainX + 146 * zoom, G - 90 * zoom, SHOTS[i % NS].hue, 480); say('نوّرت قطر شيفو', 'rode'); };
 
 // The keepsake is drawn fresh at a fixed size, whatever the phone
 let blobURL = '', shotFile = null;
 function keepsake(){
   const c = document.createElement('canvas'); c.width = 1080; c.height = 1350; const keep = [VW, VH, G, SW, zoom, wagons, trainX, n, wave, B, guestAt, hatAt];
-  try { onto(c, () => { C.scale(2.5, 2.5); VW = SW = 432; VH = 540; G = 428; zoom = 1.2; wagons = 0; n = 7; wave = 0; B = .3; guestAt = hatAt = -1e5; trainX = (432 - trainLen(0) * zoom) / 2 + 126 * zoom; const P = palettes[7]; backdrop(P); scaled(zoom, () => track(P)); at(trainX, G + 1, () => train(P), zoom);
+  try { onto(c, () => { C.scale(2.5, 2.5); VW = SW = 432; VH = 540; G = 428; zoom = 1.2; wagons = 0; n = NS; wave = 0; B = .3; guestAt = hatAt = -1e5; trainX = (432 - trainLen(0) * zoom) / 2 + 126 * zoom; const P = palettes[NS]; backdrop(P); scaled(zoom, () => track(P)); at(trainX, G + 1, () => train(P), zoom);
     words('أنا ركبت قطر شيفو', 216, 60, 50, WHITE, 12); C.fillStyle = INK; C.fillRect(0, 474, 432, 66); words('عيد ميلاد شيفو الأول', 216, 493, 25, '#ffc629'); words('الجمعة ١٨ ديسمبر ٢٠٢٦، ٧ مساءً', 216, 520, 20, '#f3ecdc'); C.lineWidth = 8; C.strokeStyle = INK; C.strokeRect(4, 4, 424, 532); }); }
   finally { [VW, VH, G, SW, zoom, wagons, trainX, n, wave, B, guestAt, hatAt] = keep; }
   return new Promise(r => c.toBlob(r, 'image/png'));
@@ -751,14 +753,14 @@ function arrange(dt){
 let cardTop = 0;
 function garland(P){
   const top = TOP / u, low = G - 300 * zoom, s = min(1.1, (low - top) / 120, SW / 400); if (s < .4) return; const y = top + (low - top) * .35 - 20 * s, sag = x => y + 26 * s * (1 - (x / SW * 2 - 1) ** 2);
-  C.lineWidth = 3; C.strokeStyle = INK; C.beginPath(); for (let x = 0; x <= SW; x += SW / 30) C.lineTo(x, sag(x)); C.stroke(); const tone = [P.red, P.sky, P.yellow, P.orange, P.purple, P.green, P.pink];
-  for (let i = 0; i < 7; i++) { const x = SW * (i + .5) / 7; at(x, sag(x), () => { ears(0, 34, 22, INK, 0); ball(0, 34, 24, tone[i], 3); C.save(); C.beginPath(); C.arc(0, 34, 19, 0, TAU); C.clip(); if (ready(colors[i])) C.drawImage(colors[i], -19, 10, 38, 47.5); C.restore(); }, s, s, sin(B * Math.PI / 2 + i) * .1); }
+  C.lineWidth = 3; C.strokeStyle = INK; C.beginPath(); for (let x = 0; x <= SW; x += SW / 30) C.lineTo(x, sag(x)); C.stroke(); const tone = [P.red, P.yellow, P.sky, P.wood, P.orange, P.purple, P.green, P.pink];
+  for (let i = 0; i < NS; i++) { const x = SW * (i + .5) / NS; at(x, sag(x), () => { ears(0, 34, 22, INK, 0); ball(0, 34, 24, tone[i], 3); C.save(); C.beginPath(); C.arc(0, 34, 19, 0, TAU); C.clip(); if (ready(colors[i])) C.drawImage(colors[i], -19, 10, 38, 47.5); C.restore(); }, s, s, sin(B * Math.PI / 2 + i) * .1); }
 }
 function frame(now){
-  const dt = min((now - last) / 1000, .05); last = now; const old = 1 - n / 7;
-  const real = now / 1000, fps = n >= 7 ? 60 : 12 + n * 5; t = calm ? 1 : n >= 7 ? real : floor(real * fps) / fps;   // old film runs on fewer frames
+  const dt = min((now - last) / 1000, .05); last = now; const old = 1 - n / NS;
+  const real = now / 1000, fps = n >= NS ? 60 : 12 + n * 5; t = calm ? 1 : n >= NS ? real : floor(real * fps) / fps;   // old film runs on fewer frames
   B = calm ? .25 : ctx && bus ? max(0, (ctx.currentTime - beat0) / spb) : t * 1.9;
-  if (n < 7 && !calm) B = floor(B * 8) / 8;
+  if (n < NS && !calm) B = floor(B * 8) / 8;
   if (!calm) X += (state === 'cake' && trainX > SW ? 120 : speed) * dt * (scene === 'title' ? 0 : 1);
   irisR += (irisTo - irisR) * (1 - Math.exp(-dt * 6)); zoom += (zoomTo - zoom) * (1 - Math.exp(-dt * 4));
   const stop = arrange(dt); trainX += (stop - trainX) * (calm ? 1 : 1 - Math.exp(-dt * (abs(stop - trainX) < 60 ? 5 : 1.9)));
@@ -797,7 +799,7 @@ function particles(dt, now){
   if (!calm && now > smokeAt) { smokeAt = now + (burn ? 45 : speed > 300 ? 170 : 300);
     if (burn) { const tx = cakeX + 5 * z, ty = G + 10 * z - 268 * z * .95; puff(cx, cy, (tx - cx) * 1.7, (ty - cy) * 1.7, 24 * z, .75); } else puff(cx, cy, 40 + speed * .35, -60 - random() * 30, (10 + random() * 6) * z); }
   for (let i = puffs.length; i--;) { const p = puffs[i]; p.age += dt; p.x += p.vx * dt; p.y += p.vy * dt; if (p.age > p.life) puffs.splice(i, 1); }
-  if (!calm && n >= 7 && (state === 'poster' || (state === 'cake' && !lit)) && now > showAt) { showAt = now + 520; firework(); if (state === 'cake') for (let i = 0; i < 5; i++) bits.push({x: random() * VW, y: -20, vx: (random() - .5) * 60, vy: 40, r: 6 + random() * 7, color: SHOTS[floor(random() * 7)].hue, a: random() * 6, kind: 1}); }
+  if (!calm && n >= NS && (state === 'poster' || (state === 'cake' && !lit)) && now > showAt) { showAt = now + 520; firework(); if (state === 'cake') for (let i = 0; i < 5; i++) bits.push({x: random() * VW, y: -20, vx: (random() - .5) * 60, vy: 40, r: 6 + random() * 7, color: SHOTS[floor(random() * NS)].hue, a: random() * 6, kind: 1}); }
   for (let i = rockets.length; i--;) { const f = rockets[i]; f.age += dt; if (f.age > 1.3) { rockets.splice(i, 1); continue; } if (f.age < 0) continue; const k = 1 - (1 - min(1, f.age / .7)) ** 3, o = clamp((1.3 - f.age) * 2.5);
     C.globalAlpha = o; if (f.k) for (let j = 0; j < 30; j++) { const q = j % 5, a = j * 2.4, [ox, oy, r] = q < 3 ? [0, .12, .62] : q === 3 ? [-.62, -.58, .37] : [.62, -.58, .37]; ball(f.x + (ox + cos(a) * r) * f.r * k, f.y + (oy + sin(a) * r) * f.r * k, 4.5, f.color, 2); }
     else for (let j = 0; j < 12; j++) { const a = j / 12 * TAU; C.lineWidth = 8; C.strokeStyle = INK; C.lineCap = 'round'; C.beginPath(); C.moveTo(f.x + cos(a) * f.r * k * .5, f.y + sin(a) * f.r * k * .5); C.lineTo(f.x + cos(a) * f.r * k, f.y + sin(a) * f.r * k); C.stroke(); C.lineWidth = 4.5; C.strokeStyle = f.color; C.stroke(); } C.globalAlpha = 1; }

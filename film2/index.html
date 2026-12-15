@@ -582,15 +582,21 @@ function drawJam(now){
 // ---- Tunnel of the year: a cutaway between two cliff edges, with the photos on its wall ----
 let cave = null;
 async function tunnel(alive){
-  if (calm) return; const n = TUN.length, ph = clamp((G - TALL * zoomTo - TOP / u) * .56, 90, 300), gap = max(ph * .8 + 54, ph * .8 * 1.3 + 40), L = 230 + (n - .5) * gap + 160, v = (VW + ph * .8) / 5;
-  cave = {p: -175, L, ph, gap, v, hold: false, msg: ''}; swoop(160, 60, .9, .25);
+  if (calm) return; const n = TUN.length, ph = clamp((G - TALL * zoomTo - TOP / u) * .56, 90, 300), gap = max(ph * .8 + 54, ph * .8 * 1.3 + 40), L = 230 + (n - .5) * gap + 160, v = gap / 1.2;
+  cave = {p: -175, L, ph, gap, v, hold: false, msg: '', next: 0, rest: 0}; swoop(160, 60, .9, .25);
   const tell = m => { if (!cave) return; cave.msg = m; if (!cave.hold) say(m); }, last = 405 + VW * .2 + (n - 1) * gap - 175;
   tell('النفق ده فيه سنة بحالها');
-  await wait(3300); if (!alive()) return; tell('اضغط على الشاشة يقف القطر، وشيل صباعك يكمّل');
+  await wait(3300); if (!alive()) return; tell('القطر هيقف عند كل صورة، ولو عايزه يستنى أكتر اضغط على الشاشة');
   while (cave && cave.p < last && alive()) await wait(60); if (!alive()) return; tell('من أول صورة لحد النهارده');
   while (cave && alive()) await wait(60);
 }
-function moveCave(dt){ if (cave.hold) { speed = 0; return; } cave.p += cave.v * dt; speed = cave.v / zoom; if (cave.p - cave.L > VW + 175) { cave = null; speed = 420; } }
+// The train stops 5 seconds with each photo in the middle of the screen, easing in and out of every stop
+const caveStop = i => VW / 2 + 230 + i * cave.gap;
+function moveCave(dt){ if (cave.hold) { speed = 0; return; }
+  if (cave.rest > 0) { cave.rest -= dt; speed = 0; return; }
+  const n = TUN.length, near = min(cave.next < n ? caveStop(cave.next) - cave.p : 1e9, cave.next ? cave.p - caveStop(cave.next - 1) : 1e9), v = cave.v * clamp(near / (cave.gap * .3), .22, 1);
+  cave.p += v * dt; if (cave.next < n && cave.p >= caveStop(cave.next)) { cave.p = caveStop(cave.next++); cave.rest = 5; }
+  speed = v / zoom; if (cave.p - cave.L > VW + 175) { cave = null; speed = 420; } }
 // In the tunnel the train stands still while a finger is on the screen, so a sign can be read; lifting it moves the train on
 const holdCave = on => { if (!cave || cave.hold === on) return; cave.hold = on; say(on ? 'القطر واقف، شيل صباعك يكمّل' : cave.msg); };
 addEventListener('pointerdown', e => { if (!e.target.closest('button, a, input, label')) holdCave(true); });
